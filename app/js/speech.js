@@ -1,14 +1,25 @@
 window.Speech = (() => {
   const synth = window.speechSynthesis;
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let voice = null, rec = null, reco = null, watchdog = null;
-  function pick() {
-    if (!synth) return;
-    const v = synth.getVoices().filter(x => /^en[-_]/i.test(x.lang));
-    voice = v.find(x => x.localService && /en[-_](US|GB)/i.test(x.lang)) || v.find(x => x.localService) || v[0] || null;
+  let voice = null, rec = null, reco = null, watchdog = null, wanted = '', accent = 'en-US', changed = () => {};
+  // joke and robotic voices that iPhone lists next to the normal ones
+  const ODD = /\b(albert|fred|junior|ralph|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+  const CLEAR = [/samantha/i, /\bava\b/i, /allison/i, /google us english/i, /google uk english female/i, /karen/i, /susan/i, /daniel/i];
+  const rank = v => { const i = CLEAR.findIndex(r => r.test(v.name || '')); return i < 0 ? CLEAR.length : i; };
+  const tag = v => String(v.lang).replace('_', '-').toLowerCase();
+  // best first: works offline, then the chosen accent, then a known clear voice
+  function voices() {
+    if (!synth) return [];
+    const en = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    const normal = en.filter(v => !ODD.test(v.name || ''));
+    return (normal.length ? normal : en).sort((a, b) => !!b.localService - !!a.localService || (tag(b) === accent.toLowerCase()) - (tag(a) === accent.toLowerCase()) || rank(a) - rank(b));
   }
-  pick(); if (synth) synth.onvoiceschanged = pick;
-  function say(text, rate = 0.95) {
+  function pick() { const v = voices(); voice = v.find(x => x.voiceURI === wanted) || v[0] || null; }
+  const prefer = (uri, lang) => { wanted = uri || ''; accent = lang || accent; pick(); };
+  const onVoices = fn => { changed = fn; };
+  const current = () => { pick(); return voice?.voiceURI; };
+  pick(); if (synth) synth.onvoiceschanged = () => { pick(); changed(); };
+  function say(text, rate = 1) {
     if (!synth) return false;
     pick(); synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -77,5 +88,5 @@ window.Speech = (() => {
     if (reco) { reco.onend = reco.onerror = reco.onresult = null; reco.abort(); reco = null; }
     if (rec && rec.state === 'recording') { rec.cancelMeter(); rec.onstop = null; rec.stream.getTracks().forEach(t => t.stop()); rec.stop(); }
   }
-  return { say, toggle, halt, recognise, canRecognise };
+  return { say, voices, prefer, current, onVoices, toggle, halt, recognise, canRecognise };
 })();

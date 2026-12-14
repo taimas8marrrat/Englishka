@@ -97,6 +97,8 @@ nav button[aria-current] svg { background: color-mix(in srgb, var(--accent) 16%,
 .hint summary::after, .hint[open] > summary::after { content: none; }
 .hint summary i { display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid var(--line); border-radius: 50%; font-style: normal; font-weight: 700; color: var(--accent); }
 .hint > div { padding: 8px 12px; border-left: 3px solid var(--line); color: var(--muted); font-size: .92rem; }
+.weakrow { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.btn.item small { flex: none; }
 .miss { border-top: 1px solid var(--line); padding: 8px 0; } .miss p { margin: 2px 0; } .miss .bad { color: var(--bad); } .miss .good { color: var(--good); }
 a.btn { text-decoration: none; }
 main.lock .btn { pointer-events: none; }

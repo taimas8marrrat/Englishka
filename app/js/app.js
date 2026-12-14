@@ -11,11 +11,11 @@
     me: svg('M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6')
   };
 
-  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
+  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
   function valid(o) {
     const obj = x => x && typeof x === 'object' && !Array.isArray(x);
     return obj(o) && o.app === 'englishka' && o.v === 1 && obj(o.srs) && obj(o.lessons) && obj(o.finals) && obj(o.days)
-      && Array.isArray(o.mistakes) && Array.isArray(o.custom) && C.MINUTES.includes(o.minutes) && [3, 5, 7].includes(o.perWeek) && ['en-US', 'en-GB'].includes(o.accent) && Number.isFinite(o.talkBest) && Array.isArray(o.recog) && o.recog.every(Number.isFinite) && Array.isArray(o.reviews) && o.reviews.every(r => r && typeof r === 'object') && typeof o.showTr === 'boolean' && ['normal', 'calm', 'rude'].includes(o.tone)
+      && Array.isArray(o.mistakes) && Array.isArray(o.custom) && C.MINUTES.includes(o.minutes) && [3, 5, 7].includes(o.perWeek) && ['en-US', 'en-GB'].includes(o.accent) && Number.isFinite(o.talkBest) && Array.isArray(o.recog) && o.recog.every(Number.isFinite) && Array.isArray(o.reviews) && o.reviews.every(r => r && typeof r === 'object') && typeof o.showTr === 'boolean' && ['normal', 'calm', 'rude'].includes(o.tone) && typeof o.voice === 'string' && typeof o.moreListening === 'boolean' && Array.isArray(o.weak) && o.weak.every(w => typeof w === 'string') && (o.lastTest === null || (obj(o.lastTest) && obj(o.lastTest.scores) && Array.isArray(o.lastTest.missed) && o.lastTest.missed.every(obj)))
       && obj(o.skill) && obj(o.topic) && obj(o.read) && Object.values(o.skill).every(Array.isArray) && Object.values(o.topic).every(Array.isArray)
       && Array.isArray(o.history) && o.history.every(obj) && Array.isArray(o.res) && o.res.every(obj) && Number.isFinite(o.xp) && typeof o.why === 'string'
       && obj(o.habits) && obj(o.tasks) && Array.isArray(o.writings) && o.writings.every(obj)
@@ -25,13 +25,14 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   S = load();
+  Speech.prefer(S.voice, S.accent);
 
   const high = () => C.isHigh(S.level);
   const lang = () => (high() ? 'en' : S.ui || 'ru');     // B1 and above: everything in English
@@ -47,9 +48,22 @@
   const sayBtns = text => `<span class="say">${btn('say', t('play'), text, 'small')}${btn('slow', t('slow'), text, 'small ghost')}</span>`;
   // long explanations stay folded behind a small "?" so the screen shows only the action
   const hint = (body, label = '') => `<details class="hint"><summary><i>?</i>${label}</summary><div>${body}</div></details>`;
-  const say = key => { const list = EXTRAS.tones[S.tone]?.[key]; return list ? tx({ en: list[0], ru: list[1], kk: list[2] }) : ''; };
+  const say = key => {
+    const all = EXTRAS.tones[S.tone]?.[key];
+    if (!all) return '';
+    const p = all[(new Date().getDate() + (view.name === 'quiz' && run ? run.i : 0)) % all.length];
+    return tx({ en: p[0], ru: p[1], kk: p[2] });
+  };
+  const voicePicker = () => {
+    const list = Speech.voices();
+    return `<h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
+      ${btn('voiceTest', t('voiceCheck'), '', 'small')}<p class="muted">${t('voiceNote')}</p>`;
+  };
   const tonePicker = () => `<h3>${t('tone')}</h3><div class="row">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
-  const daySteps = () => C.session(S.minutes, dayNumber());
+  const daySteps = () => C.session(S.minutes, dayNumber(), S.moreListening);
+  // with extra listening a longer plan needs two recordings, not one
+  const listenNeed = () => (S.moreListening && S.minutes >= 45 ? 2 : 1);
+  const heardOne = () => { const d = dayRec(); d.listened = (d.listened || 0) + 1; if (d.listened >= listenNeed()) mark('listen'); else save(); };
   const dayComplete = () => { const d = S.days[today()]; return !!d && daySteps().every(s => d.done[s.id]); };
   const allWords = () => DB.words.concat(S.custom);
   // unfinished words of earlier studied levels stay in the queue after a level up; B1 is English only
@@ -66,7 +80,9 @@
   }
   const levelLessons = l => DB.lessons.filter(x => x.level === l);
   const ordered = l => levelLessons(l).slice().sort((a, b) => C.isCore(b.id) - C.isCore(a.id) || a.n - b.n);
-  const nextLesson = () => ordered(S.level).find(x => !S.lessons[x.id]?.passed);
+  const unlockedLesson = id => { const L = DB.lessons.find(x => x.id === id); return L && unlocked(L.level) ? L : null; };
+  const weakLesson = () => S.weak.map(unlockedLesson).find(Boolean);
+  const nextLesson = () => weakLesson() || ordered(S.level).find(x => !S.lessons[x.id]?.passed);
   const unlocked = l => C.LEVELS.indexOf(l) <= C.LEVELS.indexOf(S.level);
   let timer = null;
 
@@ -93,7 +109,7 @@
     if (moved) { $app.classList.remove('enter'); void $app.offsetWidth; $app.classList.add('enter'); }
     $app.scrollTop = moved ? 0 : top;
     lastScreen = key;
-    if (moved && view.name === 'quiz' && run?.kind === 'placement') { $app.classList.add('lock'); setTimeout(() => $app.classList.remove('lock'), 350); }
+    if (moved && view.name === 'quiz' && ['placement', 'listening'].includes(run?.kind)) { $app.classList.add('lock'); setTimeout(() => $app.classList.remove('lock'), 350); }
     showXp();
     const inQuiz = view.name === 'quiz' && run && run.i < run.items.length;
     if (finished && view.name !== 'day' && !inQuiz) $app.insertAdjacentHTML('afterbegin', `<div class="card focus"><p>${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}</div>`);
@@ -119,6 +135,7 @@
       <div class="stack">${btn('lang', 'Русский', 'ru')}${btn('lang', 'Қазақша', 'kk')}${btn('lang', 'English', 'en')}</div>`;
     if (view.name === 'quiz') return Views.quiz();
     if (view.name === 'result') return Views.result();
+    if (view.name === 'listenIntro') return Views.listenIntro();
     if (!S.known) return `<h1>Englishka</h1><p class="lead">${t('welcome')}</p>${hint(t('testHint'))}
       <div class="stack">${btn('test', t('takeTest'), '', 'primary')}${btn('zero', t('beginner'))}</div>`;
     const f = C.forecast(S.known, S.minutes, S.perWeek);
@@ -131,7 +148,7 @@
   const minutesLabel = m => (m < 90 ? `${m} ${t('min')}` : `${m / 60} ${t('hour')}`);
   const planText = () => {
     const p = C.profile(S.minutes);
-    return `<p class="muted">${C.session(S.minutes, 1).map(b => `${t('p_' + b.id)} ${b.minutes} ${t('min')}`).join(' · ')}</p>
+    return `<p class="muted">${C.session(S.minutes, 1, S.moreListening).map(b => `${t('p_' + b.id)} ${b.minutes} ${t('min')}`).join(' · ')}</p>
       <p class="muted">${t('newPerDay')}: ${p.words} + ${p.life} ${t('lifePhrases')}</p>`;
   };
   const timePicker = () => `<h2>${t('howMuch')}</h2><div class="row wrap">${C.MINUTES.map(m => btn('minutes', minutesLabel(m), m, S.minutes === m ? 'primary' : '')).join('')}</div>
@@ -174,38 +191,34 @@
     run.answeredCount = (run.answeredCount || 0) + 1;
     const ok = value !== null && C.normalize(value) === C.normalize(it.a);
     run.answered = { ok, value };
-    if (run.kind === 'placement' && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level });
+    if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson });
     if (ok) { run.ok++; if (it.level) run.scores[it.level] = (run.scores[it.level] || 0) + 1; }
-    C.record(S, it.skill, it.topic, ok); if (ok && run.kind !== 'placement') gain(2); save();
+    C.record(S, it.skill, it.topic, ok); if (ok && !['placement', 'listening'].includes(run.kind)) gain(2); save();
     if (it.ref) {
       const key = it.ref.join('#');
       S.mistakes = S.mistakes.filter(m => m !== key);
       if (!ok) S.mistakes.push(key);
       save();
     }
-    if (run.kind === 'placement') return advance();
+    if (['placement', 'listening'].includes(run.kind)) return advance();
     render();
   }
 
   function advance() {
     run.answered = null; run.i++;
     const prev = run.items[run.i - 1];
-    if (run.kind === 'placement' && run.items[run.i] && run.items[run.i].level !== prev.level && (run.scores[prev.level] || 0) < 9) run.i = run.items.length;
-    if (run.i < run.items.length) return render();
+    const need = { placement: 9, listening: 4 }[run.kind];
+    if (need && run.items[run.i] && run.items[run.i].level !== prev.level && (run.scores[prev.level] || 0) < need) run.i = run.items.length;
+    if (run.i < run.items.length) { render(); if (run.kind === 'listening') Speech.halt(); return; }
     const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.items.length));
     run.pct = pct;
     if (['lesson', 'final', 'weekly', 'vocab'].includes(run.kind)) S.history = [...S.history, { date: today(), type: run.kind, id: run.id || '', pct }].slice(-60);
-    if (run.kind === 'placement') {
-      const r = C.placement(run.scores);
-      // the first test sets the course; a retake only proposes, the learner decides
-      if (!S.start) { S.known = r.known; S.level = S.from = r.study; }
-      S.history = [...S.history, { date: today(), type: 'placement', id: r.study, pct }].slice(-60);
-      save(); view = { name: 'result', scores: run.scores, missed: run.missed || [], known: r.known, study: r.study }; return render();
-    }
+    if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, missed: run.missed || [], pct } }; return render(); }
+    if (run.kind === 'listening') return finishTest(run.grammar, { scores: run.scores, missed: run.missed || [] });
     if (run.kind === 'lesson') {
       const old = S.lessons[run.id] || {};
       S.lessons[run.id] = { score: Math.max(pct, old.score || 0), passed: old.passed || pct >= 80 };
-      if (pct >= 80) mark('lesson');
+      if (pct >= 80) { mark('lesson'); S.weak = S.weak.filter(id => id !== run.id); }
     }
     if (run.kind === 'final') {
       mark('lesson');
@@ -215,10 +228,44 @@
         if (run.id === S.level) { S.known = run.id; if (C.LEVELS[n]) S.level = C.LEVELS[n]; }
       }
     }
-    if (run.kind === 'dialog') mark('listen');
+    if (run.kind === 'dialog') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     if (run.kind === 'lesson' && run.pct < 80) save();
-    if (run.kind === 'text') { mark('listen'); if (pct >= 60) (S.read ||= {})[run.id] = true; }
+    if (run.kind === 'text') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     save(); render();
+  }
+
+  // the course level comes from grammar; listening is reported next to it
+  function finishTest(grammar, listening) {
+    const r = C.placement(grammar.scores), heard = listening ? C.placement(listening.scores, 4).known : null;
+    // the first test sets the course; a retake only proposes, the learner decides
+    if (!S.start) { S.known = r.known; S.level = S.from = r.study; }
+    S.history = [...S.history, { date: today(), type: 'placement', id: r.study, pct: grammar.pct, listening: heard }].slice(-60);
+    save();
+    const missed = grammar.missed.concat(listening?.missed || []);
+    // lessons with the most mistakes first, easier level first when equal
+    const count = {};
+    missed.forEach(m => { if (m.lesson) count[m.lesson] = (count[m.lesson] || 0) + 1; });
+    S.weak = Object.keys(count).sort((x, y) => count[y] - count[x] || C.LEVELS.indexOf(x.slice(0, 2)) - C.LEVELS.indexOf(y.slice(0, 2)));
+    if (heard !== null) S.moreListening = C.LEVELS.indexOf(heard) < C.LEVELS.indexOf(r.known);
+    S.lastTest = { scores: grammar.scores, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study };
+    save();
+    view = { name: 'result', ...S.lastTest };
+    render();
+  }
+  function weakBlock(missed) {
+    const list = S.weak.map(id => DB.lessons.find(x => x.id === id)).filter(Boolean);
+    if (!list.length) return '';
+    const n = id => missed.filter(m => m.lesson === id).length;
+    const open = list.find(L => S.start && unlocked(L.level));
+    return card(`<h2>${t('weakFromTest')}</h2><div class="stack">${list.map(L => {
+      const label = `<span>${esc(tx(L.title))}</span><small>${L.level} · ${n(L.id)}</small>`;
+      return S.start && unlocked(L.level) ? btn('openWeak', label, L.id, 'item') : `<div class="weakrow">${label}</div>`;
+    }).join('')}</div><p class="muted">${t('weakFirst')}</p>${open ? btn('openWeak', t('fixWeak'), open.id, 'primary huge') : ''}`, 'focus');
+  }
+  function playListening() {
+    const it = run.items[run.i];
+    if (run.answered || (it.plays || 0) >= 2) return;
+    if (Speech.say(it.say, 1)) { it.plays = (it.plays || 0) + 1; render(); } else alert(t('noVoice'));
   }
 
   function quizView() {
@@ -231,9 +278,9 @@
     }
     const it = run.items[run.i], a = run.answered;
     let body = '';
-    if (it.type === 'choice') body = `<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
+    if (it.type === 'choice') body = `${run.kind === 'listening' ? `<button type="button" class="btn primary huge" data-action="playListen" ${(it.plays || 0) >= 2 ? 'disabled' : ''}>${t('play')} · ${2 - (it.plays || 0)}</button>` : ''}<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
       btn('pick', esc(o), i, a ? (o === it.a ? 'good' : o === a.value ? 'bad' : '') : '')).join('')}
-      ${run.kind === 'placement' ? btn('skip', t('dontKnow'), '', 'ghost') : ''}</div>`;
+      ${['placement', 'listening'].includes(run.kind) ? btn('skip', t('dontKnow'), '', 'ghost') : ''}</div>${run.kind === 'listening' ? btn('listenSkip', t('listenSkip'), '', 'ghost small') : ''}`;
     if (it.type === 'build') body = `<p>${t('build')}</p><p class="muted">${esc(it.hint)}</p>
       <div class="answerline">${it.picked.map((p, n) => btn('unpick', esc(it.bank[p]), n, 'small')).join('')}</div>
       <div class="row wrap">${it.bank.map((w, n) => it.picked.includes(n) ? '' : btn('word', esc(w), n, 'small')).join('')}</div>
@@ -246,7 +293,7 @@
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
     return `<p class="muted">${run.i + 1} / ${run.items.length}</p><progress max="${run.items.length}" value="${run.i}"></progress>
       ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ' ' + esc(it.a)}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${btn('advance', t('next'), '', 'primary')}` : ''}
-      ${run.kind === 'placement' && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
+      ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
   }
 
   /* ---------- main views ---------- */
@@ -256,6 +303,7 @@
 
   function problems() {
     const out = [];
+    S.weak.map(unlockedLesson).filter(Boolean).forEach(L => out.push([`${esc(tx(L.title))} (${t('fromTest')})`, btn('lesson', t('open'), L.id, 'small')]));
     const fromIdx = C.LEVELS.indexOf(S.from || S.level);
     // only the levels that can realistically be reached in 90 days count towards the pace
     const goal = Math.max(C.LEVELS.indexOf(S.level), C.LEVELS.indexOf(C.forecast(S.known, S.minutes, S.perWeek).level));
@@ -315,7 +363,8 @@
   const BLOCKS = [['A', ['A1', 'A2'], true], ['B', ['B1', 'B2'], true], ['C', ['C1', 'C2'], false]];
   const lessonList = l => `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span>${i + 1}. ${esc(tx(x.title))}</span><span>${C.isCore(x.id) ? '<b class="badge">80/20</b> ' : ''}${S.lessons[x.id]?.passed ? '✓' : ''}</span>`, x.id, 'item')).join('')}</div>`;
   const textBtn = x => btn('text', `<span>${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item');
-  const dialogBtn = d => btn('dialog', `<span>${esc(tx(d.title))}</span><small>${d.level}</small>`, d.id, 'item');
+  const dialogBtn = d => btn('dialog', `<span>${esc(tx(d.title))}</span><small>${S.read?.[d.id] ? '✓ ' : ''}${d.level}</small>`, d.id, 'item');
+  const nextFirst = (a, b) => !!S.read?.[a.id] - !!S.read?.[b.id] || (b.level === S.level) - (a.level === S.level);
   // where each step of the session leads
   function stepTarget(id) {
     const L = nextLesson();
@@ -398,6 +447,11 @@
 
 
   const Views = {
+    listenIntro() {
+      return `<h1>${t('listenPart')}</h1>${card(`<p>${t('listenIntro')}</p>${hint(t('listenMore'), t('more_info'))}`)}
+        ${card(voicePicker())}
+        ${btn('listenStart', t('start'), '', 'primary huge')}${btn('listenSkip', t('listenSkip'), '', 'ghost')}`;
+    },
     result() {
       const same = view.study === S.level;
       return `<h1>${t('testDone')}</h1>
@@ -405,12 +459,14 @@
         ${card(C.LEVELS.map(l => { const n = view.scores[l];
           const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 9;
           return `<div class="meter ${!reached ? 'off' : (n || 0) >= 9 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
+        ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 5`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
+        ${weakBlock(view.missed)}
         ${!S.start ? btn('toPlan', t('next'), '', 'primary huge')
           : same ? btn('nav', t('finish'), 'today', 'primary huge')
           : `${btn('setLevel', `${t('applyLevel')} ${view.study}`, view.study, 'primary huge')}${btn('nav', `${t('keepLevel')} ${S.level}`, 'today')}`}
         ${view.missed.length ? `<details class="card"><summary>${t('mistakesShow')} (${view.missed.length})</summary>${view.missed.map(m =>
-          `<div class="miss"><small>${m.level}</small><p>${esc(m.q)}</p><p class="bad">${t('yours')}: ${m.value === null ? t('dontKnow') : esc(m.value)}</p><p class="good">${t('rightIs')}: ${esc(m.a)}</p></div>`).join('')}</details>` : ''}
-        ${card(`<p><b>${t('grammarOnly')}</b></p>${hint(t('grammarOnlyMore'), t('why'))}<a class="btn" href="https://www.efset.org" target="_blank" rel="noopener">${t('efset')}</a>`)}
+          `<div class="miss"><small>${esc(m.level)}</small>${m.say ? `<p class="muted">${esc(m.say)}</p>` : ''}<p>${esc(m.q)}</p><p class="bad">${t('yours')}: ${m.value === null ? t('dontKnow') : esc(m.value)}</p><p class="good">${t('rightIs')}: ${esc(m.a)}</p>${S.start && unlockedLesson(m.lesson) ? btn('openWeak', t('openLesson'), m.lesson, 'small') : ''}</div>`).join('')}</details>` : ''}
+        ${card(`<p><b>${t('grammarOnly')}</b></p>${hint(t('grammarOnlyMore'), t('more_info'))}<a class="btn" href="https://www.efset.org" target="_blank" rel="noopener">${t('efset')}</a>`)}
         ${levelPicker()}`;
     },
     day() {
@@ -581,11 +637,11 @@
     },
     quiz: quizView,
     today() {
-      const d = dayRec(), dayNo = dayNumber(), steps = C.session(S.minutes, dayNo);
+      const d = dayRec(), dayNo = dayNumber(), steps = daySteps();
       const at = steps.findIndex(s => !d.done[s.id]), step = steps[at];
       const month = C.project(S.known, S.minutes, S.perWeek, 1), now = lifePct(), then = Math.min(100, Math.round(now + 100 * month.life / lifeItems().length));
       return `<h1>${t('day')} ${dayNo} <small>/ 90</small></h1><p class="muted">${S.level} · ${C.streak(S.days, today())} ${t('streak')} · ${minutesLabel(S.minutes)}</p>
-        ${card(`<div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div><ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${d.done[s.id] ? '✓ ' : ''}${t('p_' + s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
+        ${card(`<div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div><ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${d.done[s.id] ? '✓ ' : ''}${t('p_' + s.id)} <small>${s.minutes} ${t('min')}</small>${s.id === 'listen' && S.moreListening && !d.done[s.id] ? `<br><small>${t('boosted')}${listenNeed() > 1 ? ` · ${d.listened || 0}/${listenNeed()} ${t('recordings')}` : ''}</small>` : ''}${s.id === 'lesson' && !d.done[s.id] && weakLesson() ? `<br><small>${esc(tx(weakLesson().title))} · ${t('fromTest')}</small>` : ''}</li>`).join('')}</ol>
           ${step ? `${btn('startStep', at === 0 ? t('startSession') : `${t('continueS')}: ${t('p_' + step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
             : `<p class="feedback good">${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}`}`, 'focus')}
         ${card(`<p>${cheer()}</p>${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}<br>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : btn('nav', t('whyAsk'), 'awards', 'ghost small')}`)}
@@ -603,7 +659,7 @@
     },
     lesson() {
       const L = DB.lessons.find(x => x.id === view.id);
-      return `${btn('nav', t('back'), 'course', 'ghost')}<h1>${esc(tx(L.title))}</h1>
+      return `${view.back === 'result' ? btn('reviewTest', t('back'), '', 'ghost') : btn('nav', t('back'), 'course', 'ghost')}<h1>${esc(tx(L.title))}</h1>
         ${card(`<h2>${t('rule')}</h2><p>${esc(tx(L.rule))}</p><p class="formula">${esc(L.formula)}</p>`)}
         <h2>${t('examples')}</h2>${L.examples.map(e => card(`<p class="en">${esc(e.en)}</p>${sayBtns(e.en)}
           ${lang() !== 'en' ? `<details><summary>${t('showTr')}</summary><p>${esc(e[lang()])}</p></details>` : ''}`)).join('')}
@@ -631,9 +687,9 @@
     },
     speak() {
       const ls = DB.lessons.filter(x => unlocked(x.level) && x.level === S.level);
-      const ds = DB.dialogs.filter(x => unlocked(x.level)).sort((a, b) => (b.level === S.level) - (a.level === S.level));
+      const ds = DB.dialogs.filter(x => unlocked(x.level)).sort(nextFirst);
       return `<h1>${t('speak')}</h1>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
-        <h2>${t('texts')}</h2><div class="stack">${DB.texts.filter(x => unlocked(x.level)).sort((a, b) => (b.level === S.level) - (a.level === S.level)).map(x => btn('text', `<span>${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item')).join('')}</div>
+        <h2>${t('texts')}</h2><div class="stack">${DB.texts.filter(x => unlocked(x.level)).sort(nextFirst).map(x => btn('text', `<span>${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item')).join('')}</div>
         <h2>${t('dialogs')}</h2><div class="stack">${ds.map(d => btn('dialog', `<span>${esc(tx(d.title))}</span><small>${d.level}</small>`, d.id, 'item')).join('')}</div>
         <h2>${t('shadow')} / ${t('tasks')}</h2><div class="stack">${ls.map(x => btn('task', esc(tx(x.title)), x.id, 'item')).join('')}</div>
         <details class="card"><summary>${t('why')}</summary><ul>${['w1', 'w2', 'w3', 'w4', 'w5'].map(k => `<li>${t(k)}</li>`).join('')}</ul></details>`;
@@ -667,6 +723,7 @@
       return `<h1>${t('me')}</h1>${btn('nav', t('skills'), 'skills', 'primary huge')}
         ${card(`<h2>${t('current')}</h2>${C.SKILLS.map(k => meter(t('sk_' + k), C.accuracy(S.skill[k]))).join('')}
           ${hint(t('currentNote'))}<p>${t('learned')}: ${learned} · ${t('week')}: ${C.lastDays(S.days, today())}/7</p>`)}
+        ${S.lastTest ? btn('reviewTest', t('reviewLast')) : ''}
         ${card(`<h2>${t('weak')}</h2>${pr.length ? `<ul class="weaklist">${pr.map(([a, b]) => `<li>${a} ${b}</li>`).join('')}</ul>` : `<p>${t('noWeak')}</p>`}`)}
         ${hub()}
         ${card(`<h2>${t('stats')}</h2><p>${t('lessonsDone')}: ${passed}/${DB.lessons.length}</p><p>${t('words')}: ${Object.keys(S.srs).filter(k => !k.startsWith('f:')).length}/${allWords().length}</p>
@@ -674,7 +731,7 @@
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
-        ${card(`<h2>${t('settings')}</h2>${tonePicker()}${timePicker()}
+        ${card(`<h2>${t('settings')}</h2>${voicePicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>${tonePicker()}${timePicker()}
           ${!high() ? `<p>${t('language')}</p><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>` : ''}
           <div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
@@ -687,7 +744,7 @@
     nav: a => go(a),
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
-    test: () => startRun('placement', DB.test.map(q => choice(q.q, q.a, q.wrong, { level: q.level }))),
+    test: () => startRun('placement', DB.test.map(q => choice(q.q, q.a, q.wrong, { level: q.level, lesson: q.lesson }))),
     minutes: a => { S.minutes = Number(a); view.sim = null; save(); render(); },
     perWeek: a => { S.perWeek = Number(a); save(); render(); },
     shelf: a => go('shelf', { id: a }),
@@ -695,10 +752,13 @@
     startStep: a => go(...[stepTarget(a)].map(([n, id]) => [n, id ? { id } : {}])[0]),
     sim: a => { view.sim = Number(a); render(); },
     months: a => { view.months = Number(a); render(); },
-    accent: a => { S.accent = a; save(); render(); },
+    accent: a => { S.accent = a; S.voice = ''; Speech.prefer('', a); save(); render(); },
     recoPhrase: a => listen(a),
     recoFree: () => listen(null),
     toPlan: () => go('today'),
+    listenStart: () => startRun('listening', DB.listen.map(q => choice(q.q, q.a, q.wrong, { level: q.level, say: q.say, skill: 'listening' })), { grammar: view.grammar }),
+    listenSkip: () => { Speech.halt(); finishTest(view.name === 'quiz' ? run.grammar : view.grammar, null); },
+    playListen: playListening,
     tone: a => { S.tone = a; save(); render(); },
     toneNext: () => { const l = ['normal', 'calm', 'rude']; S.tone = l[(l.indexOf(S.tone) + 1) % 3]; save(); render(); },
     reload: () => location.reload(),
@@ -719,6 +779,9 @@
     delRec: async a => { if (confirm(t('del') + '?')) { await Recordings.remove(Number(a)); showRecordings(); } },
     begin: () => { S.start = today(); save(); navigator.storage?.persist?.(); go('today'); },
     lesson: a => go('lesson', { id: a }),
+    openWeak: a => go('lesson', { id: a, back: 'result' }),
+    reviewTest: () => go('result', S.lastTest),
+    voiceTest: () => speakText('Hello! This is how I sound. She goes to work by bus every day.', 1),
     weekly: () => startRun('weekly', weeklyTest()),
     vocab: () => startRun('vocab', wordTest(20)),
     filter: a => { view.type = a; render(); },
@@ -736,7 +799,7 @@
     word: a => { if (!run.answered) { run.items[run.i].picked.push(Number(a)); render(); } },
     unpick: a => { if (!run.answered) { run.items[run.i].picked.splice(Number(a), 1); render(); } },
     checkBuild: () => { const it = run.items[run.i]; answer(it.picked.map(n => it.bank[n]).join(' ')); },
-    say: a => speakText(a, .95),
+    say: a => speakText(a, 1),
     slow: a => speakText(a, .65),
     done: a => { mark(a); render(); },
     reveal: () => { view.shown = true; render(); },
@@ -853,18 +916,21 @@
   document.addEventListener('click', e => { const el = e.target.closest('[data-action]'); if (el) actions[el.dataset.action]?.(el.dataset.arg, el); });
   document.addEventListener('submit', e => { e.preventDefault(); forms[e.target.dataset.form]?.(e.target.elements); });
   document.addEventListener('change', async e => {
-    if (e.target.dataset.toggle === 'showTr') { S.showTr = e.target.checked; save(); render(); return; }
+    if (e.target.dataset.pick === 'voice') { S.voice = e.target.value; Speech.prefer(S.voice, S.accent); save(); actions.voiceTest(); return; }
+    if (['showTr', 'moreListening'].includes(e.target.dataset.toggle)) { S[e.target.dataset.toggle] = e.target.checked; save(); render(); return; }
     if (e.target.dataset.file !== 'import' || !e.target.files[0]) return;
-    try { const o = migrate(JSON.parse(await e.target.files[0].text())); if (!valid(o)) throw 0; S = o; save(); go('today'); }
+    try { const o = migrate(JSON.parse(await e.target.files[0].text())); if (!valid(o)) throw 0; S = o; Speech.prefer(S.voice, S.accent); save(); go('today'); }
     catch (err) { alert(t('badFile')); }
   });
 
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 50));
+  // phones deliver the voice list late
+  Speech.onVoices(() => { if (DB.test && ['me', 'listenIntro'].includes(view.name)) render(); });
   window.addEventListener('online', () => { if (DB.test && view.name !== 'quiz') render(); });
   window.addEventListener('offline', () => { if (DB.test && view.name !== 'quiz') render(); });
 
-  Promise.all(['lessons', 'words', 'dialogs', 'texts', 'test'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j)))
+  Promise.all(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j)))
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
   if ('serviceWorker' in navigator) {

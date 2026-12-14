@@ -16,8 +16,21 @@
   };
   const profile = m => PROFILES[m] || PROFILES[60];
   // in the shortest plan lessons and listening take turns
-  function session(minutes, dayNo) {
-    return Object.entries(profile(minutes).blocks).map(([id, min]) => ({ id: minutes === 15 && id === 'lesson' && dayNo % 2 === 0 ? 'listen' : id, minutes: min }));
+  // moreListening: the test showed listening behind grammar; the total time stays the same
+  function session(minutes, dayNo, moreListening = false) {
+    const steps = Object.entries(profile(minutes).blocks).map(([id, min]) => ({ id: minutes === 15 && id === 'lesson' && dayNo % 2 === 0 ? 'listen' : id, minutes: min }));
+    if (!moreListening) return steps;
+    let listen = steps.find(s => s.id === 'listen');
+    if (minutes === 15) {   // listening every day: it takes the speaking slot on lesson days
+      if (!listen) steps.find(s => s.id === 'speak').id = 'listen';
+      return steps;
+    }
+    const extra = Math.max(4, Math.round(minutes / 10));
+    const donor = steps.filter(s => s.id !== 'listen').reduce((a, b) => (b.minutes > a.minutes ? b : a));
+    donor.minutes -= extra;
+    if (listen) listen.minutes += extra;
+    else steps.splice(steps.findIndex(s => s.id === 'lesson') + 1, 0, { id: 'listen', minutes: extra });
+    return steps;
   }   // new words per day for 1, 2, 3 hours
   // 80/20: the lessons that carry most everyday communication are studied first
   const CORE_LESSONS = ['be', 'present', 'thereis', 'can', 'pastsimple', 'questions', 'pronouns', 'continuous',
@@ -39,9 +52,9 @@
   }
 
   // scores: {A1: correct, A2: correct, B1: correct}, 12 questions each, pass = 9
-  function placement(scores) {
+  function placement(scores, need = 9) {
     let known = 'zero';
-    for (const l of LEVELS) { if ((scores[l] || 0) >= 9) known = l; else break; }
+    for (const l of LEVELS) { if ((scores[l] || 0) >= need) known = l; else break; }
     const study = known === 'zero' ? 'A1' : LEVELS[Math.min(LEVELS.indexOf(known) + 1, LEVELS.length - 1)];
     return { known, study };
   }
