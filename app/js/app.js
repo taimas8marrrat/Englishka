@@ -687,10 +687,13 @@
     },
     speak() {
       const ls = DB.lessons.filter(x => unlocked(x.level) && x.level === S.level);
-      const ds = DB.dialogs.filter(x => unlocked(x.level)).sort(nextFirst);
+      const ds = DB.dialogs.filter(x => unlocked(x.level)).sort(nextFirst), readList = DB.texts.filter(x => unlocked(x.level)).sort(nextFirst);
+      // a short list: the next recordings to do, the rest on request
+      const short = list => (view.all ? list : list.slice(0, 5));
       return `<h1>${t('speak')}</h1>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
-        <h2>${t('texts')}</h2><div class="stack">${DB.texts.filter(x => unlocked(x.level)).sort(nextFirst).map(x => btn('text', `<span>${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item')).join('')}</div>
-        <h2>${t('dialogs')}</h2><div class="stack">${ds.map(d => btn('dialog', `<span>${esc(tx(d.title))}</span><small>${d.level}</small>`, d.id, 'item')).join('')}</div>
+        <h2>${t('texts')}</h2><div class="stack">${short(readList).map(textBtn).join('')}</div>
+        <h2>${t('dialogs')}</h2><div class="stack">${short(ds).map(dialogBtn).join('')}</div>
+        ${view.all ? '' : btn('showAll', `${t('showAll')} (${readList.length + ds.length})`, '', 'ghost')}
         <h2>${t('shadow')} / ${t('tasks')}</h2><div class="stack">${ls.map(x => btn('task', esc(tx(x.title)), x.id, 'item')).join('')}</div>
         <details class="card"><summary>${t('why')}</summary><ul>${['w1', 'w2', 'w3', 'w4', 'w5'].map(k => `<li>${t(k)}</li>`).join('')}</ul></details>`;
     },
@@ -833,6 +836,7 @@
       if (!queue().length || dayRec().graded >= C.profile(S.minutes).blocks.review * 4) mark('review'); else save();
       render();
     },
+    showAll: () => { view.all = true; render(); },
     text: a => go('text', { id: a }),
     textQuiz: a => startRun('text', DB.texts.find(x => x.id === a).questions.map(q => choice(q.q, q.a, q.wrong, { skill: 'reading' })), { id: a }),
     dialog: a => go('dialog', { id: a }),

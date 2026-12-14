@@ -136,6 +136,7 @@ window.I18N = (() => {
     voice:['Voice','Голос','Дауыс'], voiceCheck:['Play a sample','Проверить голос','Дауысты тексеру'], voiceNote:['The voices come from your phone. Choose the one that sounds clearest.','Голоса берутся из телефона. Выберите тот, что звучит чище.','Дауыстар телефоннан алынады. Анық естілетінін таңдаңыз.'],
     moreListenNote:['Your listening is behind your grammar, so your daily plan now has more listening.','Аудирование отстаёт от грамматики, поэтому в плане дня его теперь больше.','Тыңдалым грамматикадан артта, сондықтан күндік жоспарда ол енді көбірек.'],
     moreListenToggle:['More listening in the daily plan','Больше аудирования в плане дня','Күндік жоспарда тыңдалым көбірек'], boosted:['More time: based on your test','Больше времени: по результату теста','Уақыт көбірек: тест нәтижесі бойынша'], recordings:['recordings','записи','жазба'],
+    showAll:['Show all','Показать все','Барлығын көрсету'],
     rule:['Rule','Правило','Ереже'], examples:['Examples','Примеры','Мысалдар'], showTr:['Show translation','Показать перевод','Аударманы көрсету'],
     exercises:['Exercises','Упражнения','Жаттығулар'], build:['Put the words in order','Составьте предложение','Сөйлем құрастырыңыз'],
     dictation:['Listen and type','Послушайте и напишите','Тыңдап, жазыңыз'], play:['Listen','Слушать','Тыңдау'], slow:['Slow','Медленно','Баяу'],
