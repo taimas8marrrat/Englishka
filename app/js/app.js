@@ -8,7 +8,11 @@
     library: svg('M5 4h4v16H5zM10.5 4h4v16h-4zM16 5.2l3.8-1 3 15.4-3.8 1z'),
     words: svg('M4 7h13v13H4zM7 4h13v13M7.5 12h6M7.5 15.5h4'),
     speak: svg('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'),
-    me: svg('M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6')
+    me: svg('M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6'),
+    gear: svg('M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'),
+    text: svg('M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7'),
+    dialog: svg('M4 5h12v9H9l-4 3v-3H4zM18 9h2v9h-1v2l-3-2h-5v-2'),
+    lesson: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5')
   };
 
   const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
@@ -25,14 +29,14 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
-  S = load();
-  Speech.prefer(S.voice, S.accent);
+  S = migrate(load());
+  Speech.prefer(S.voice, S.accent); Speech.setStyle(S.char);
 
   const high = () => C.isHigh(S.level);
   const lang = () => (high() ? 'en' : S.ui || 'ru');     // B1 and above: everything in English
@@ -56,9 +60,14 @@
   };
   const voicePicker = () => {
     const list = Speech.voices();
-    return `<h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
-      ${btn('voiceTest', t('voiceCheck'), '', 'small')}<p class="muted">${t('voiceNote')}</p>`;
+    return `<details class="card"><summary>${t('ownVoice')}</summary><h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
+      ${btn('voiceTest', t('voiceCheck'), '', 'small')}<p class="muted">${t('voiceNote')}</p></details>`;
   };
+  const CHARS = ['clear', 'deepman', 'santa', 'fawn', 'uk', 'us'];
+  const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b><small>${t('chd_' + k)}</small></button>`).join('')}</div>
+    ${btn('voiceTest', t('voiceCheck'), '', 'small')}${hint(t('charNote'))}`;
+  const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>${hint(t('speedNote'))}`;
+  const toggle = (k, label, note) => `<label class="switch"><input type="checkbox" data-toggle="${k}" ${S[k] ? 'checked' : ''}> ${t(label)}</label>${hint(t(note))}`;
   const tonePicker = () => `<h3>${t('tone')}</h3><div class="row">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
   const daySteps = () => C.session(S.minutes, dayNumber(), S.moreListening);
   // with extra listening a longer plan needs two recordings, not one
@@ -92,7 +101,7 @@
   function showXp() {
     if (!gained) return;
     const el = document.createElement('div');
-    el.className = 'xp'; el.textContent = `+${gained} XP`; gained = 0;
+    el.className = 'xp'; el.textContent = `+${gained} XP ${t('xpFor')}`; gained = 0;
     document.body.append(el); setTimeout(() => el.remove(), 1300);
   }
 
@@ -117,7 +126,7 @@
     if (!onboarding && view.name === 'lab') showRecordings();
     if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
     $nav.innerHTML = ['today', 'library', 'words', 'speak', 'me'].map(n =>
-      `<button type="button" data-action="nav" data-arg="${n}" data-testid="nav-${n}" ${view.name === n ? 'aria-current="page"' : ''}>${ICONS[n]}<span>${t(n)}</span></button>`).join('');
+      `<button type="button" data-action="nav" data-arg="${n}" data-testid="nav-${n}" ${(view.name === 'settings' ? 'me' : view.name) === n ? 'aria-current="page"' : ''}>${ICONS[n]}<span>${t(n)}</span></button>`).join('');
   }
 
   const STARTER = [
@@ -191,7 +200,7 @@
     run.answeredCount = (run.answeredCount || 0) + 1;
     const ok = value !== null && C.normalize(value) === C.normalize(it.a);
     run.answered = { ok, value };
-    if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson });
+    if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson, why: it.why });
     if (ok) { run.ok++; if (it.level) run.scores[it.level] = (run.scores[it.level] || 0) + 1; }
     C.record(S, it.skill, it.topic, ok); if (ok && !['placement', 'listening'].includes(run.kind)) gain(2); save();
     if (it.ref) {
@@ -265,7 +274,7 @@
   function playListening() {
     const it = run.items[run.i];
     if (run.answered || (it.plays || 0) >= 2) return;
-    if (Speech.say(it.say, 1)) { it.plays = (it.plays || 0) + 1; render(); } else alert(t('noVoice'));
+    if (Speech.say(it.say, rate())) { it.plays = (it.plays || 0) + 1; render(); } else alert(t('noVoice'));
   }
 
   function quizView() {
@@ -292,13 +301,128 @@
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
     return `<p class="muted">${run.i + 1} / ${run.items.length}</p><progress max="${run.items.length}" value="${run.i}"></progress>
-      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ' ' + esc(it.a)}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${btn('advance', t('next'), '', 'primary')}` : ''}
+      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ' ' + esc(it.a)}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
       ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
+  }
+
+
+  /* ---------- word cards: hear it, then type it or pick it ---------- */
+  const wordPool = w => {
+    const all = (w.level === 'life' ? lifeItems() : DB.words).filter(x => x.level === w.level && x.id !== w.id);
+    const n = x => x.w.split(' ').length, near = all.filter(x => Math.abs(n(x) - n(w)) <= (n(w) > 2 ? 2 : 0) && Math.abs(x.w.length - w.w.length) <= Math.max(6, w.w.length));
+    return near.length >= 3 ? near : all;
+  };
+  const wordMode = w => {
+    if (w.level === 'my') return 'legacy';
+    const box = S.srs[w.id]?.box || 0, below = !high();
+    let m;
+    if (S.wmode === 'type') m = 'type';
+    else if (S.wmode === 'choose') m = below && box < 2 ? 'meaning' : 'pick';
+    else m = box === 0 ? (below ? 'meaning' : 'pick') : box === 1 ? 'pick' : 'type';
+    if (m !== 'type' && wordPool(w).length < 3) m = 'type';
+    return m;
+  };
+  function wordOpts(w, mode) {
+    const key = w.id + mode;
+    if (view.optsFor === key) return view.opts;
+    const pool = wordPool(w);
+    let opts;
+    if (mode === 'meaning') {
+      const m = meaningOf(w);
+      opts = C.shuffle([m, ...C.shuffle(pool.filter(x => meaningOf(x) !== m)).slice(0, 3).map(meaningOf)]); view.answer = m;
+    } else {
+      const score = x => Math.abs(x.w.length - w.w.length) + (x.w[0] === w.w[0] ? 0 : 2) + Math.random();
+      opts = C.shuffle([w.w, ...pool.map(x => [score(x), x.w]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1])]); view.answer = w.w;
+    }
+    view.optsFor = key; view.opts = opts; return opts;
+  }
+  const ipaLine = w => w.p ? `<p class="ipa">(${esc(w.p)})</p>` : '';
+  const wordFace = w => `<p class="wword">${esc(w.w)}</p>${ipaLine(w)}`;
+  const optBtns = () => `<div class="opts">${view.opts.map((o, i) => btn('wpick', esc(o), i, 'opt ' + (view.shown ? (o === view.answer ? 'good' : i === view.picked ? 'bad' : '') : ''))).join('')}</div>`;
+  function wordAfter(w) {
+    const mean = esc(meaningOf(w));
+    return `${view.ok !== undefined ? `<p class="feedback ${view.ok ? 'good' : 'bad'}" role="status">${view.ok ? t('correct') : t('wrong')}</p>` : ''}${wordFace(w)}${sayBtns(w.w)}
+      ${w.ex ? `<p class="en">${esc(w.ex)}</p>${sayBtns(w.ex)}` : ''}
+      ${high() ? `<details class="trans"><summary>${t('showMeaning')}</summary><p>${mean}</p></details>` : `<p class="muted">${mean}</p>`}
+      ${btn('grade', t('next'), view.ok ? 1 : 0, 'primary huge')}`;
+  }
+  function wordStage(w) {
+    const mode = wordMode(w);
+    if (mode === 'legacy') return legacyWord(w);
+    if (mode === 'pick' || mode === 'type') {
+      if (!view.shown && view.autoFor !== w.id) { view.autoFor = w.id; setTimeout(() => Speech.say(w.w, rate()), 300); }
+    }
+    if (mode === 'type') return card(`<p class="wq">${t('wqType')}</p>${view.shown ? wordAfter(w)
+      : `<button type="button" class="btn primary huge" data-action="say" data-arg="${esc(w.w)}">${t('listenWord')}</button>
+         <form data-form="word"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('wqType')}"><button class="btn primary">${t('check')}</button></form>`}`, 'wstage');
+    wordOpts(w, mode);
+    if (mode === 'meaning') return card(`<p class="wq">${t('wqMeaning')}</p>${wordFace(w)}${sayBtns(w.w)}${optBtns()}${view.shown ? `${w.ex ? `<p class="en">${esc(w.ex)}</p>` : ''}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary huge')}` : ''}`, 'wstage');
+    return card(`<p class="wq">${t('wqPick')}</p>${view.shown ? '' : `<button type="button" class="btn primary huge" data-action="say" data-arg="${esc(w.w)}">${t('listenWord')}</button>`}${optBtns()}${view.shown ? wordAfter(w) : ''}`, 'wstage');
+  }
+  function legacyWord(w) {
+    const c = S.srs[w.id], produce = c && c.box >= 2, meaning = meaningOf(w);
+    if (produce) return card(`<p class="question">${esc(meaning)}</p><p>${t('typeWord')}</p>
+      ${view.shown ? `<p class="feedback ${view.ok ? 'good' : 'bad'}">${view.ok ? t('correct') : t('wrong') + ' ' + esc(w.w)}</p>${sayBtns(w.w)}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary')}`
+        : `<form data-form="word"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">${t('check')}</button></form>`}`, 'wstage');
+    return card(`<p class="wword">${esc(w.w)}</p>${sayBtns(w.w)}
+      ${view.shown ? `<p class="big">${esc(meaning)}</p>${w.ex ? `<p>${esc(w.ex)}</p>${sayBtns(w.ex)}` : ''}<div class="row">${btn('grade', t('forgot'), 0, 'bad')}${btn('grade', t('knew'), 1, 'good')}</div>`
+        : btn('reveal', t('reveal'), '', 'primary')}`, 'wstage');
   }
 
   /* ---------- main views ---------- */
   const dayNumber = () => Math.floor((new Date(today() + 'T12:00') - new Date(S.start + 'T12:00')) / 864e5) + 1;
-  const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('indicators'), 'me')}${btn('nav', t('resources'), 'res')}</div>`;
+
+  /* ---------- the snow leopard ---------- */
+  const activeDays = () => Object.keys(S.days).filter(d => Object.values(S.days[d].done || {}).some(Boolean)).sort();
+  const daysAway = () => { const l = activeDays().pop(); return l ? Math.round((new Date(today() + 'T12:00') - new Date(l + 'T12:00')) / 864e5) : 0; };
+  const petStage = () => { const r = C.rank(S.xp); return r >= 8 ? 4 : r >= 5 ? 3 : r >= 3 ? 2 : 1; };
+  const petMood = () => { const d = daysAway(); return d >= 4 ? 'weak' : d >= 2 ? 'sad' : S.days[today()] && Object.values(S.days[today()].done || {}).some(Boolean) ? 'happy' : 'ok'; };
+  function petSvg(st, mood) {
+    const sc = [0, .78, .88, .97, 1.06][st], fur = '#f1f3fa', shade = '#cdd3e6', spot = '#555d7e';
+    const spots = [[78, 100], [96, 94], [112, 102], [88, 118], [104, 120], [70, 114], [124, 112], [84, 88], [120, 90]].slice(0, 2 + st * 2)
+      .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${st >= 3 ? 5.5 : 4.5}" fill="none" stroke="${spot}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="1.7" fill="${spot}"/>`).join('');
+    const eye = (x) => mood === 'happy' ? `<path d="M${x - 5} 78q5-7 10 0" fill="none" stroke="#2c3350" stroke-width="2.6" stroke-linecap="round"/>`
+      : mood === 'weak' ? `<path d="M${x - 5} 77h10" stroke="#2c3350" stroke-width="2.6" stroke-linecap="round"/>`
+      : `<circle cx="${x}" cy="77" r="5.2" fill="#9fdcff" stroke="#2c3350" stroke-width="1.4"/><circle cx="${x}" cy="${mood === 'sad' ? 78 : 77}" r="2.4" fill="#1d2238"/>${mood === 'sad' ? `<path d="M${x - 6} 70l11 ${x < 150 ? 3 : -3}" stroke="${shade}" stroke-width="3" stroke-linecap="round"/>` : ''}`;
+    const mouth = mood === 'happy' ? 'M147 90q-4 6-9 2M147 90q4 6 9 2' : mood === 'ok' ? 'M147 90q-3 4-8 2M147 90q3 4 8 2' : 'M139 96q8-6 16 0';
+    const ruff = st >= 3 ? `<circle cx="146" cy="82" r="35" fill="${shade}"/><circle cx="124" cy="92" r="14" fill="${shade}"/><circle cx="168" cy="92" r="14" fill="${shade}"/>` : '';
+    const aura = st >= 4 ? `<defs><radialGradient id="pg"><stop offset="0" stop-color="#a98bff" stop-opacity=".55"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="92" r="92" fill="url(#pg)"/>
+      <path d="M30 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM172 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#d9c8ff"/>` : '';
+    const gem = st >= 4 ? `<path d="M128 100l6 6-6 8-6-8z" fill="#7a4bff" stroke="#fff" stroke-width="1.5"/>` : '';
+    return `<svg class="pet-svg" viewBox="0 20 200 140" role="img" aria-label="${esc(t('petName'))}">${aura}
+      <g transform="translate(100 148) scale(${sc}) translate(-100 -148)"><g class="breath">
+        <g class="tail"><path d="M56 112C26 116 8 96 18 64" fill="none" stroke="${fur}" stroke-width="15" stroke-linecap="round"/><path d="M56 112C26 116 8 96 18 64" fill="none" stroke="${spot}" stroke-width="15" stroke-dasharray="3 11" stroke-linecap="butt" opacity=".75"/></g>
+        <rect x="62" y="120" width="17" height="28" rx="8.5" fill="${shade}"/><rect x="120" y="122" width="17" height="26" rx="8.5" fill="${shade}"/>
+        <ellipse cx="98" cy="112" rx="52" ry="30" fill="${fur}" stroke="${shade}" stroke-width="2"/>${spots}
+        <rect x="80" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${shade}" stroke-width="2"/><rect x="132" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${shade}" stroke-width="2"/>
+        <ellipse cx="89" cy="148" rx="11" ry="5" fill="${fur}" stroke="${shade}" stroke-width="2"/><ellipse cx="141" cy="148" rx="11" ry="5" fill="${fur}" stroke="${shade}" stroke-width="2"/>
+        ${ruff}<circle cx="128" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/><circle cx="164" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/><circle cx="128" cy="59" r="4" fill="${spot}"/><circle cx="164" cy="59" r="4" fill="${spot}"/>
+        <circle cx="146" cy="80" r="27" fill="${fur}" stroke="${shade}" stroke-width="2"/>
+        <path d="M130 62l4 6M162 62l-4 6M146 56v8" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>
+        ${eye(136)}${eye(156)}<path d="M142 85h10l-5 5z" fill="#d98fa0"/><path d="${mouth}" fill="none" stroke="#2c3350" stroke-width="2" stroke-linecap="round"/>
+        <path d="M128 88l-14-2M128 92l-14 3M164 88l14-2M164 92l14 3" stroke="${shade}" stroke-width="1.6" stroke-linecap="round"/>${gem}
+      </g></g></svg>`;
+  }
+  function petCard(big) {
+    const st = petStage(), mood = petMood(), r = C.rank(S.xp), next = [0, 3, 5, 8][st];
+    const bar = next ? `<div class="meter"><span>${t('petGrow')}</span><b>${S.xp - C.rankStart(r)}/${C.rankStart(r + 1) - C.rankStart(r)} XP</b><progress max="${C.rankStart(next) - C.rankStart([0, 1, 3, 5][st])}" value="${Math.min(S.xp - C.rankStart([0, 1, 3, 5][st]), C.rankStart(next) - C.rankStart([0, 1, 3, 5][st]))}"></progress></div>` : '';
+    return card(`<div class="pet pet-${mood} ${big ? 'large' : ''}">${petSvg(st, mood)}<div class="petText"><h3>${t('petName')} · ${t('petSt' + st)}</h3><p class="muted">${t('petM_' + mood)}</p></div></div>${big ? bar + hint(t('petFood')) : ''}`);
+  }
+  const petCall = () => S.start && daysAway() >= 2 && S.petSeen !== today()
+    ? card(`<div class="pet pet-${daysAway() >= 4 ? 'weak' : 'sad'}">${petSvg(petStage(), daysAway() >= 4 ? 'weak' : 'sad')}<div class="petText"><h3>${t('petCall')}</h3><p>${t('petCallText')}</p></div></div>${btn('startStep', t('startSession'), (daySteps()[0] || {}).id || 'lesson', 'primary')}${btn('petLater', t('petLater'), '', 'ghost')}`, 'focus') : '';
+
+  const idx3 = () => ({ en: 0, ru: 1, kk: 2 })[lang()] ?? 0;
+  const aidHtml = (why, topic) => {
+    const parts = [];
+    if (S.logic) {
+      if (why) parts.push(`<h3>${t('whyTitle')}</h3><p>${esc(why[idx3()] || why[0])}</p>`);
+      else { const L = DB.lessons.find(x => x.id === topic); if (L) parts.push(`<h3>${t('ruleTitle')}</h3><p>${esc(tx(L.rule))}</p><p class="formula">${esc(L.formula)}</p>`); }
+    }
+    const sm = S.simple && topic && DB.simple?.[topic];
+    if (sm) parts.push(`<h3>${t('plainTitle')}</h3><p>${esc(sm[idx3()] || sm[0])}</p>`);
+    return parts.length ? card(parts.join(''), 'focus') : '';
+  };
+  const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('resources'), 'res')}</div>`;
   const meter = (name, pct) => `<div class="meter"><span>${name}</span><b>${pct === null ? '—' : pct + '%'}</b><progress max="100" value="${pct || 0}"></progress></div>`;
 
   function problems() {
@@ -361,9 +485,11 @@
   const packPct = p => Math.round(100 * p.items.filter(w => S.srs[w.id]?.box >= 1).length / p.items.length);
   const lifePct = () => Math.round(100 * lifeItems().filter(w => S.srs[w.id]?.box >= 1).length / lifeItems().length);
   const BLOCKS = [['A', ['A1', 'A2'], true], ['B', ['B1', 'B2'], true], ['C', ['C1', 'C2'], false]];
-  const lessonList = l => `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span>${i + 1}. ${esc(tx(x.title))}</span><span>${C.isCore(x.id) ? '<b class="badge">80/20</b> ' : ''}${S.lessons[x.id]?.passed ? '✓' : ''}</span>`, x.id, 'item')).join('')}</div>`;
-  const textBtn = x => btn('text', `<span>${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item');
-  const dialogBtn = d => btn('dialog', `<span>${esc(tx(d.title))}</span><small>${S.read?.[d.id] ? '✓ ' : ''}${d.level}</small>`, d.id, 'item');
+  const gearBtn = () => `<button type="button" class="btn gear" data-action="nav" data-arg="settings" aria-label="${esc(t('settings'))}">${ICONS.gear}</button>`;
+  const princBtn = mod => btn('principle', t('princBtn'), mod, 'small princ');
+  const lessonList = l => `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span class="num">${i + 1}</span><span class="grow">${esc(tx(x.title))}</span><span class="tags">${C.isCore(x.id) ? `<b class="badge">${t('coreTag')}</b>` : ''}${S.lessons[x.id]?.passed ? '<b class="ok">✓</b>' : ''}</span>`, x.id, 'item rich')).join('')}</div>`;
+  const textBtn = x => btn('text', `<span class="num">${ICONS.text}</span><span class="grow">${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level}</small>`, x.id, 'item rich');
+  const dialogBtn = d => btn('dialog', `<span class="num">${ICONS.dialog}</span><span class="grow">${esc(tx(d.title))}</span><small>${S.read?.[d.id] ? '✓ ' : ''}${d.level}</small>`, d.id, 'item rich');
   const nextFirst = (a, b) => !!S.read?.[a.id] - !!S.read?.[b.id] || (b.level === S.level) - (a.level === S.level);
   // where each step of the session leads
   function stepTarget(id) {
@@ -449,7 +575,7 @@
   const Views = {
     listenIntro() {
       return `<h1>${t('listenPart')}</h1>${card(`<p>${t('listenIntro')}</p>${hint(t('listenMore'), t('more_info'))}`)}
-        ${card(voicePicker())}
+        ${card(charPicker() + speedPicker())}${voicePicker()}
         ${btn('listenStart', t('start'), '', 'primary huge')}${btn('listenSkip', t('listenSkip'), '', 'ghost')}`;
     },
     result() {
@@ -465,7 +591,7 @@
           : same ? btn('nav', t('finish'), 'today', 'primary huge')
           : `${btn('setLevel', `${t('applyLevel')} ${view.study}`, view.study, 'primary huge')}${btn('nav', `${t('keepLevel')} ${S.level}`, 'today')}`}
         ${view.missed.length ? `<details class="card"><summary>${t('mistakesShow')} (${view.missed.length})</summary>${view.missed.map(m =>
-          `<div class="miss"><small>${esc(m.level)}</small>${m.say ? `<p class="muted">${esc(m.say)}</p>` : ''}<p>${esc(m.q)}</p><p class="bad">${t('yours')}: ${m.value === null ? t('dontKnow') : esc(m.value)}</p><p class="good">${t('rightIs')}: ${esc(m.a)}</p>${S.start && unlockedLesson(m.lesson) ? btn('openWeak', t('openLesson'), m.lesson, 'small') : ''}</div>`).join('')}</details>` : ''}
+          `<div class="miss"><small>${esc(m.level)}</small>${m.say ? `<p class="muted">${esc(m.say)}</p>` : ''}<p>${esc(m.q)}</p><p class="bad">${t('yours')}: ${m.value === null ? t('dontKnow') : esc(m.value)}</p><p class="good">${t('rightIs')}: ${esc(m.a)}</p>${aidHtml(m.why, m.lesson)}${S.start && unlockedLesson(m.lesson) ? btn('openWeak', t('openLesson'), m.lesson, 'small') : ''}</div>`).join('')}</details>` : ''}
         ${card(`<p><b>${t('grammarOnly')}</b></p>${hint(t('grammarOnlyMore'), t('more_info'))}<a class="btn" href="https://www.efset.org" target="_blank" rel="noopener">${t('efset')}</a>`)}
         ${levelPicker()}`;
     },
@@ -475,13 +601,16 @@
         ${btn('nav', t('finish'), 'today', 'ghost')}`;
     },
     library() {
-      return `<h1>${t('library')}</h1>${hint(t('libraryHint'))}` + BLOCKS.map(([id, lv, focus]) => {
+      return `<div class="top"><h1>${t('library')}</h1>${princBtn('library')}</div>${hint(t('libraryHint'))}` + BLOCKS.map(([id, lv, focus]) => {
         const ls = DB.lessons.filter(x => lv.includes(x.level)), done = ls.filter(x => S.lessons[x.id]?.passed).length;
         const tn = DB.texts.filter(x => lv.includes(x.level)).length, dn = DB.dialogs.filter(x => lv.includes(x.level)).length;
         return `<button type="button" class="shelf shelf-${id.toLowerCase()} ${focus ? 'focusShelf' : ''}" data-action="shelf" data-arg="${id}">
-          <span class="shelfName">${lv.join('–')}</span>${focus ? `<b class="badge">${t('mainFocus')}</b>` : ''}${lv.includes(S.level) ? `<b class="badge">${t('youHere')}</b>` : ''}
-          <span>${t('l_' + id)}</span><small>${ls.length} ${t('lessonsN')} · ${tn} ${t('textsN')} · ${dn} ${t('dialogsN')}</small><progress max="${ls.length}" value="${done}"></progress></button>`;
-      }).join('') + `<h2>${t('lifeTitle')}</h2><div class="stack">${PACKS.map(p => btn('pack', `<span>${esc(tx(p))}</span><small>${packPct(p)}%</small>`, p.id, 'item')).join('')}</div>`;
+          <span class="shelfTop"><span class="shelfName">${lv.join('–')}</span><span class="shelfBadges">${focus ? `<b class="badge">${t('mainFocus')}</b>` : ''}${lv.includes(S.level) ? `<b class="badge solid">${t('youHere')}</b>` : ''}</span></span>
+          <span class="shelfTitle">${t('l_' + id)}</span>
+          <span class="pills"><i>${ICONS.lesson}${ls.length} ${t('lessonsN')}</i><i>${ICONS.text}${tn} ${t('textsN')}</i><i>${ICONS.dialog}${dn} ${t('dialogsN')}</i></span>
+          <span class="shelfProg"><progress max="${ls.length}" value="${done}"></progress><b>${done}/${ls.length}</b></span></button>`;
+      }).join('') + `<h2>${t('lifeTitle')}</h2><div class="tiles">${PACKS.map(p => btn('pack', `<b class="pct">${packPct(p)}%</b><span class="grow">${esc(tx(p))}</span><progress max="100" value="${packPct(p)}"></progress>`, p.id, 'tile')).join('')}</div>
+        <h2>${t('tools')}</h2>${hint(t('toolsHint'))}${hub()}`;
     },
     shelf() {
       const [, lv] = BLOCKS.find(b => b[0] === view.id);
@@ -501,7 +630,7 @@
       return `${back()}<h1>${t('more')}</h1>${playerBar()}
         ${card(`<h3>${t('todayTask')}</h3><p>${esc(tx(taskText(dayTask())))}</p>${S.tasks[dayTask()[0]] === today() ? '<p class="check">✓</p>' : btn('taskDone', t('markDone'), dayTask()[0], 'primary')}`)}
         ${pr.length ? card(`<h3>${t('weak')}</h3><p>${pr[0][0]}</p>${pr[0][1]}`, 'warn') : ''}
-        ${hub()}${btn('nav', t('course'), 'course')}
+        <div class="hub">${btn('nav', t('course'), 'course')}${btn('nav', t('tests'), 'tests')}</div>
         ${S.mistakes.length ? btn('mistakes', `${t('mistakes')} (${S.mistakes.length})`) : ''}`;
     },
     lab() {
@@ -640,26 +769,27 @@
       const d = dayRec(), dayNo = dayNumber(), steps = daySteps();
       const at = steps.findIndex(s => !d.done[s.id]), step = steps[at];
       const month = C.project(S.known, S.minutes, S.perWeek, 1), now = lifePct(), then = Math.min(100, Math.round(now + 100 * month.life / lifeItems().length));
-      return `<h1>${t('day')} ${dayNo} <small>/ 90</small></h1><p class="muted">${S.level} · ${C.streak(S.days, today())} ${t('streak')} · ${minutesLabel(S.minutes)}</p>
+      return `${petCall()}<div class="top"><h1>${t('day')} ${dayNo} <small>/ 90</small></h1>${gearBtn()}</div><div class="row center-y"><span class="muted">${S.level} · ${C.streak(S.days, today())} ${t('streak')} · ${minutesLabel(S.minutes)}</span>${princBtn('today')}</div>
         ${card(`<div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div><ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${d.done[s.id] ? '✓ ' : ''}${t('p_' + s.id)} <small>${s.minutes} ${t('min')}</small>${s.id === 'listen' && S.moreListening && !d.done[s.id] ? `<br><small>${t('boosted')}${listenNeed() > 1 ? ` · ${d.listened || 0}/${listenNeed()} ${t('recordings')}` : ''}</small>` : ''}${s.id === 'lesson' && !d.done[s.id] && weakLesson() ? `<br><small>${esc(tx(weakLesson().title))} · ${t('fromTest')}</small>` : ''}</li>`).join('')}</ol>
           ${step ? `${btn('startStep', at === 0 ? t('startSession') : `${t('continueS')}: ${t('p_' + step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
             : `<p class="feedback good">${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}`}`, 'focus')}
+        ${petCard(false)}
         ${card(`<p>${cheer()}</p>${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}<br>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : btn('nav', t('whyAsk'), 'awards', 'ghost small')}`)}
         ${card(`<p>${t('r_life')}: <b>${now}%</b></p><p class="muted">${t('inMonth')}: ${then}%</p>${btn('nav', t('skills'), 'skills')}`)}
         <div class="hub">${btn('nav', t('library'), 'library')}${btn('nav', t('more'), 'more')}</div>`;
     },
     course() {
-      return `<h1>${t('course')}</h1>${hub()}${hint(t('coreNote'))}` + C.LEVELS.map(l => {
+      return `<div class="top"><h1>${t('course')}</h1>${princBtn('course')}</div>${hint(t('coreNote'))}` + C.LEVELS.map(l => {
         const ls = levelLessons(l), done = ls.filter(x => S.lessons[x.id]?.passed).length;
         return `<h2>${l} <small>${done}/${ls.length}</small></h2>` + (unlocked(l)
-          ? `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span>${i + 1}. ${esc(tx(x.title))}</span><span>${C.isCore(x.id) ? '<b class="badge">80/20</b> ' : ''}${S.lessons[x.id]?.passed ? '✓' : ''}</span>`, x.id, 'item')).join('')}
-             ${done === ls.length ? btn('final', t('levelTest') + (S.finals[l] ? ` ✓ ${S.finals[l]}%` : ''), l, 'primary') : ''}</div>`
+          ? `${lessonList(l)}${done === ls.length ? btn('final', t('levelTest') + (S.finals[l] ? ` ✓ ${S.finals[l]}%` : ''), l, 'primary') : ''}`
           : `<p class="muted">—</p>`);
       }).join('');
     },
     lesson() {
       const L = DB.lessons.find(x => x.id === view.id);
       return `${view.back === 'result' ? btn('reviewTest', t('back'), '', 'ghost') : btn('nav', t('back'), 'course', 'ghost')}<h1>${esc(tx(L.title))}</h1>
+        ${S.simple && DB.simple?.[L.id] ? card(`<h3>${t('plainTitle')}</h3><p>${esc(DB.simple[L.id][idx3()] || DB.simple[L.id][0])}</p>`, 'focus') : ''}
         ${card(`<h2>${t('rule')}</h2><p>${esc(tx(L.rule))}</p><p class="formula">${esc(L.formula)}</p>`)}
         <h2>${t('examples')}</h2>${L.examples.map(e => card(`<p class="en">${esc(e.en)}</p>${sayBtns(e.en)}
           ${lang() !== 'en' ? `<details><summary>${t('showTr')}</summary><p>${esc(e[lang()])}</p></details>` : ''}`)).join('')}
@@ -668,21 +798,14 @@
     words() {
       const q = queue();
       const learned = Object.entries(S.srs).filter(([k, c]) => !k.startsWith('f:') && c.box >= 3).length;
-      const head = `<h1>${t('words')}</h1>${btn('nav', t('formulaCards'), 'cards')}<p class="muted">${learned} ${t('learned')} · ${q.length}</p>`;
+      const head = `<div class="top"><h1>${t('words')}</h1>${princBtn('words')}</div>
+        <div class="chips">${['mix', 'type', 'choose'].map(k => btn('wmode', t('wm_' + k), k, S.wmode === k ? 'primary small' : 'small')).join('')}</div>
+        <p class="muted">${learned} ${t('learned')} · ${q.length}</p>`;
       const w = q[0];
       let body;
       if (!w) body = card(t('doneWords'));
-      else {
-        const c = S.srs[w.id], produce = c && c.box >= 2;
-        const meaning = meaningOf(w);
-        if (produce) body = card(`<p class="question">${esc(meaning)}</p><p>${t('typeWord')}</p>
-          ${view.shown ? `<p class="feedback ${view.ok ? 'good' : 'bad'}">${view.ok ? t('correct') : t('wrong') + ' ' + esc(w.w)}</p>${sayBtns(w.w)}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary')}`
-            : `<form data-form="word"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">${t('check')}</button></form>`}`);
-        else body = card(`<p class="question">${esc(w.w)}</p>${sayBtns(w.w)}
-          ${view.shown ? `<p class="big">${esc(meaning)}</p>${w.ex ? `<p>${esc(w.ex)}</p>${sayBtns(w.ex)}` : ''}<div class="row">${btn('grade', t('forgot'), 0, 'bad')}${btn('grade', t('knew'), 1, 'good')}</div>`
-            : btn('reveal', t('reveal'), '', 'primary')}`);
-      }
-      return head + body + `<details class="card"><summary>${t('addWord')}</summary><form data-form="add">
+      else body = wordStage(w);
+      return head + body + `<div class="hub">${btn('nav', t('formulaCards'), 'cards')}</div><details class="card"><summary>${t('addWord')}</summary><form data-form="add">
         <label>${t('word')}<input name="w" required maxlength="60"></label><label>${t('meaning')}<input name="m" required maxlength="160"></label><button class="btn">${t('add')}</button></form></details>`;
     },
     speak() {
@@ -690,7 +813,7 @@
       const ds = DB.dialogs.filter(x => unlocked(x.level)).sort(nextFirst), readList = DB.texts.filter(x => unlocked(x.level)).sort(nextFirst);
       // a short list: the next recordings to do, the rest on request
       const short = list => (view.all ? list : list.slice(0, 5));
-      return `<h1>${t('speak')}</h1>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
+      return `<div class="top"><h1>${t('speak')}</h1>${princBtn('speak')}</div>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
         <h2>${t('texts')}</h2><div class="stack">${short(readList).map(textBtn).join('')}</div>
         <h2>${t('dialogs')}</h2><div class="stack">${short(ds).map(dialogBtn).join('')}</div>
         ${view.all ? '' : btn('showAll', `${t('showAll')} (${readList.length + ds.length})`, '', 'ghost')}
@@ -723,21 +846,31 @@
       const f = C.forecast(S.known, S.minutes, S.perWeek);
       const learned = Object.entries(S.srs).filter(([k, c]) => !k.startsWith('f:') && c.box >= 3).length;
       const pr = problems();
-      return `<h1>${t('me')}</h1>${btn('nav', t('skills'), 'skills', 'primary huge')}
+      return `<div class="top"><h1>${t('me')}</h1>${gearBtn()}</div>${petCard(true)}${playerBar()}${btn('nav', t('skills'), 'skills', 'primary huge')}
         ${card(`<h2>${t('current')}</h2>${C.SKILLS.map(k => meter(t('sk_' + k), C.accuracy(S.skill[k]))).join('')}
           ${hint(t('currentNote'))}<p>${t('learned')}: ${learned} · ${t('week')}: ${C.lastDays(S.days, today())}/7</p>`)}
         ${S.lastTest ? btn('reviewTest', t('reviewLast')) : ''}
         ${card(`<h2>${t('weak')}</h2>${pr.length ? `<ul class="weaklist">${pr.map(([a, b]) => `<li>${a} ${b}</li>`).join('')}</ul>` : `<p>${t('noWeak')}</p>`}`)}
-        ${hub()}
         ${card(`<h2>${t('stats')}</h2><p>${t('lessonsDone')}: ${passed}/${DB.lessons.length}</p><p>${t('words')}: ${Object.keys(S.srs).filter(k => !k.startsWith('f:')).length}/${allWords().length}</p>
-          <p>${C.streak(S.days, today())} ${t('streak')}</p><p>${t('forecast')}: <b>${f.level}</b></p>${hint(t('forecastNote'))}`)}
+          <p>${C.streak(S.days, today())} ${t('streak')}</p><p>${t('forecast')}: <b>${f.level}</b></p>${hint(t('forecastNote'))}`)}`;
+    },
+    settings() {
+      return `${btn('nav', t('back'), 'me', 'ghost')}<h1>${t('settings')}</h1>
+        ${card(`<h2>${t('secListen')}</h2>${charPicker()}${speedPicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>`)}
+        ${voicePicker()}
+        ${card(`<h2>${t('secAids')}</h2>${toggle('simple', 'simpleToggle', 'simpleNote')}${toggle('logic', 'logicToggle', 'logicNote')}${tonePicker()}`)}
+        ${card(timePicker())}
+        ${!high() ? card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>`) : ''}
+        ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
+        ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
-        ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
-        ${card(`<h2>${t('settings')}</h2>${voicePicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>${tonePicker()}${timePicker()}
-          ${!high() ? `<p>${t('language')}</p><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>` : ''}
-          <div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
+    },
+    principle() {
+      const mods = ['test', 'course', 'words', 'speak', 'library', 'today'];
+      return `${btn('nav', t('back'), ['today', 'course', 'words', 'speak', 'library'].includes(view.from) ? view.from : 'today', 'ghost')}<h1>${t('princTitle')}</h1>
+        ${card(`<p>${t('princIntro')}</p>`, 'focus')}` + mods.map(m => card(`<h3>${t('pr_' + m)}</h3><p><b>${t('prLess')}:</b> ${t('pr_' + m + '_a')}</p><p><b>${t('prGain')}:</b> ${t('pr_' + m + '_b')}</p>`, view.mod === m || (view.mod === 'speak' && m === 'speak') ? 'focus' : '')).join('');
     }
   };
   const recorder = () => `<div class="card recorder">${btn('rec', t('record'), '', 'primary')}<div id="playback"></div></div>`;
@@ -747,7 +880,7 @@
     nav: a => go(a),
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
-    test: () => startRun('placement', DB.test.map(q => choice(q.q, q.a, q.wrong, { level: q.level, lesson: q.lesson }))),
+    test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] }))),
     minutes: a => { S.minutes = Number(a); view.sim = null; save(); render(); },
     perWeek: a => { S.perWeek = Number(a); save(); render(); },
     shelf: a => go('shelf', { id: a }),
@@ -759,7 +892,7 @@
     recoPhrase: a => listen(a),
     recoFree: () => listen(null),
     toPlan: () => go('today'),
-    listenStart: () => startRun('listening', DB.listen.map(q => choice(q.q, q.a, q.wrong, { level: q.level, say: q.say, skill: 'listening' })), { grammar: view.grammar }),
+    listenStart: () => startRun('listening', DB.listen.map((q, i) => choice(q.q, q.a, q.wrong, { level: q.level, say: q.say, skill: 'listening', why: DB.why?.L?.[i + 1] })), { grammar: view.grammar }),
     listenSkip: () => { Speech.halt(); finishTest(view.name === 'quiz' ? run.grammar : view.grammar, null); },
     playListen: playListening,
     tone: a => { S.tone = a; save(); render(); },
@@ -803,7 +936,7 @@
     unpick: a => { if (!run.answered) { run.items[run.i].picked.splice(Number(a), 1); render(); } },
     checkBuild: () => { const it = run.items[run.i]; answer(it.picked.map(n => it.bank[n]).join(' ')); },
     say: a => speakText(a, 1),
-    slow: a => speakText(a, .65),
+    slow: a => speakText(a, .7),
     done: a => { mark(a); render(); },
     reveal: () => { view.shown = true; render(); },
     gradeF: a => {
@@ -837,6 +970,12 @@
       render();
     },
     showAll: () => { view.all = true; render(); },
+    char: a => { S.char = a; S.voice = ''; if (a === 'uk') S.accent = 'en-GB'; if (a === 'us') S.accent = 'en-US'; Speech.prefer('', S.accent); Speech.setStyle(a); save(); render(); actions.voiceTest(); },
+    speed: a => { S.speed = a; save(); render(); actions.voiceTest(); },
+    petLater: () => { S.petSeen = today(); save(); render(); },
+    principle: a => go('principle', { mod: a, from: view.name }),
+    wmode: a => { S.wmode = a; save(); view = { name: 'words' }; render(); },
+    wpick: a => { if (view.shown) return; view.picked = Number(a); view.ok = view.opts[view.picked] === view.answer; view.shown = true; render(); },
     text: a => go('text', { id: a }),
     textQuiz: a => startRun('text', DB.texts.find(x => x.id === a).questions.map(q => choice(q.q, q.a, q.wrong, { skill: 'reading' })), { id: a }),
     dialog: a => go('dialog', { id: a }),
@@ -882,7 +1021,9 @@
       onError: code => { box.textContent = t(code === 'not-allowed' ? 'noMic' : code === 'unsupported' ? 'recoNone' : !navigator.onLine || code === 'network' ? 'recoOffline' : 'recoFail'); }
     });
   }
-  function speakText(text, rate) { if (!Speech.say(text, rate)) alert(t('noVoice')); }
+  const RATES = { slow: .9, normal: 1.1, fast: 1.25 };
+  const rate = () => RATES[S.speed] || 1.1;
+  function speakText(text, mult = 1) { if (!Speech.say(text, rate() * mult)) alert(t('noVoice')); }
 
   const forms = {
     dictation: f => { const v = f.v.value.trim(); if (v) answer(v); },
@@ -920,21 +1061,21 @@
   document.addEventListener('click', e => { const el = e.target.closest('[data-action]'); if (el) actions[el.dataset.action]?.(el.dataset.arg, el); });
   document.addEventListener('submit', e => { e.preventDefault(); forms[e.target.dataset.form]?.(e.target.elements); });
   document.addEventListener('change', async e => {
-    if (e.target.dataset.pick === 'voice') { S.voice = e.target.value; Speech.prefer(S.voice, S.accent); save(); actions.voiceTest(); return; }
-    if (['showTr', 'moreListening'].includes(e.target.dataset.toggle)) { S[e.target.dataset.toggle] = e.target.checked; save(); render(); return; }
+    if (e.target.dataset.pick === 'voice') { S.voice = e.target.value; S.char = 'own'; Speech.prefer(S.voice, S.accent); Speech.setStyle('own'); save(); actions.voiceTest(); return; }
+    if (['showTr', 'moreListening', 'simple', 'logic'].includes(e.target.dataset.toggle)) { S[e.target.dataset.toggle] = e.target.checked; save(); render(); return; }
     if (e.target.dataset.file !== 'import' || !e.target.files[0]) return;
-    try { const o = migrate(JSON.parse(await e.target.files[0].text())); if (!valid(o)) throw 0; S = o; Speech.prefer(S.voice, S.accent); save(); go('today'); }
+    try { const o = migrate(JSON.parse(await e.target.files[0].text())); if (!valid(o)) throw 0; S = o; Speech.prefer(S.voice, S.accent); Speech.setStyle(S.char); save(); go('today'); }
     catch (err) { alert(t('badFile')); }
   });
 
   document.addEventListener('gesturestart', e => e.preventDefault());
   document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 50));
   // phones deliver the voice list late
-  Speech.onVoices(() => { if (DB.test && ['me', 'listenIntro'].includes(view.name)) render(); });
+  Speech.onVoices(() => { if (DB.test && ['me', 'settings', 'listenIntro'].includes(view.name)) render(); });
   window.addEventListener('online', () => { if (DB.test && view.name !== 'quiz') render(); });
   window.addEventListener('offline', () => { if (DB.test && view.name !== 'quiz') render(); });
 
-  Promise.all(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j)))
+  Promise.all(['simple', 'why'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
   if ('serviceWorker' in navigator) {

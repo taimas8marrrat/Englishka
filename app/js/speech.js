@@ -1,10 +1,16 @@
 window.Speech = (() => {
   const synth = window.speechSynthesis;
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let voice = null, rec = null, reco = null, watchdog = null, wanted = '', accent = 'en-US', changed = () => {};
+  let style = 'clear', voice = null, rec = null, reco = null, watchdog = null, wanted = '', accent = 'en-US', changed = () => {};
   // joke and robotic voices that iPhone lists next to the normal ones
   const ODD = /\b(albert|fred|junior|ralph|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
   const CLEAR = [/samantha/i, /\bava\b/i, /allison/i, /google us english/i, /google uk english female/i, /karen/i, /susan/i, /daniel/i];
+  // phone voices have no gender field: it is guessed from the well known voice names
+  const FEM = /(samantha|\bava\b|allison|karen|susan|moira|tessa|fiona|kate|serena|victoria|zira|hazel|jenny|aria|emma|libby|sonia|female|nicky|joana|catherine|siri.*female|martha|stephanie|amy|joanna|salli|kimberly)/i;
+  const MAL = /(daniel|\balex\b|oliver|thomas|arthur|rishi|david|\bmark\b|guy|ryan|aaron|gordon|male|fred|lee|george|brian|matthew|justin|joey|russell|james|ryan|eric)/i;
+  // each character: wanted gender, pitch, speed multiplier (honest: only pitch and speed change, the timbre is the phone's)
+  const STYLES = { clear: { g: 'f', pitch: .92, rate: 1 }, deepman: { g: 'm', pitch: .78, rate: 1 }, santa: { g: 'm', pitch: .5, rate: .88 }, fawn: { g: 'f', pitch: 1.75, rate: 1.04 }, uk: { g: 'f', pitch: .95, rate: 1, lang: 'en-GB' }, us: { g: 'm', pitch: .95, rate: 1, lang: 'en-US' } };
+  const gender = v => (MAL.test(v.name || '') && !/female/i.test(v.name || '')) ? 'm' : FEM.test(v.name || '') ? 'f' : '?';
   const rank = v => { const i = CLEAR.findIndex(r => r.test(v.name || '')); return i < 0 ? CLEAR.length : i; };
   const tag = v => String(v.lang).replace('_', '-').toLowerCase();
   // best first: works offline, then the chosen accent, then a known clear voice
@@ -14,7 +20,15 @@ window.Speech = (() => {
     const normal = en.filter(v => !ODD.test(v.name || ''));
     return (normal.length ? normal : en).sort((a, b) => !!b.localService - !!a.localService || (tag(b) === accent.toLowerCase()) - (tag(a) === accent.toLowerCase()) || rank(a) - rank(b));
   }
-  function pick() { const v = voices(); voice = v.find(x => x.voiceURI === wanted) || v[0] || null; }
+  function pick() {
+    const v = voices(), st = STYLES[style] || STYLES.clear;
+    if (wanted) { voice = v.find(x => x.voiceURI === wanted) || null; if (voice) return; }
+    const lang = (st.lang || accent).toLowerCase();
+    const fit = v.filter(x => gender(x) === st.g), pool = (fit.length ? fit : v);
+    voice = pool.find(x => tag(x) === lang && x.localService) || pool.find(x => tag(x) === lang) || pool[0] || null;
+  }
+  const setStyle = k => { style = STYLES[k] ? k : 'clear'; pick(); };
+  const styles = () => Object.keys(STYLES);
   const prefer = (uri, lang) => { wanted = uri || ''; accent = lang || accent; pick(); };
   const onVoices = fn => { changed = fn; };
   const current = () => { pick(); return voice?.voiceURI; };
@@ -23,7 +37,7 @@ window.Speech = (() => {
     if (!synth) return false;
     pick(); synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = rate;
+    u.lang = voice ? voice.lang : 'en-US'; if (voice) u.voice = voice; u.rate = rate * (STYLES[style] || STYLES.clear).rate; u.pitch = wanted ? 1 : (STYLES[style] || STYLES.clear).pitch;
     synth.speak(u);
     return synth.getVoices().length === 0 || !!voice;
   }
@@ -88,5 +102,5 @@ window.Speech = (() => {
     if (reco) { reco.onend = reco.onerror = reco.onresult = null; reco.abort(); reco = null; }
     if (rec && rec.state === 'recording') { rec.cancelMeter(); rec.onstop = null; rec.stream.getTracks().forEach(t => t.stop()); rec.stop(); }
   }
-  return { say, voices, prefer, current, onVoices, toggle, halt, recognise, canRecognise };
+  return { say, setStyle, styles, voices, prefer, current, onVoices, toggle, halt, recognise, canRecognise };
 })();

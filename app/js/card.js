@@ -20,9 +20,9 @@ window.ProgressCard = (() => {
       for (const l of wrap(g, s, W - PAD * 2)) { y += size * gap; text(l, PAD, y, size, color, weight); }
     };
     const paint = () => {
-      g.fillStyle = '#f6f7f9'; g.fillRect(0, 0, W, canvas.height);
-      g.fillStyle = '#1f4bd8'; g.fillRect(0, 0, W, 210);
-      text('Englishka', PAD, 100, 64, '#ffffff', 800); text(d.title, PAD, 165, 36, '#dbe4ff', 500);
+      g.fillStyle = '#f6f3ff'; g.fillRect(0, 0, W, canvas.height);
+      g.fillStyle = '#6a3de8'; g.fillRect(0, 0, W, 210);
+      text('Englishka', PAD, 100, 64, '#ffffff', 800); text(d.title, PAD, 165, 36, '#e6dcff', 500);
       y = 225; lines(d.sub, 34, '#444b57');
       y += 30;
       const col = (W - PAD * 2 - 30) / 2;
@@ -43,17 +43,17 @@ window.ProgressCard = (() => {
           const ls = wrap(g, label, W - PAD * 2 - vw - 30);
           const top = y;
           for (const l of ls) { y += 44; text(l, PAD, y, 30, '#444b57'); }
-          text(value, W - PAD, top + 44, 36, '#1f4bd8', 800, 'right');
+          text(value, W - PAD, top + 44, 36, '#6a3de8', 800, 'right');
           y += 6;
         }
       }
-      if (d.quote) { y += 20; lines(d.quote, 40, '#1f4bd8', 1.35, 800); }
+      if (d.quote) { y += 20; lines(d.quote, 40, '#6a3de8', 1.35, 800); }
       for (const [title, body] of d.sections || []) { y += 34; lines(title, 36, '#111827', 1.35, 800); lines(body, 32, '#444b57', 1.4); }
       if (d.bars.length) heading(d.barsTitle);
       for (const [label, pct] of d.bars) {
         y += 46; text(label, PAD, y, 30, '#444b57'); text(`${pct}%`, W - PAD, y, 30, '#111827', 800, 'right');
         y += 12; g.fillStyle = '#e2e5ea'; g.fillRect(PAD, y, W - PAD * 2, 12);
-        g.fillStyle = '#1f4bd8'; g.fillRect(PAD, y, (W - PAD * 2) * pct / 100, 12); y += 12;
+        g.fillStyle = '#6a3de8'; g.fillRect(PAD, y, (W - PAD * 2) * pct / 100, 12); y += 12;
       }
       if (d.badges.length) { heading(d.badgesTitle); lines(d.badges.join(' · '), 30, '#14663a', 1.45, 600); }
       y += 24; lines(d.note, 24, '#5b6472');
