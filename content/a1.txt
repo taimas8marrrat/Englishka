@@ -1,0 +1,256 @@
+@be|To be: am, is, are|Глагол to be|To be етістігі
+E: Use am with I, is with he/she/it, are with you/we/they. Negative: add not. Question: put am/is/are first.
+R: I am, he/she/it is, you/we/they are. Отрицание: добавь not. Вопрос: am/is/are ставь в начало.
+K: I am, he/she/it is, you/we/they are. Болымсыз: not қосылады. Сұрақ: am/is/are сөйлем басына қойылады.
+x: I am a student.|Я студент.|Мен студентпін.
+x: She is at home.|Она дома.|Ол үйде.
+x: They are my friends.|Они мои друзья.|Олар менің достарым.
+x: He is not busy today.|Он сегодня не занят.|Ол бүгін бос емес.
+x: Are you ready?|Ты готов?|Сен дайынсың ба?
+q: I ___ from Kazakhstan.|am|is|are
+q: She ___ a doctor.|is|am|are
+q: We ___ very happy.|are|is|am
+q: ___ he your brother?|Is|Are|Am
+q: They ___ not at school.|are|is|am
+q: It ___ cold today.|is|are|am
+s: Introduce yourself: name, age, city, job.|Представься: имя, возраст, город, занятие.|Өзіңді таныстыр: атың, жасың, қалаң, кәсібің.
+@pronouns|My, your, his, her|Притяжательные местоимения|Меншіктеу есімдіктері
+E: my, your, his, her, its, our, their come before a noun and show who owns it.
+R: my, your, his, her, its, our, their ставятся перед существительным и показывают, чьё это.
+K: my, your, his, her, its, our, their зат есімнің алдында тұрып, кімдікі екенін көрсетеді.
+x: My name is Aruzhan.|Меня зовут Аружан.|Менің атым Аружан.
+x: His car is new.|Его машина новая.|Оның көлігі жаңа (ол — ер адам).
+x: Her brother is a student.|Её брат студент.|Оның бауыры студент (ол — әйел адам).
+x: Our house is small.|Наш дом маленький.|Біздің үй кішкентай.
+x: What is your number?|Какой у тебя номер?|Сенің нөмірің қандай?
+q: I have a dog. ___ name is Rex.|Its|Your|Their
+q: Maria is here with ___ mother.|her|his|she
+q: We love ___ city.|our|we|us
+q: Ali is doing ___ homework.|his|her|he
+q: They are in ___ room.|their|there|they
+q: Is this ___ phone, Dana?|your|you|yours
+s: Talk about your family using my, his, her.|Расскажи о семье с my, his, her.|my, his, her қолданып, отбасың туралы айт.
+@articles|Articles a, an, the|Артикли a, an, the|a, an, the артикльдері
+E: a/an = one, not specific (an before a vowel sound). the = a specific thing we both know.
+R: a/an — один из многих (an перед гласным звуком). the — конкретный, известный нам предмет.
+K: a/an — кез келген бір зат (дауысты дыбыс алдында an). the — екеуімізге белгілі нақты зат.
+x: I have a cat.|У меня есть кошка.|Менде мысық бар.
+x: She eats an apple.|Она ест яблоко.|Ол алма жейді.
+x: The cat is black.|Кошка чёрная.|Мысық қара.
+x: Open the door, please.|Открой дверь, пожалуйста.|Өтінемін, есікті аш.
+x: He is an engineer.|Он инженер.|Ол инженер.
+q: I need ___ pen.|a|an|—
+q: It is ___ old house.|an|a|—
+q: ___ sun is hot.|The|A|An
+q: She is ___ teacher.|a|an|—
+q: Wait ___ hour.|an|a|the
+q: I saw a film. ___ film was good.|The|A|An
+s: Describe five things on your table.|Опиши пять вещей на столе.|Үстеліңдегі бес затты сипатта.
+@plurals|Plurals and this/these|Множественное число, this/these|Көпше түр, this/these
+E: Add -s or -es; consonant + y -> -ies (city-cities). Irregular: man-men, child-children. this/that = one, these/those = many.
+R: Добавь -s или -es; согласная + y → -ies (city-cities). Исключения: man-men, child-children. this/that — один, these/those — много.
+K: -s немесе -es жалғанады; дауыссыз + y → -ies (city-cities). Ерекше: man-men, child-children. this/that — біреу, these/those — көп.
+x: These books are interesting.|Эти книги интересные.|Мына кітаптар қызықты.
+x: That man is my father.|Тот мужчина мой отец.|Анау кісі менің әкем.
+x: The children are in the park.|Дети в парке.|Балалар саябақта.
+x: I have two boxes.|У меня две коробки.|Менде екі қорап бар.
+x: Those cars are expensive.|Те машины дорогие.|Анау көліктер қымбат.
+q: one child, two ___|children|childs|childrens
+q: one box, three ___|boxes|boxs|box
+q: ___ shoes here are mine.|These|This|That
+q: ___ is my phone, here in my hand.|This|These|Those
+q: one man, five ___|men|mans|mens
+q: one city, two ___|cities|citys|cityes
+s: Point at things near and far: this, these, that, those.|Покажи на близкие и далёкие предметы, используя this/that и these/those.|Жақын және алыс заттарды көрсетіп айт.
+@havegot|Have and has|Глагол have|Have етістігі
+E: I/you/we/they have; he/she/it has. Negative: do not have, does not have.
+R: I/you/we/they have; he/she/it has. Отрицание: don't have, doesn't have.
+K: I/you/we/they have; he/she/it has. Болымсыз: don't have, doesn't have.
+x: I have a sister.|У меня есть сестра.|Менің әпкем бар.
+x: He has a new job.|У него новая работа.|Оның жаңа жұмысы бар.
+x: We do not have time.|У нас нет времени.|Бізде уақыт жоқ.
+x: Do you have a pen?|У тебя есть ручка?|Сенде қалам бар ма?
+x: She does not have a car.|У неё нет машины.|Оның көлігі жоқ.
+q: My friend ___ two brothers.|has|have|is
+q: I ___ a question.|have|has|am
+q: He does not ___ a dog.|have|has|having
+q: ___ she have a phone?|Does|Do|Is
+q: They ___ a big house.|have|has|are
+q: We ___ not have money.|do|does|are
+s: Say what you have and what you do not have.|Скажи, что у тебя есть и чего нет.|Сенде не бар, нең жоқ екенін айт.
+@thereis|There is / there are|Оборот there is / there are|There is / there are
+E: There is + one thing. There are + many things. It says that something exists in a place.
+R: There is + один предмет, there are + несколько. Значит «что-то где-то есть».
+K: There is + біреу, there are + бірнешеу. «Бір жерде бірдеңе бар» дегенді білдіреді.
+x: There is a bank near here.|Рядом есть банк.|Жақын жерде банк бар.
+x: There are two chairs in the room.|В комнате два стула.|Бөлмеде екі орындық бар.
+x: Is there a shop on your street?|На твоей улице есть магазин?|Сенің көшеңде дүкен бар ма?
+x: There are not many people.|Людей немного.|Адам көп емес.
+x: There is some water in the glass.|В стакане есть вода.|Стақанда су бар.
+q: There ___ a book on the table.|is|are|have
+q: There ___ five students here.|are|is|has
+q: ___ there a park near you?|Is|Are|Has
+q: There is ___ milk in the fridge.|some|a|many
+q: Are there ___ eggs?|any|a|much
+q: There ___ not any buses now.|are|is|have
+s: Describe your room with there is / there are.|Опиши свою комнату.|Бөлмеңді сипаттап бер.
+@present|Present Simple|Present Simple: привычки|Present Simple: әдет пен ақиқат
+E: For habits and facts. he/she/it adds -s: she works. Negative and question use do/does.
+R: Привычки и факты. С he/she/it добавляется -s. Отрицание и вопрос — с do/does.
+K: Әдет пен ақиқат үшін. he/she/it болса -s жалғанады. Болымсыз және сұраулы сөйлем do/does арқылы жасалады.
+x: I get up at seven.|Я встаю в семь.|Мен жетіде тұрамын.
+x: She works in an office.|Она работает в офисе.|Ол кеңседе жұмыс істейді.
+x: We do not watch TV.|Мы не смотрим телевизор.|Біз теледидар көрмейміз.
+x: Where do you live?|Где ты живёшь?|Сен қайда тұрасың?
+x: He does not eat meat.|Он не ест мясо.|Ол ет жемейді.
+q: She ___ English every day.|studies|study|studying
+q: They ___ in Astana.|live|lives|living
+q: ___ he like music?|Does|Do|Is
+q: I ___ not drink coffee.|do|does|am
+q: My father ___ early.|gets up|get up|getting up
+q: Where ___ you work?|do|does|are
+s: Tell about your normal day, at least eight sentences.|Расскажи про обычный день, минимум 8 предложений.|Әдеттегі күнің туралы кемінде 8 сөйлем айт.
+@frequency|How often: always, usually, never|Частота: always, never|Жиілік: always, never
+E: These words go before the main verb but after am/is/are.
+R: Эти слова стоят перед основным глаголом, но после am/is/are.
+K: Бұл сөздер негізгі етістіктің алдында, бірақ am/is/are-дан кейін тұрады.
+x: I always drink water in the morning.|Я всегда пью воду утром.|Мен таңертең әрқашан су ішемін.
+x: He is never late.|Он никогда не опаздывает.|Ол ешқашан кешікпейді.
+x: We usually walk to school.|Обычно мы ходим в школу пешком.|Біз әдетте мектепке жаяу барамыз.
+x: She sometimes reads at night.|Иногда она читает ночью.|Ол кейде түнде оқиды.
+x: How often do you play football?|Как часто ты играешь в футбол?|Футболды қаншалықты жиі ойнайсың?
+q: I ___ to bed late.|often go|go often|often goes
+q: She ___ happy.|is always|always are|always
+q: They ___ coffee.|never drink|drink never|never drinks
+q: ___ do you study? Every day.|How often|How much|How many
+q: He ___ his friends on Sunday.|usually meets|meets usually|usually meet
+q: We ___ tired on Friday.|are usually|usually|do usually
+s: Say what you always, often and never do.|Что ты делаешь всегда, часто, никогда?|Әрқашан, жиі, ешқашан не істейсің?
+@can|Can and cannot|Can: умею, могу|Can: істей аламын
+E: can + verb without to: ability or permission. Negative: cannot (can't).
+R: can + глагол без to: умение или разрешение. Отрицание: cannot (can't).
+K: can + to-сыз етістік: қабілет немесе рұқсат. Болымсыз: cannot (can't).
+x: I can swim.|Я умею плавать.|Мен жүзе аламын.
+x: She can speak three languages.|Она говорит на трёх языках.|Ол үш тілде сөйлей алады.
+x: We cannot come today.|Мы не можем прийти сегодня.|Біз бүгін келе алмаймыз.
+x: Can you help me?|Можешь мне помочь?|Маған көмектесе аласың ба?
+x: You can sit here.|Ты можешь сесть здесь.|Осында отыра аласың.
+q: He can ___ a car.|drive|to drive|drives
+q: ___ I open the window?|Can|Am|Does
+q: Birds ___ fly.|can|cans|are able
+q: I am sorry, I ___ hear you.|cannot|don't can|am not able
+q: She ___ cook very well.|can|cans|do can
+q: What ___ you do?|can|are|does
+s: Name five things you can do and two you cannot.|Назови 5 умений и 2 неумения.|Қолыңнан келетін 5, келмейтін 2 нәрсені айт.
+@imperative|Commands and requests|Просьбы и команды|Өтініш пен бұйрық
+E: Start with the verb: Open. Negative: Do not open. Add please to be polite.
+R: Начинай с глагола. Запрет: Don't + глагол. Please делает просьбу вежливой.
+K: Сөйлем етістіктен басталады. Тыйым: Don't + етістік. Please сыпайылық қосады.
+x: Open your book, please.|Открой книгу, пожалуйста.|Кітабыңды ашшы, өтінемін.
+x: Do not touch that.|Не трогай это.|Оны ұстама.
+x: Turn left at the bank.|Поверни налево у банка.|Банктен солға бұрыл.
+x: Please wait a minute.|Подожди минуту, пожалуйста.|Бір минут күте тұр, өтінемін.
+x: Let us go home.|Пойдём домой.|Үйге қайтайық.
+q: ___ quiet, please.|Be|Are|Being
+q: ___ talk in the library.|Do not|Not|Does not
+q: ___ right at the school.|Turn|Turning|Turns
+q: Let us ___ a break.|take|to take|taking
+q: Please ___ me your name.|tell|to tell|tells
+q: ___ be late tomorrow.|Do not|Not do|Doesn't
+s: Explain the way from your home to a shop.|Объясни дорогу от дома до магазина.|Үйден дүкенге дейінгі жолды түсіндір.
+@prepositions|in, on, at|Предлоги in, on, at|in, on, at көмекші сөздері
+E: Time: at 5 o'clock, on Monday, in May/2026. Place: in a room, on the table, at the door.
+R: Время: at — часы, on — дни, in — месяцы и годы. Место: in — внутри, on — на, at — у.
+K: Уақыт: at — сағат, on — күн, in — ай мен жыл. Орын: in — ішінде, on — үстінде, at — жанында.
+x: The lesson is at nine.|Урок в девять.|Сабақ тоғызда.
+x: I rest on Sunday.|Я отдыхаю в воскресенье.|Мен жексенбіде демаламын.
+x: My birthday is in May.|Мой день рождения в мае.|Менің туған күнім мамырда.
+x: The keys are on the table.|Ключи на столе.|Кілттер үстелдің үстінде.
+x: She is waiting at the door.|Она ждёт у двери.|Ол есіктің алдында күтіп тұр.
+q: See you ___ Friday.|on|in|at
+q: The film starts ___ 8 o'clock.|at|on|in
+q: It is cold ___ January.|in|on|at
+q: The milk is ___ the fridge.|in|into|to
+q: There is a picture ___ the wall.|on|in|at
+q: I was born ___ 2008.|in|on|at
+s: Tell your week: what you do on which day and at what time.|Расскажи про неделю: что, когда и во сколько.|Аптаңды айт: қай күні, нешеде не істейсің.
+@continuous|Present Continuous|Present Continuous: сейчас|Present Continuous: қазір
+E: am/is/are + verb-ing for actions happening now.
+R: am/is/are + глагол-ing — действие происходит сейчас.
+K: am/is/are + етістік-ing — әрекет дәл қазір болып жатыр.
+x: I am reading now.|Я сейчас читаю.|Мен қазір оқып отырмын.
+x: She is cooking dinner.|Она готовит ужин.|Ол кешкі ас дайындап жатыр.
+x: They are not sleeping.|Они не спят.|Олар ұйықтап жатқан жоқ.
+x: What are you doing?|Что ты делаешь?|Не істеп жатырсың?
+x: It is raining today.|Сегодня идёт дождь.|Бүгін жаңбыр жауып тұр.
+q: Look! The baby ___.|is smiling|smiles|smile
+q: We ___ TV now.|are watching|watch|watching
+q: ___ you listening?|Are|Do|Is
+q: He ___ a letter at the moment.|is writing|writes|write
+q: I am ___ for the bus.|waiting|wait|waits
+q: She is not ___ today.|working|work|works
+s: Look around and say what people are doing.|Опиши, что происходит вокруг.|Айналаңда не болып жатқанын айт.
+@was|Past of to be: was, were|Was и were|Was және were
+E: I/he/she/it was; you/we/they were.
+R: I/he/she/it was; you/we/they were.
+K: I/he/she/it was; you/we/they were.
+x: I was at home yesterday.|Вчера я был дома.|Мен кеше үйде болдым.
+x: They were very tired.|Они очень устали.|Олар қатты шаршады.
+x: Where were you last night?|Где ты был вчера вечером?|Кеше кешке қайда болдың?
+x: The film was not interesting.|Фильм был неинтересный.|Фильм қызық болмады.
+x: There were many people.|Было много людей.|Адам көп болды.
+q: She ___ at work yesterday.|was|were|is
+q: We ___ in Almaty last week.|were|was|are
+q: ___ you busy?|Were|Was|Did
+q: The weather ___ nice.|was|were|be
+q: My parents ___ not angry.|were|was|did
+q: There ___ a problem.|was|were|are
+s: Tell where you were yesterday and how it was.|Где ты был вчера и как всё прошло?|Кеше қайда болдың, қалай өтті?
+@pastsimple|Past Simple|Past Simple: прошедшее|Past Simple: өткен шақ
+E: Regular verbs add -ed. Common irregular: go-went, see-saw, have-had. Negative/question: did + base verb.
+R: Правильные глаголы +ed. Неправильные: go-went, see-saw, have-had. Отрицание и вопрос: did + начальная форма.
+K: Ережелі етістікке -ed жалғанады. Ережесіз: go-went, see-saw, have-had. Болымсыз/сұрақ: did + етістіктің бастапқы формасы.
+x: I watched a film yesterday.|Вчера я посмотрел фильм.|Мен кеше фильм көрдім.
+x: We went to the park.|Мы ходили в парк.|Біз саябаққа бардық.
+x: She did not call me.|Она мне не позвонила.|Ол маған қоңырау шалмады.
+x: Did you sleep well?|Ты хорошо спал?|Жақсы ұйықтадың ба?
+x: He bought a new phone.|Он купил новый телефон.|Ол жаңа телефон сатып алды.
+q: I ___ my friend yesterday.|saw|see|seen
+q: She ___ to school last year.|went|goed|go
+q: Did you ___ breakfast?|have|had|has
+q: They did not ___.|come|came|comes
+q: We ___ football on Sunday.|played|play|playing
+q: He ___ a letter last night.|wrote|writed|written
+s: Tell what you did last weekend.|Расскажи про прошлые выходные.|Өткен демалыста не істегеніңді айт.
+@questions|Question words|Вопросительные слова|Сұрау сөздері
+E: what, where, when, who, why, how + do/does/did/is + subject. (When who or what is the subject, there is no do/did: Who called?)
+R: Вопросительное слово + вспомогательный глагол + подлежащее.
+K: Сұрау сөзі + көмекші етістік + бастауыш.
+x: What do you do?|Кем ты работаешь?|Сен немен айналысасың?
+x: Where did she go?|Куда она пошла?|Ол қайда кетті?
+x: When is your exam?|Когда твой экзамен?|Емтиханың қашан?
+x: Why are you laughing?|Почему ты смеёшься?|Неге күліп жатырсың?
+x: How much is this?|Сколько это стоит?|Бұл қанша тұрады?
+q: ___ is your name?|What|Where|When
+q: ___ do you live?|Where|Who|What
+q: ___ is that man? He is my uncle.|Who|Where|When
+q: ___ old are you?|How|What|Who
+q: ___ are you sad? Because I lost my key.|Why|When|How much
+q: ___ many brothers do you have?|How|What|Why
+s: Ask a new friend ten questions.|Задай новому знакомому 10 вопросов.|Жаңа танысыңа 10 сұрақ қой.
+@likes|Like, love, hate + -ing|Нравится: like + -ing|Ұнату: like + -ing
+E: enjoy + verb-ing; like/love/hate + verb-ing (or to + verb). would like + to + verb = a polite want.
+R: enjoy + -ing; like/love/hate + -ing (или to + глагол). would like to — вежливое «хотел бы».
+K: enjoy + -ing; like/love/hate + -ing (немесе to + етістік). would like to — сыпайы «қалаймын».
+x: I like reading.|Мне нравится читать.|Маған оқу ұнайды.
+x: She loves dancing.|Она обожает танцевать.|Ол билеуді жақсы көреді.
+x: He hates getting up early.|Он ненавидит рано вставать.|Ол ерте тұруды жек көреді.
+x: I would like a cup of tea.|Я бы хотел чашку чая.|Маған бір кесе шай керек еді.
+x: Would you like to come?|Хочешь прийти?|Келгің келе ме?
+q: I enjoy ___ music.|listening to|listen to|to listening
+q: She likes ___.|swimming|swim|swims
+q: I would like ___ a doctor.|to see|seeing|see
+q: Do you like ___?|cooking|cook|cooks
+q: He loves ___ football.|playing|play|played
+q: Would you like ___ sugar?|some|many|a lot
+s: Talk about your hobbies and order a drink politely.|Расскажи о хобби и вежливо закажи напиток.|Хоббиіңді айт, сусынға сыпайы тапсырыс бер.

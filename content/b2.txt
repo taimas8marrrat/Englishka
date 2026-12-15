@@ -1,0 +1,224 @@
+@mixedcond|Mixed conditionals
+E: Join a past condition with a present result (If + had done, would + verb) or a present condition with a past result (If + Past Simple, would have done).
+x: If I had slept last night, I would not be so tired now.
+x: If she had taken that job, she would be living in Dubai.
+x: If he were more careful, he would not have lost his passport.
+x: If I spoke German, I would have applied for the position.
+x: We would be friends now if we had met earlier.
+q: If I ___ harder at school, I would have a better job now.|had studied|studied would|have studied
+q: If she had saved money, she ___ worried today.|would not be|would not have been|will not be
+q: If he ___ afraid of flying, he would have come with us last year.|were not|is not|will not be
+q: I would be at home now if I ___ the bus.|had not missed|had not miss|would not have missed
+q: If they had left on time, they ___ here by now.|would be|will be|had been
+q: If you ___ more organised, you would not have forgotten the meeting.|were|are|would be
+s: Explain how one past event changed your life today.
+@futureperf|Future Perfect and Future Continuous
+E: will have done: finished before a future point. will be doing: in progress at a future point.
+x: By June I will have finished the course.
+x: This time next week I will be sitting on a beach.
+x: She will have worked here for ten years in May.
+x: Will you be using the car tonight?
+x: They will not have decided by Friday.
+q: By 2030 the city ___ a second metro line.|will have built|will be build|has built
+q: Do not call at eight; I ___ dinner.|will be having|will have had|would have
+q: By the time you arrive, we ___.|will have left|will leave|have left
+q: This time tomorrow she ___ her exam.|will be taking|will have taken|would take
+q: In May I ___ here for a year.|will have been|have been|would be
+q: ___ you be passing the post office later?|Will|Do|Have
+s: Describe your life this time next year and what you will have achieved.
+@narrative|Narrative tenses
+E: Past Simple moves the story, Past Continuous sets the scene, Past Perfect and Past Perfect Continuous look further back.
+x: The sun was setting when we reached the village.
+x: I had been driving for hours and needed a break.
+x: She opened the door and saw that someone had been there.
+x: While he was talking, his phone started to ring.
+x: They had never seen anything like it before.
+q: His eyes were red because he ___.|had been crying|has cried|would have cried
+q: When I got to the station, the train ___.|had already gone|has already gone|already went
+q: She ___ home when she noticed the fire.|was walking|walked|has been walking
+q: We ___ for an hour before the bus finally came.|had been waiting|have been waiting|are waiting
+q: He picked up the letter, ___ it and smiled.|read|had been reading|was reading
+q: It ___ heavily, so we stayed inside.|was raining|has rained|rains
+s: Tell a memorable story using at least three past tenses.
+@causative|Causative: have and get
+E: have/get + object + past participle: someone else does the job for you. It can also describe something unpleasant that happens to you (had my bag stolen).
+x: I had my hair cut yesterday.
+x: We are having our house painted.
+x: You should get your eyes tested.
+x: She had her phone stolen on the bus.
+x: When did you last have the car serviced?
+q: I need to ___ my laptop repaired.|have|make|do
+q: They had their roof ___ after the storm.|fixed|fix|fixing
+q: She is getting her documents ___.|translated|translate|translating
+q: He ___ his wallet stolen on holiday.|had|made|did
+q: Where do you get your car ___?|washed|wash|to wash
+q: We will ___ the food delivered.|have|make|do
+s: Say which jobs you do yourself and which you have done for you.
+@reportverbs|Reporting verbs
+E: agree/offer/refuse/promise + to; suggest/admit/deny + -ing; warn/remind/advise + person + to; insist on + -ing; apologise for + -ing.
+x: He offered to carry my bag.
+x: She suggested meeting on Friday.
+x: They denied breaking the window.
+x: He reminded me to call the bank.
+x: She apologised for being late.
+q: He admitted ___ the money.|taking|to take|take
+q: She refused ___ the form.|to sign|signing|sign
+q: The doctor advised him ___ smoking.|to stop|stopping|stop
+q: They insisted ___ for dinner.|on paying|to pay|pay
+q: I suggested ___ a taxi.|taking|to take|us to take
+q: He warned us ___ near the edge.|not to go|not go|not going
+s: Report a recent discussion using five different reporting verbs.
+@passivereport|Impersonal passive
+E: It is said that ... / He is said to ... report opinions without naming who holds them.
+x: It is believed that the company will expand.
+x: The painting is thought to be very old.
+x: He is said to speak six languages.
+x: It was announced that prices would rise.
+x: The suspect is reported to have left the country.
+q: It ___ that the film is excellent.|is said|says|is saying
+q: She is believed ___ in Canada.|to live|living|that lives
+q: He is thought ___ the city last week.|to have left|to leave|leaving
+q: ___ is expected that the talks will succeed.|It|There|This
+q: The company is reported ___ losing money.|to be|be|to being
+q: It was agreed ___ the meeting would be moved.|that|to|for
+s: Present three rumours or news items without saying who claims them.
+@inversionintro|Emphasis: it is ... who, what I need is
+E: Cleft sentences move the focus: It was X that/who ... ; What + clause + is/was ...
+x: It was my sister who found the keys.
+x: What I really need is more sleep.
+x: It is practice that makes the difference.
+x: What surprised me was his honesty.
+x: All I want is a quiet weekend.
+q: It was in 2020 ___ we first met.|that|what|which
+q: ___ I like about her is her patience.|What|That|Which
+q: It was Daniel ___ broke the news.|who|what|whose
+q: What we need ___ a better plan.|is|are|it is
+q: ___ I did was ask a question.|All|Only|That
+q: What annoys me ___ the noise.|is|are|it
+s: Argue for one change in your city using three cleft sentences.
+@modalspast|Past modals: should have, could have
+E: should have done = regret or criticism. could have done = possible but did not happen. must/might/can't have done = deduction about the past.
+x: You should have told me earlier.
+x: We could have taken a taxi.
+x: She must have missed the message.
+x: He can't have finished already.
+x: I might have left it in the car.
+q: I failed. I ___ more.|should have studied|must have studied|should study
+q: The ground is wet. It ___ rained.|must have|should have|can't have
+q: He ___ seen us, or he would have said hello.|can't have|must have|should
+q: Why did you walk? I ___ driven you.|could have|must have|can't have
+q: She is late. She ___ missed the train.|might have|should have|can have
+q: You ___ spoken to her like that; it was rude.|shouldn't have|mustn't have|needn't have
+s: Describe a decision you regret and what you could have done.
+@articlesadv|Articles with general and specific meaning
+E: No article for general plurals and uncountables (Water is vital). the for specific ones, unique things, rivers, and groups (the rich).
+x: Life is short.
+x: The life of a nurse is demanding.
+x: Children learn quickly.
+x: The Caspian Sea borders Kazakhstan.
+x: The young often move to big cities.
+q: ___ money cannot buy happiness.|—|The|A
+q: ___ money on the table is yours.|The|—|A
+q: She plays ___ piano.|the|—|a
+q: We crossed ___ Irtysh in summer.|the|—|an
+q: He was sent to ___ prison for theft.|—|a|an
+q: ___ unemployed need more support.|The|—|An
+s: Compare a general idea and your own specific experience of it.
+@preposverbs|Dependent prepositions
+E: Learn the preposition with the word: depend on, good at, interested in, responsible for, succeed in, consist of.
+x: It depends on the weather.
+x: She succeeded in passing the exam.
+x: He is responsible for the budget.
+x: The course consists of ten units.
+x: I am not familiar with this program.
+q: She is very good ___ explaining things.|at|in|on
+q: We apologise ___ the delay.|for|of|to
+q: He insisted ___ seeing the manager.|on|in|at
+q: I am looking forward ___ your reply.|to|for|at
+q: The result depends ___ your effort.|on|of|from
+q: They accused him ___ lying.|of|for|in
+s: Describe your skills and duties using six dependent prepositions.
+@emphdo|Contrast and concession
+E: whereas/while compare; nevertheless/nonetheless concede; no matter how / however + adjective means it does not change the result.
+x: Cities are busy, whereas villages are calm.
+x: The task was hard; nevertheless, we finished it.
+x: No matter how tired I am, I read before bed.
+x: However expensive it is, she will buy it.
+x: Much as I like him, I cannot agree.
+q: He is rich; ___, he lives simply.|nevertheless|whereas|despite
+q: ___ I like tea, my brother prefers coffee.|Whereas|Nevertheless|Despite
+q: No matter ___ hard it gets, keep going.|how|what|which
+q: ___ difficult the question is, try to answer.|However|Whatever|Although
+q: In spite ___ the noise, he slept.|of|off|for
+q: ___ the fact that it rained, we went out.|Despite|Although|However
+s: Give a balanced opinion on social media.
+@phrasal2|Phrasal verbs for work and study
+E: Separable verbs take a pronoun in the middle: put it off. Three-part verbs never split: put up with it.
+x: We need to carry out a survey.
+x: I came up with a new idea.
+x: She cannot put up with the noise.
+x: Could you fill in this form?
+x: They turned down my offer.
+q: The meeting was called ___.|off|out|up
+q: I will look ___ the problem tomorrow.|into|at|for
+q: She came ___ with a brilliant solution.|up|down|over
+q: This form is long; please fill ___.|it in|in it|it up
+q: I can't put up ___ this any longer.|with|to|on
+q: He turned ___ the job because the pay was low.|down|off|out
+s: Describe a project you carried out using phrasal verbs.
+@comparadv|Advanced comparisons
+E: far, much, a lot strengthen comparatives; slightly, a little weaken them; the same as, twice as ... as; nowhere near as ... as.
+x: This route is far shorter than the old one.
+x: My phone is nowhere near as fast as yours.
+x: Rent is twice as high as last year.
+x: The test was slightly easier than I expected.
+x: He is by far the best player.
+q: She is ___ more confident now.|much|very|too
+q: This is not nearly ___ difficult as I thought.|as|more|than
+q: The new flat is three times ___ big as the old one.|as|so|more
+q: It is ___ far the best option.|by|so|at
+q: The more I read, ___ I understand.|the more|more|the most
+q: His job is similar ___ mine.|to|as|with
+s: Compare two cities in detail.
+@relativeadv|Advanced relative clauses
+E: whose shows possession; preposition + whom/which is formal; which can refer to the whole clause; what = the thing that.
+x: The man whose car was stolen called the police.
+x: The company for which I work is small.
+x: He passed, which surprised everyone.
+x: What you said is true.
+x: Many students, some of whom work, study at night.
+q: The woman ___ bag was lost is waiting.|whose|who's|whom
+q: She arrived late, ___ annoyed me.|which|what|who
+q: The person to ___ I spoke was helpful.|whom|who's|which
+q: I did not hear ___ he said.|what|which|that which it
+q: He has two sisters, both of ___ are doctors.|whom|who|which
+q: This is the house in ___ I grew up.|which|that|where
+s: Describe three people you know with non-defining clauses.
+@hypothetical|It is time, as if, suppose
+E: It is time + Past Simple; as if + Past for unreal comparisons; suppose/imagine + Past for imaginary situations.
+x: It is time we left.
+x: He talks as if he knew everything.
+x: Suppose you lost your job, what would you do?
+x: I would rather you did not smoke here.
+x: If only I had more free time.
+q: It is high time you ___ to bed.|went|go|will go
+q: She acts as if she ___ my boss.|were|is being|will be
+q: I would rather you ___ me the truth.|told|tell|telling
+q: Suppose you ___ a million, what would you buy?|won|will win|would win
+q: If only I ___ listened yesterday.|had|have|would
+q: It is time we ___ something about it.|did|will do|to do
+s: Say what it is time for in your life.
+@wordform|Word formation
+E: Suffixes change the word class: -tion, -ment, -ness (nouns), -ful, -less, -able (adjectives), -ly (adverbs); prefixes un-, dis-, in-/im- make negatives.
+x: Her kindness was unforgettable.
+x: The development of the app took a month.
+x: This advice is useless without practice.
+x: He disagreed politely.
+x: The results are remarkably good.
+q: The noun from "happy" is ___.|happiness|happyness|happiment
+q: The opposite of "possible" is ___.|impossible|unpossible|inpossible
+q: She works very ___.|carefully|careful|care
+q: We need a quick ___.|decision|decide|decisive
+q: The instructions were ___; nobody understood them.|unclear|unclearly|clarity
+q: The adjective from "rely" is ___.|reliable|relyable|relible
+s: Take five verbs and make nouns and adjectives from them.

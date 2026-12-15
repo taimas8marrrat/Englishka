@@ -1,0 +1,1038 @@
+own=belonging to you, not to anyone else=I have my own room.
+service=help or work that a business does for customers=The service here is very good.
+season=one of the four parts of the year=Spring is my favourite season.
+general=not about details; true for most cases=Give me the general idea.
+able=having the skill or chance to do something=I will be able to help you.
+control=the power to direct something=He lost control of the car.
+development=the process of growing or improving=The app is still in development.
+available=ready to use or free=Is this seat available?
+current=happening or existing now=What is your current job?
+process=a series of actions to get a result=Learning is a long process.
+department=one part of a company or school=He works in the sales department.
+account=your profile or money record at a company=I opened a bank account.
+security=safety from danger or crime=Airport security checked my bag.
+industry=all companies that make one kind of thing=She works in the film industry.
+policy=an official plan or rule=The shop has a new return policy.
+relationship=the way people are connected=We have a good relationship.
+amount=how much there is of something=This takes a large amount of time.
+various=several different=We tried various methods.
+property=land, a building, or things you own=This house is my property.
+economic=connected with money and trade=The country has economic problems.
+decision=a choice you make after thinking=It was a hard decision.
+currently=at the present time=I am currently studying.
+career=the jobs you do during your life=I want a career in finance.
+loss=the fact of having less than before, or money lost=The company reported a loss.
+risk=the chance that something bad happens=Do not take that risk.
+access=the way or right to use or enter something=I have access to the internet.
+percent=one part of every hundred=Twenty percent of the class passed.
+growth=an increase in size or amount=We saw fast growth this year.
+network=a system of connected things or people=Build a professional network.
+limited=small in amount or number=We have limited time.
+treatment=care given to a sick person=He needs medical treatment.
+potential=what may be possible in the future=This idea has great potential.
+previous=happening before this one=I left my previous job.
+individual=one person, not a group=Each individual learns differently.
+completely=in every way=I completely agree.
+immediately=without any delay=Please call me immediately.
+safety=being protected from harm=Wear a helmet for your safety.
+movement=a change of position=The camera detected movement near the door.
+income=money that you receive regularly=Her income is higher now.
+global=involving the whole world=English is a global language.
+generally=in most cases=I generally wake up early.
+insurance=a payment plan that protects against loss=I bought travel insurance.
+majority=more than half=The majority of students agreed.
+annual=happening once a year=We have an annual meeting.
+independent=not controlled or helped by others=She is very independent.
+approach=a way of dealing with something=Let us try a new approach.
+protect=to keep safe from harm=Sunglasses protect your eyes.
+organisation=a group with a shared purpose=He works for a charity organisation.
+effective=producing the result you want=This is an effective way to learn.
+responsible=having the duty to take care of something=You are responsible for your work.
+equipment=tools needed for an activity=We need new equipment.
+comment=something you say or write as an opinion=Leave a comment below.
+agreement=a decision that people make together=We reached an agreement.
+economy=the system of money and business in a country=The economy is growing.
+location=a place or position=Send me your location.
+interview=a meeting where someone asks you questions=I have a job interview tomorrow.
+application=a formal request, or a computer program=Send your application by email.
+distance=the space between two places=The distance is five kilometres.
+attempt=an act of trying=I passed on my first attempt.
+demand=a strong need or request=There is high demand for this skill.
+digital=using computer technology=We live in a digital world.
+benefit=a good effect or advantage=Exercise has many benefits.
+solution=the answer to a problem=We found a simple solution.
+environment=the natural world or your surroundings=We must protect the environment.
+achieve=to succeed in doing something=You can achieve your goals.
+avoid=to stay away from something=Avoid making the same mistake.
+suggest=to offer an idea=I suggest we start now.
+prefer=to like one thing more than another=I prefer tea to coffee.
+manage=to succeed with something difficult=I managed to finish on time.
+require=to need something=This job requires patience.
+develop=to grow or make something grow=Practice helps you develop skills.
+reduce=to make smaller or less=We need to reduce costs.
+produce=to make or grow something=This farm produces milk.
+compare=to look for how things are alike or different=Compare the two prices.
+realise=to suddenly understand=I realised my mistake.
+mention=to speak about something briefly=He did not mention the price.
+discuss=to talk about something seriously=Let us discuss the plan.
+encourage=to give someone confidence or hope=My parents encourage me to study.
+apply=to ask formally for a job or place=I will apply for that job.
+attend=to go to an event or class=I attend classes every day.
+recommend=to say that something is good=Can you recommend a good film?
+afford=to have enough money for something=I cannot afford a new car.
+apologise=to say you are sorry=He apologised for being late.
+arrange=to plan or organise=Let us arrange a meeting.
+complain=to say you are not happy about something=Customers complained about the noise.
+deliver=to take something to a place=They deliver food to your door.
+depend=to be decided by something else=It depends on the weather.
+disappear=to stop being seen=The sun disappeared behind the clouds.
+refuse=to say no to something=She refused the offer.
+succeed=to reach what you wanted=Work hard and you will succeed.
+celebrate=to do something special for a happy event=We celebrate Nauryz in March.
+communicate=to share information with others=We communicate online.
+confident=sure about your abilities=Speak in a confident voice.
+convenient=easy and useful for you=Is Monday convenient for you?
+curious=wanting to know things=Children are curious.
+essential=completely necessary=Water is essential for life.
+familiar=known to you=This song sounds familiar.
+generous=happy to give to others=He is a generous man.
+honest=telling the truth=Be honest with me.
+patient=able to wait calmly=Please be patient.
+reliable=able to be trusted=She is a reliable friend.
+suitable=right for a purpose=These shoes are not suitable for running.
+advantage=something that helps you=Speaking English is an advantage.
+challenge=something difficult that tests you=Learning a language is a challenge.
+skill=the ability to do something well=Listening is an important skill.
+habit=something you do often and regularly=Reading is a good habit.
+attitude=the way you think and feel about something=She has a positive attitude.
+schedule=a plan of times for activities=My schedule is full today.
+progress=movement toward a goal=You are making good progress.
+purpose=the reason for doing something=What is the purpose of your visit?
+accurate=correct and exact=Please give accurate information.
+admit=to agree that something is true=He admitted his mistake.
+affect=to change or influence=Sleep can affect your memory.
+analyse=to study something carefully=We analyse the results every week.
+announce=to tell people officially=They announced the winner.
+appreciate=to be thankful for something=I appreciate your help.
+assume=to think something is true without proof=I assume you are busy.
+aware=knowing that something exists=Are you aware of the risk?
+budget=a plan for spending money=We made a monthly budget.
+cancel=to decide that something will not happen=The flight was cancelled.
+colleague=a person you work with=My colleague helped me.
+commit=to promise to do something=She committed to daily practice.
+concern=a feeling of worry=Safety is our main concern.
+conclusion=a decision after thinking about facts=What is your conclusion?
+confirm=to say that something is definitely true=Please confirm your booking.
+consist=to be made of=The team consists of five people.
+contribute=to give a part to help=Everyone can contribute ideas.
+convince=to make someone believe something=He convinced me to try.
+deadline=the latest time to finish something=The deadline is Friday.
+define=to explain the meaning of=Can you define this word?
+determine=to find out or decide=Effort will determine your result.
+efficient=working well without wasting time=This method is very efficient.
+emphasise=to show that something is important=She emphasised the key point.
+estimate=to guess a number carefully=I estimate it will take an hour.
+evaluate=to judge how good something is=We evaluate each plan.
+eventually=after a long time=Eventually he found a job.
+expand=to become bigger=The company wants to expand.
+feedback=comments that help you improve=Thank you for your feedback.
+flexible=able to change easily=My schedule is flexible.
+focus=to give all your attention=Focus on one task.
+gain=to get something useful=You will gain experience.
+hesitate=to pause because you are unsure=Do not hesitate to ask.
+ignore=to pay no attention to=Do not ignore small errors.
+impression=an idea or feeling about something=He made a good impression.
+influence=the power to change something=Friends influence our choices.
+insist=to say firmly that something must happen=She insisted on paying.
+involve=to include as a necessary part=The job involves travel.
+maintain=to keep something in good condition=It is hard to maintain a habit.
+obtain=to get something=You can obtain a visa online.
+obvious=easy to see or understand=The answer is obvious.
+participate=to take part=Many students participate.
+persuade=to make someone agree to do something=I persuaded him to come.
+predict=to say what will happen=Nobody can predict the future.
+prevent=to stop something from happening=Backups prevent data loss.
+priority=the most important thing=Health is my priority.
+pursue=to try to achieve something=He wants to pursue a career in science.
+recognise=to know someone or something again=I recognised her voice.
+recover=to become well or normal again=The market will recover next year.
+reflect=to think carefully about=Reflect on your day.
+reject=to refuse to accept=They rejected the offer.
+rely=to trust and depend=You can rely on me.
+resource=something you can use=The library is a great resource.
+respond=to answer=Please respond by Monday.
+reveal=to make something known=The report revealed a problem.
+significant=large or important=There was a significant change.
+strategy=a plan to reach a goal=We need a better strategy.
+struggle=to find something very difficult=I struggle with spelling.
+sufficient=enough=One hour is not sufficient.
+tend=to usually do something=I tend to wake up early.
+thorough=careful and complete=Do a thorough check.
+including=having something as a part=The price is 10 dollars, including tax.
+per=for each=It costs five dollars per hour.
+whether=if one thing or another is true=I do not know whether he is coming.
+former=having had a position before=She is a former teacher.
+sometimes=on some occasions=I sometimes study at night.
+main=most important=What is the main idea?
+rest=the part that is left=Keep the rest for later.
+term=a period of study, or a word=The school term starts in September.
+total=the full amount=The total cost is high.
+press=newspapers and journalists=The press reported the story.
+worth=having a value of=This book is worth reading.
+tax=money you pay to the government=We pay tax on our income.
+league=a group of sports teams that compete=Our team leads the league.
+management=the control of a business=Good management saves money.
+central=in the middle, most important=The hotel is in a central area.
+paid=given money for work=It is a paid job.
+chief=highest in rank=He is the chief engineer.
+serious=important or bad=This is a serious problem.
+entire=whole=I spent the entire day at home.
+council=a group that manages a town=The city council built a park.
+election=a time when people vote=The election is in spring.
+legal=allowed by law=Is it legal to park here?
+race=a competition of speed=She won the race.
+union=a group joined for a purpose=Workers formed a union.
+district=a part of a city or country=I live in a quiet district.
+standard=a normal level of quality=The hotel has high standards.
+charge=the price for a service=There is no extra charge.
+via=by way of=Send it via email.
+beat=to defeat or hit=We beat them by two points.
+content=the things inside something=The content of the course is useful.
+despite=without being affected by=We went out despite the rain.
+region=a large area=This region grows wheat.
+sort=a type; to put in order=What sort of music do you like?
+link=a connection=Click the link below.
+positive=good or hopeful=Stay positive.
+throughout=in every part of=It rained throughout the week.
+unless=except if=You will be late unless you hurry.
+construction=the act of building=The road is under construction.
+justice=fair treatment=People want justice.
+definitely=without any doubt=I will definitely come.
+particularly=especially=I particularly like this part.
+battle=a fight between armies or sides=It was a long battle.
+opening=a beginning or a free position=There is a job opening.
+active=busy doing things=She is an active student.
+civil=connected with ordinary citizens=Everyone has civil rights.
+defence=protection against attack=The team has a strong defence.
+commercial=connected with buying and selling=This is a commercial building.
+operation=a medical treatment or an activity=He had an operation.
+analysis=careful study of something=The analysis showed a trend.
+damage=harm that makes something worse=The storm caused damage.
+disease=an illness=Exercise lowers the risk of disease.
+highly=very=She is highly skilled.
+reality=the way things really are=Dreams can become reality.
+theory=an idea that explains something=Scientists tested the theory.
+cell=the smallest part of a living thing=The body has many cells.
+mass=a large amount or number of something=A mass of dark clouds covered the sky.
+mission=an important task=Our mission is to help people.
+politics=the activity of government=He is interested in politics.
+status=the current state or position=Check the order status.
+complex=having many parts=This is a complex question.
+channel=a TV station or a way to send things=I watch a science channel.
+finding=a result of research=The findings are important.
+northern=in or from the north=Northern winters are cold.
+religious=connected with religion=It is a religious holiday.
+engine=the part that makes a vehicle move=The engine is very noisy.
+critical=very important, or finding faults=Sleep is critical for memory.
+mental=connected with the mind=Walking is good for mental health.
+score=the number of points=What was the final score?
+surface=the outside part=The surface is smooth.
+fund=money saved for a purpose=They started a fund for students.
+authority=the power to decide=Only the manager has that authority.
+basis=the reason or starting point=We meet on a regular basis.
+foundation=the base of something=Grammar is a foundation of language.
+rise=to go up=Prices continue to rise.
+soul=the spirit of a person=Music is good for the soul.
+supply=an amount available for use=The water supply is safe.
+waste=to use badly; rubbish=Do not waste your time.
+artist=a person who makes art=The artist painted a mural.
+edition=one version of a book=This is the second edition.
+engineering=designing and building machines=He studies engineering.
+institute=an organisation for study=She works at a research institute.
+option=a choice=You have two options.
+prison=a place where criminals are kept=He spent a year in prison.
+bet=to risk money on a result=They bet ten dollars on the match.
+firm=a company; strong=She joined a law firm.
+spirit=energy and attitude=The team showed great spirit.
+proud=pleased about an achievement=I am proud of you.
+concept=an idea=The concept is simple.
+journal=a diary or a serious magazine=I write in a journal.
+leadership=the ability to lead=The team needs leadership.
+length=how long something is=Measure the length of the table.
+onto=to a position on=The cat jumped onto the bed.
+prove=to show that something is true=Can you prove it?
+rare=not common=This is a rare bird.
+setting=the place or a control option=Change the phone settings.
+balance=a state of being equal or steady=Find a balance between work and rest.
+connection=a link between things=The internet connection is slow.
+fellow=a person in the same group=I met my fellow students.
+stick=to fix or stay; a thin piece of wood=Stick to your plan.
+vehicle=a car, bus or truck=No vehicles are allowed here.
+volume=the level of sound, or amount=Turn down the volume.
+aid=help given to people=They sent aid after the flood.
+concerned=worried=Her parents are concerned.
+criminal=a person who breaks the law=The police caught the criminal.
+cultural=connected with culture=The city has many cultural events.
+guide=a person or book that shows the way=Our guide spoke English.
+investigation=an official search for facts=The police opened an investigation.
+responsibility=a duty=Taking notes is your responsibility.
+slightly=a little=The price is slightly higher.
+treat=to behave towards, or to give medical care=Treat others with respect.
+unique=unlike anything else=Every person is unique.
+variety=many different types=The shop sells a variety of fruit.
+violence=actions meant to hurt=The film has too much violence.
+edge=the outer part of something=Do not stand near the edge.
+injury=damage to the body=He missed the game due to injury.
+iron=a strong metal=The gate is made of iron.
+prepared=ready=Are you prepared for the test?
+religion=belief in a god or gods=People respect each religion.
+blog=a website with regular posts=She writes a travel blog.
+democratic=decided by the people=It is a democratic country.
+port=a place where ships stop=The ship entered the port.
+presence=being in a place=Your presence is important.
+solid=hard and firm=Ice is solid water.
+stress=worry caused by pressure=Sport reduces stress.
+victory=success in a contest=The fans celebrated the victory.
+failure=lack of success=Failure is part of learning.
+fuel=material that gives energy=The car needs fuel.
+initial=first=My initial plan was different.
+massive=very large=They built a massive bridge.
+session=a period of one activity=The study session lasts an hour.
+transfer=to move from one place to another=I will transfer the money.
+upper=higher=She sits in the upper row.
+alternative=another choice=Is there an alternative?
+capacity=the amount something can hold=The hall has a capacity of 500.
+climate=the usual weather of a place=The climate here is dry.
+duty=something you must do=It is my duty to help.
+governor=the leader of a region=The governor visited the school.
+remove=to take away=Remove your shoes, please.
+steel=a strong metal made from iron=The tower is made of steel.
+vice=a bad habit; (vice-) second in rank=He is the vice-president.
+border=the line between two countries=We crossed the border.
+command=an order, or good knowledge=She has a good command of English.
+dating=going out with someone=They have been dating for a year.
+enemy=a person who is against you=Laziness is the enemy of progress.
+ensure=to make certain=Please ensure the door is locked.
+environmental=connected with nature=This is an environmental problem.
+limit=the greatest amount allowed=The speed limit is 60.
+proof=facts that show something is true=Do you have proof?
+debt=money that you owe=He paid off his debt.
+historical=connected with history=This is a historical building.
+honestly=truthfully=Honestly, I do not know.
+launch=to start or send out=They will launch a new app.
+minimum=the smallest amount=Study a minimum of 30 minutes.
+suddenly=quickly and unexpectedly=Suddenly the lights went out.
+update=to make newer=Update your app.
+flow=a smooth movement=The traffic flow is slow.
+stuck=unable to move or continue=I am stuck on this question.
+transport=moving people or goods=Public transport is cheap.
+appeal=attraction, or a serious request=Travel has a wide appeal.
+device=a small machine=Charge your device.
+entry=the act of going in=Entry is free.
+era=a period of history=We live in the digital era.
+grant=money given for a purpose=She received a study grant.
+platform=a raised area or a computer system=The train leaves from platform two.
+regarding=about=I am writing regarding your order.
+emotional=connected with feelings=It was an emotional speech.
+internal=inside something=This is an internal document.
+relatively=compared with others=The test was relatively easy.
+studio=a room for art or recording=They recorded it in a studio.
+advance=progress; to move forward=Technology advances very fast.
+confidence=belief in yourself=Practice builds confidence.
+equal=the same in value=All people are equal.
+fake=not real=The news was fake.
+finance=the management of money=He studies finance.
+identity=who a person is=Show proof of identity.
+measure=to find the size of something=Measure your progress.
+numerous=many=There are numerous reasons.
+approximately=about=It takes approximately one hour.
+conflict=a serious disagreement=They solved the conflict.
+distribution=giving things to many people=The company handles distribution.
+lay=to put something down=Lay the book on the table.
+properly=in the correct way=Sit properly.
+pure=not mixed with anything=This is pure water.
+secure=safe=Use a secure password.
+experienced=having done something for a long time=She is an experienced driver.
+incredible=hard to believe=The view was incredible.
+surgery=a medical operation=He needs surgery.
+vision=the ability to see, or a plan=The leader has a clear vision.
+whenever=at any time that=Call me whenever you like.
+champion=the winner of a competition=She is a chess champion.
+crisis=a time of great difficulty=The country faced a crisis.
+giant=very big=A giant screen was on the wall.
+jail=a prison=He was sent to jail.
+literature=books of artistic value=I enjoy English literature.
+mayor=the head of a city=The mayor opened the park.
+minor=small or not serious=It is a minor mistake.
+selection=a group to choose from=The shop has a wide selection.
+signal=a sign that sends information=There is no phone signal.
+stream=a small river; to watch or listen online=We sat by a small stream.
+tiny=very small=A tiny insect sat on my hand.
+typically=usually=Lessons typically last an hour.
+capable=able to do something=You are capable of more.
+combination=two or more things together=Use a combination of methods.
+conservative=not liking change=He has conservative views.
+desire=a strong wish=She has a desire to learn.
+guilty=responsible for doing wrong=I feel guilty about it.
+largely=mostly=Success is largely about habits.
+medium=middle in size=I wear a medium size.
+cycle=events that repeat=Sleep follows a cycle.
+extreme=very great=We had extreme heat.
+facility=a building or service for a purpose=The school has sports facilities.
+goods=things for sale=The truck carries goods.
+hang=to fix from above=Hang your coat here.
+maximum=the largest amount=The maximum score is 100.
+reserve=to keep for later, to book=I want to reserve a table.
+switch=to change from one thing to another=I switched to a cheaper phone plan.
+threat=a warning of harm=Pollution is a threat to health.
+aside=to one side=Set aside some time to study.
+assistance=help=Do you need any assistance?
+delivery=bringing goods to someone=Delivery takes two days.
+deserve=to have earned something=You deserve a rest.
+instance=an example=For instance, look at this case.
+reasonable=fair and sensible=The price is reasonable.
+register=to put your name on a list=Register for the course online.
+typical=usual for a type=It was a typical day.
+universe=everything that exists=The universe is huge.
+warning=a notice of danger=There was a weather warning.
+definition=the meaning of a word=Look up the definition.
+recovery=becoming well or normal again=Her recovery was fast.
+academic=connected with study=He has strong academic results.
+academy=a school for special study=She trains at a sports academy.
+competitive=wanting to win=Sport is very competitive.
+mess=an untidy state=My room is a mess.
+normally=usually=I normally get up at seven.
+opposition=disagreement or the other side=The plan met opposition.
+permanent=lasting for a long time=He got a permanent job.
+personally=in my own opinion=Personally, I prefer mornings.
+representative=a person who acts for others=A company representative called.
+shift=a period of work, or a change=I work the night shift.
+storage=space for keeping things=My phone has little storage.
+tank=a large container=Fill the fuel tank.
+constitution=the basic laws of a country=The constitution protects rights.
+consumer=a person who buys things=Consumers want low prices.
+counter=a long table in a shop=Pay at the counter.
+depression=great sadness, or a bad economy=The economy entered a depression.
+employment=having a paid job=He is looking for employment.
+exclusive=only for some people=This is an exclusive offer.
+frequently=often=Trains run frequently.
+hopefully=I hope that=Hopefully, we will succeed.
+object=a thing you can see or touch=What is that object?
+pattern=a repeated way something happens=Look for a pattern.
+promote=to help something grow or raise in rank=She was promoted to manager.
+severe=very bad or serious=There was a severe storm.
+suppose=to think something is probably true=I suppose you are right.
+tournament=a series of games=Our team won the tournament.
+victim=a person harmed by something=The fund helps flood victims.
+arrest=to take someone to the police=The police arrested the thief.
+crash=a road or plane accident=There was a car crash.
+depth=how deep something is=Check the depth of the water.
+electronic=using electricity and chips=He sells electronic devices.
+existence=the state of being real=Few people know of its existence.
+maintenance=keeping something in good order=The lift is closed for maintenance.
+nearby=close=We ate at a nearby cafe.
+origin=where something comes from=What is the origin of this word?
+retail=selling goods to the public=She works in retail.
+shame=a pity, or a feeling of guilt=It is a shame you cannot come.
+absolute=complete=I have absolute trust in her.
+calm=quiet and not worried=Stay calm.
+empire=many lands under one ruler=The empire lasted for centuries.
+incident=an event, often bad=The police reported the incident.
+weapon=a tool used to fight=Weapons are not allowed.
+broad=wide=He has broad knowledge.
+closely=carefully=Listen closely.
+constantly=all the time=She is constantly learning.
+height=how tall something is=What is your height?
+hidden=not easy to see=There are hidden costs.
+loud=making a lot of noise=The music is too loud.
+marine=connected with the sea=He studies marine life.
+motor=a machine that gives movement=The fan has a small motor.
+officially=in an official way=The shop officially opens today.
+somehow=in some way=Somehow we finished in time.
+blind=unable to see=The app helps blind people.
+breath=air taken into the body=Take a deep breath.
+brief=short=Give a brief answer.
+conduct=to carry out; behaviour=We conducted a survey.
+engaged=busy, or promised to marry=They got engaged.
+fantasy=imagined things=He reads fantasy books.
+grab=to take quickly=Grab your bag and go.
+immediate=happening now=We need immediate action.
+introduction=the first part=Read the introduction first.
+steam=hot water in the form of gas=Steam rose from the cup.
+witness=a person who saw something happen=The witness described the car.
+aim=a purpose=My aim is to speak fluently.
+comedy=a funny film or play=We watched a comedy.
+comparison=looking at likeness and difference=Make a comparison of prices.
+defeat=to win against=They defeated the champions.
+democracy=government chosen by the people=Voting is part of democracy.
+exact=completely correct=Tell me the exact time.
+recording=saved sound or video=Listen to your recording.
+suspect=to think someone may be guilty=I suspect he took the money.
+swear=to promise seriously=I swear it is true.
+trend=a general direction of change=The trend is upward.
+valuable=worth a lot=Time is valuable.
+approval=agreement that something is good=The plan needs approval.
+burning=on fire=They smelled something burning.
+contain=to have inside=This box contains books.
+document=an official paper or file=Save the document.
+marked=clear and noticeable=There is a marked improvement.
+monthly=once a month=I pay a monthly fee.
+neighbourhood=the area around your home=Our neighbourhood is safe.
+outstanding=extremely good=She did outstanding work.
+visual=connected with seeing=Use visual notes.
+barely=only just=I barely slept.
+coal=black rock used as fuel=The station burns coal.
+historic=important in history=It was a historic day.
+hunt=to search for, to chase animals=He is hunting for a job.
+improvement=a change for the better=I see an improvement.
+initially=at first=Initially I was nervous.
+monster=a frightening imaginary creature=The child is afraid of monsters.
+philosophy=the study of ideas about life=She studies philosophy.
+rough=not smooth, or not exact=Give me a rough estimate.
+settlement=an agreement or a small community=They reached a settlement.
+surrounding=all around=Explore the surrounding area.
+vast=extremely large=Kazakhstan has vast steppes.
+meanwhile=at the same time=Meanwhile, I made dinner.
+naturally=of course, or in a natural way=Naturally, he was upset.
+practical=useful in real life=Give practical advice.
+primarily=mainly=The course is primarily online.
+relative=a member of your family=I visited my relatives.
+rescue=to save from danger=Firefighters rescued the cat.
+sharp=able to cut; sudden=Be careful, the knife is sharp.
+stable=not changing=He has a stable income.
+temporary=lasting a short time=It is a temporary job.
+complicated=difficult to understand=The rules are complicated.
+defend=to protect=You must defend your idea.
+extend=to make longer=Can we extend the deadline?
+extent=how large or serious something is=To some extent, I agree.
+format=the way something is arranged=Save it in PDF format.
+gap=a space or difference=There is a gap in my knowledge.
+household=all people living in one home=Every household received a letter.
+immigration=coming to live in another country=The course covers the history of immigration.
+impressive=causing admiration=Your progress is impressive.
+membership=being a member=I have a gym membership.
+mount=to climb or increase=Pressure began to mount.
+occur=to happen=The error may occur again.
+parking=a place to leave cars=Parking is free.
+proposal=a suggested plan=They accepted our proposal.
+reputation=what people think of someone=The firm has a good reputation.
+shortly=soon=The bus will arrive shortly.
+technique=a special way of doing something=Try this memory technique.
+atmosphere=the feeling in a place=The cafe has a warm atmosphere.
+belief=something you think is true=It is my belief that you can do it.
+bound=certain to happen=You are bound to improve.
+element=a basic part=Trust is a key element.
+moral=connected with right and wrong=It is a moral question.
+offensive=rude and hurtful=That word is offensive.
+package=a parcel or a set=A package arrived today.
+poverty=being very poor=Education helps reduce poverty.
+qualified=having the right skills=She is a qualified nurse.
+railway=a system of train tracks=The railway crosses the steppe.
+ridiculous=very silly=The price is ridiculous.
+server=a computer that serves others=The server is down.
+superior=better than others=This model is superior.
+anxiety=a feeling of worry=Exams cause anxiety.
+charity=an organisation that helps people=He gives money to charity.
+discovery=finding something new=It was an important discovery.
+formal=official, not casual=Use formal language in a letter.
+formula=a rule written with symbols=Learn the formula.
+innocent=not guilty=He is innocent.
+protest=a public show of disagreement=The workers held a protest.
+select=to choose=Select your level.
+silent=without sound=The room was silent.
+suffer=to feel pain or harm=Many farms suffer from drought.
+trail=a path=We walked along a forest trail.
+arrival=the act of arriving=Check the arrival time.
+awareness=knowledge of something=The campaign raises awareness.
+chase=to run after=The dog chased the ball.
+guarantee=a firm promise=There is no guarantee of success.
+muscle=body tissue that makes movement=Exercise builds muscle.
+passion=a strong interest=Music is her passion.
+producer=a person or company that makes things=The producer made three films.
+rank=a position in an order=She has a high rank.
+plain=simple, without decoration=Explain it in plain words.
+strategic=part of a long plan=It was a strategic decision.
+wire=a thin metal thread=Do not touch the wire.
+afterwards=later=We had dinner and went home afterwards.
+behalf=in the name of=I speak on behalf of the team.
+capture=to catch=The photo captures the moment.
+ceremony=a formal event=We attended the ceremony.
+economics=the study of money and trade=She studies economics.
+establishment=an organisation or its creation=The establishment of the school took a year.
+newly=recently=They are newly married.
+ordinary=normal=It was an ordinary day.
+rarely=not often=I rarely watch TV.
+aspect=one part of a situation=Consider every aspect.
+bureau=an office that gives information=Ask at the travel bureau.
+illness=a disease=He recovered from his illness.
+lately=recently=Have you been busy lately?
+minority=less than half=Only a minority disagreed.
+promotion=a move to a higher job=She got a promotion.
+decline=to become less; to refuse=Sales began to decline.
+forth=forward=He walked back and forth.
+hire=to give someone a job=We will hire two people.
+layer=a level of material=Wear an extra layer.
+nowhere=not in any place=There is nowhere to sit.
+organic=grown without chemicals=We buy organic vegetables.
+poetry=poems in general=She enjoys poetry.
+recall=to remember=I cannot recall his name.
+sheet=a piece of paper or cloth=Take a clean sheet of paper.
+associate=to connect in your mind=I associate summer with freedom.
+broadcast=to send out on TV or radio=The match was broadcast live.
+compete=to try to win=Many firms compete for customers.
+disaster=a very bad event=The flood was a disaster.
+equally=in the same way=Share the work equally.
+fitness=good physical condition=Running improves fitness.
+intense=very strong=The course is intense.
+narrow=not wide=The street is narrow.
+occasionally=sometimes=I occasionally eat out.
+physics=the science of matter and energy=He studies physics.
+reduction=making something smaller=There was a price reduction.
+visible=able to be seen=The stars are visible tonight.
+angle=a way of looking, or a corner measure=Look at it from another angle.
+connect=to join=Connect your phone to the computer.
+efficiency=doing things without waste=Planning improves efficiency.
+experiment=a test to find something out=We did an experiment.
+increasingly=more and more=English is increasingly important.
+journalist=a person who reports news=The journalist asked a question.
+occasion=a special time=Wear it on a special occasion.
+pace=speed=Study at your own pace.
+possession=something you own=This ring is my prized possession.
+rapid=fast=The city saw rapid growth.
+regulation=an official rule=Follow the safety regulations.
+resident=a person who lives in a place=Residents complained about noise.
+agriculture=farming=Agriculture is important here.
+currency=the money of a country=The tenge is our currency.
+merely=only=It is merely a suggestion.
+monitor=to watch and check=Monitor your progress weekly.
+resort=a holiday place=We stayed at a mountain resort.
+routine=a regular way of doing things=Build a morning routine.
+survival=staying alive or existing=Water is vital for survival.
+achievement=something done with effort=Passing the exam is an achievement.
+destruction=breaking something completely=The fire caused great destruction.
+extraordinary=very unusual or great=She has an extraordinary memory.
+frequency=how often something happens=The frequency of trains has increased.
+logic=correct reasoning=I follow your logic.
+objective=a goal; fair and not personal=Our objective is clear.
+privacy=being free from others watching=Protect your privacy.
+strip=a long narrow piece=Cut a strip of paper.
+consumption=the amount used=Reduce energy consumption.
+discount=a lower price=Students get a discount.
+sequence=a set order=Put the steps in sequence.
+stretch=to make longer or extend the body=Stretch before you run.
+absence=not being present=His absence was noticed.
+contribution=something given to help=Thank you for your contribution.
+deny=to say something is not true=He denied the story.
+extension=extra time or an added part=I asked for an extension.
+principle=a basic rule or belief=The app follows one principle.
+rapidly=very fast=Technology changes rapidly.
+boom=a period of fast growth=There was a building boom.
+composition=what something is made of, or a written work=Write a short composition.
+conservation=protecting nature=She works in wildlife conservation.
+guidance=advice and direction=I need your guidance.
+intention=a plan in your mind=My intention is to help.
+precious=very valuable=Family time is precious.
+prominent=important and well known=He is a prominent scientist.
+residential=for living in=It is a residential area.
+reward=something given for good work=Give yourself a reward.
+substantial=large in amount=We saved a substantial sum.
+apparent=easy to see=The reason is apparent.
+courage=being brave=It takes courage to speak.
+desperate=needing something very much=He was desperate for help.
+invest=to put money or time to get a result=Invest time in your skills.
+painful=causing pain=The injury was painful.
+preparation=getting ready=Good preparation matters.
+registration=putting your name on a list=Registration closes on Friday.
+announcement=a public statement=Listen to the announcement.
+dare=to be brave enough=I did not dare to ask.
+discrimination=unfair treatment of a group=The law forbids discrimination.
+documentary=a film about real facts=We watched a documentary.
+laboratory=a room for science work=The test was done in a laboratory.
+praise=to say good things about=The teacher praised her work.
+presentation=a talk that shows information=I gave a short presentation.
+steady=regular and not changing=Make steady progress.
+unlikely=not probable=It is unlikely to rain.
+agenda=a list of things to discuss=What is on the agenda?
+craft=a skill of making things=Cooking is a craft.
+enable=to make possible=The tool enables faster work.
+phrase=a group of words=Learn the whole phrase.
+similarly=in the same way=Similarly, practice helps writing.
+summit=the top, or an important meeting=We reached the summit.
+talented=naturally good at something=She is a talented singer.
+awkward=uncomfortable or difficult=There was an awkward pause.
+celebrity=a famous person=The celebrity gave an interview.
+interaction=communication between people=Speaking needs interaction.
+remarkable=unusual and worth noticing=You made remarkable progress.
+dependent=needing something or someone=Children are dependent on adults.
+filter=to remove unwanted things=Filter the search results.
+publicly=in front of everyone=He publicly apologised.
+satisfied=pleased=Are you satisfied with the result?
+specialist=an expert in one area=See a specialist.
+tourism=the business of visitors=Tourism creates jobs.
+volunteer=a person who works for free=She is a volunteer at a shelter.
+challenging=difficult but interesting=It is a challenging task.
+chaos=complete disorder=The room was in chaos.
+concentration=full attention=Noise breaks my concentration.
+frequent=happening often=Take frequent short breaks.
+moderate=not too much=Do moderate exercise.
+overcome=to defeat a problem=You can overcome your fear.
+psychological=connected with the mind=It has a psychological effect.
+shocked=very surprised in a bad way=I was shocked by the news.
+classical=traditional in style=I like classical music.
+encounter=to meet or face=You may encounter new words.
+equality=the same rights for all=They fight for equality.
+examination=a test or careful look=The doctor did an examination.
+oral=spoken=There is an oral exam.
+requirement=something that is needed=Check the job requirements.
+scope=the range of something=That is outside the scope of this lesson.
+arrangement=a plan or agreement=We made an arrangement.
+considerable=large=It takes considerable effort.
+forgive=to stop being angry with someone=Please forgive me.
+inquiry=a question to get information=Thank you for your inquiry.
+nevertheless=however=It was hard; nevertheless, I finished.
+signature=your name written by you=Put your signature here.
+vary=to be different=Prices vary by city.
+accuracy=being correct=Check your answers for accuracy.
+destination=the place you are going to=We reached our destination.
+diverse=very different from each other=The city has a diverse population.
+neutral=not supporting either side=He stayed neutral.
+relate=to connect with=I can relate to your story.
+burden=a heavy load or worry=Debt can be a burden.
+casual=relaxed, not formal=Casual clothes are fine.
+furthermore=also=Furthermore, the app works offline.
+unexpected=surprising=We had an unexpected guest.
+usage=the way something is used=Check the usage of this word.
+accidentally=by mistake=I accidentally deleted the file.
+briefly=for a short time=Explain it briefly.
+departure=the act of leaving=The departure is at noon.
+generate=to produce=The plan will generate income.
+magical=like magic=It was a magical evening.
+motivation=the reason you want to act=Motivation helps, habits matter more.
+permit=to allow; an official paper=Photos are not permitted here.
+productive=producing good results=I had a productive day.
+tension=nervous pressure=Exercise releases tension.
+continuous=without stopping=Learning is a continuous process.
+disability=a condition that limits activity=The building is open to people with disabilities.
+excess=more than needed=Remove the excess water.
+highlight=to draw attention to=Highlight new words.
+repeatedly=again and again=He repeatedly asked the same thing.
+transformation=a complete change=The city went through a transformation.
+demonstrate=to show clearly=Demonstrate how it works.
+patience=the ability to wait calmly=Learning takes patience.
+resist=to fight against=It is hard to resist sweets.
+adopt=to take and use as your own=Adopt a new habit.
+distant=far away=She has distant relatives abroad.
+emotion=a strong feeling=He showed no emotion.
+emphasis=special importance=We put emphasis on speaking.
+excitement=a feeling of being very happy and eager=There was excitement in the air.
+insight=a clear understanding=The book gives useful insight.
+preserve=to keep safe from change=We must preserve nature.
+threatening=showing danger=The sky looked threatening.
+trace=a small sign=There was no trace of the file.
+weakness=a weak point=Know your strengths and weaknesses.
+widespread=found in many places=Phone use is widespread.
+accessible=easy to reach or use=The course is accessible to everyone.
+acknowledge=to accept that something is true=He acknowledged the problem.
+assignment=a task for study or work=Finish the assignment.
+conscious=aware and awake=Be conscious of your mistakes.
+endless=never finishing=The list seemed endless.
+examine=to look at carefully=Examine the contract.
+proceed=to continue=You may proceed.
+restore=to bring back=Restore your progress from a file.
+significance=importance=Explain the significance of this date.
+tropical=from the hottest parts of the world=I love tropical fruit.
+artistic=connected with art=She is very artistic.
+contrary=opposite=On the contrary, I enjoyed it.
+decrease=to become less=The numbers decrease in winter.
+loyalty=staying faithful=We value customer loyalty.
+notion=an idea=I reject the notion that it is too late.
+partial=not complete=It was only a partial success.
+reflection=careful thought, or a mirror image=Take time for reflection.
+resolve=to solve=We resolved the issue.
+simultaneously=at the same time=You cannot do both simultaneously.
+substitute=a thing used instead of another=Honey is a substitute for sugar.
+acceptance=agreeing to receive something=I got a letter of acceptance.
+annually=every year=The event is held annually.
+determination=not giving up=Her determination is impressive.
+moreover=also=Moreover, it is free.
+realistic=possible in real life=Set realistic goals.
+retain=to keep=Review helps you retain words.
+satisfaction=a good feeling after success=Work gives me satisfaction.
+compromise=an agreement where both give something=We found a compromise.
+eliminate=to remove completely=Eliminate distractions.
+inform=to tell=Please inform us of any change.
+mathematics=the study of numbers=Mathematics is useful in finance.
+scholarship=money given to a student=She won a scholarship.
+strain=pressure on body or mind=Too much work puts a strain on your body.
+urgent=needing action now=This message is urgent.
+workshop=a practical class=I joined a writing workshop.
+abstract=existing as an idea, not a thing=Love is an abstract word.
+curve=a line that bends=The graph shows a curve.
+depressed=very unhappy=He felt depressed about the news.
+encouraging=giving hope=The results are encouraging.
+inspection=an official check=The building passed inspection.
+install=to put a program or machine in place=Install the app on your phone.
+instruction=information on how to do something=Follow the instructions.
+president=the leader of a country or organisation=The president gave a speech.
+involved=taking part in something=I am involved in the project.
+financial=connected with money=She gives financial advice.
+huge=very big=It was a huge success.
+respect=a feeling that someone deserves good treatment=Show respect to others.
+absolutely=completely=You are absolutely right.
+administration=the work of managing an organisation=He works in university administration.
+marriage=the state of being husband and wife=Their marriage is happy.
+otherwise=if not=Hurry up, otherwise we will be late.
+protection=keeping something safe=Use sun protection.
+totally=completely=I totally forgot.
+obviously=it is easy to see that=Obviously, practice helps.
+entirely=completely=That is entirely different.
+alcohol=drinks that can make people drunk=The shop does not sell alcohol.
+ocean=a very large sea=The ship crossed the ocean.
+unable=not able=I was unable to sleep.
+bond=a close connection, or a type of investment=Bonds are less risky than shares.
+possibility=something that may happen=There is a possibility of rain.
+category=a group of similar things=Choose a category.
+surely=certainly=Surely you remember me.
+wealthy=having a lot of money=Her family is very wealthy.
+electricity=power used for light and machines=The village has no electricity.
+assist=to help=May I assist you?
+designer=a person who plans how things look=The designer drew a new screen.
+comfort=a relaxed feeling, or to calm someone=We travelled in comfort.
+dramatic=sudden and large=There was a dramatic change.
+scary=frightening=The film was scary.
+settle=to start living somewhere, or to solve=They settled in Astana.
+engage=to take part or attract attention=Engage in conversation every week.
+regard=to think of in a certain way=I regard him as a friend.
+dozen=twelve=I bought a dozen eggs.
+exit=the way out=Where is the exit?
+luxury=great comfort that costs a lot=A car was once a luxury.
+punishment=a penalty for doing wrong=The punishment was too strict.
+infection=a disease caused by germs=Wash your hands to avoid infection.
+satellite=a machine that goes around the Earth=The signal comes from a satellite.
+wildlife=animals living in nature=The park protects wildlife.
+cure=to make a sick person well=Doctors cannot cure every disease.
+frozen=turned into ice=The river is frozen.
+tissue=soft paper, or body material=Pass me a tissue.
+relation=a connection between things=This has no relation to me.
+judgment=an opinion after careful thought=Trust your own judgment.
+robot=a machine that does tasks by itself=A robot cleans the floor.
+shelter=a place that protects you=We found shelter from the rain.
+beneath=under=The keys were beneath the paper.
+deposit=money paid first or put in a bank=You must pay a deposit.
+wound=an injury to the skin=Clean the wound.
+controversial=causing disagreement=It is a controversial topic.
+expense=money that you spend=Travel is a big expense.
+outdoor=in the open air=I enjoy outdoor sports.
+canal=a man-made river=The canal brings water to the farms.
+delete=to remove from a computer=Delete old photos.
+explosion=a sudden violent burst=We heard an explosion.
+safely=without danger=They arrived safely.
+useless=having no use=This old key is useless.
+bitter=having a sharp taste=Coffee without sugar is bitter.
+clinic=a place for medical care=He went to the clinic.
+detective=a person who investigates crimes=The detective found a clue.
+legally=according to the law=You cannot legally drive at twelve.
+attract=to make someone interested=The city attracts many tourists.
+loyal=always supporting=A loyal friend stays with you.
+confusion=not understanding clearly=There was some confusion about the time.
+customs=the place where bags are checked at a border=We went through customs.
+dealer=a person who buys and sells=He is a car dealer.
+overnight=during the night=We stayed overnight in a small hotel.
+collapse=to fall down suddenly=The old wall collapsed.
+compound=made of two or more parts=A compound word has two parts.
+surgeon=a doctor who does operations=The surgeon was very careful.
+theft=the crime of stealing=Report the theft to the police.
+visa=permission to enter a country=I applied for a visa.
+appreciation=being grateful=Show your appreciation.
+charm=a pleasant quality=The old town has charm.
+curriculum=the subjects in a course=English is on the curriculum.
+heal=to become healthy again=The cut will heal soon.
+attraction=a place or thing people like to visit=The tower is a tourist attraction.
+keyboard=the keys you type on=The keyboard is broken.
+preference=liking one thing more=Do you have a preference?
+proportion=a part compared with the whole=A large proportion of students work.
+citizenship=being a legal member of a country=She has Kazakh citizenship.
+declaration=an official statement=Fill in the customs declaration.
+distinction=a clear difference=Make a distinction between the two words.
+laughter=the sound of laughing=The room was full of laughter.
+nutrition=food and how it affects health=Good nutrition helps you focus.
+forecast=to say what will probably happen=Experts forecast heavy snow tomorrow.
+intend=to plan to do something=I intend to study abroad.
+approve=to agree officially=The manager approved my request.
+architect=a person who designs buildings=The architect planned the house.
+confirmation=proof that something is true=You will receive a confirmation.
+exhausted=very tired=I was exhausted after work.
+frustrated=annoyed because you cannot do something=Do not get frustrated by mistakes.
+overwhelming=too much to deal with=The amount of work felt overwhelming.
+permanently=in a way that does not change=The shop closed permanently.
+unbelievable=very hard to believe=The price was unbelievable.
+altogether=completely or in total=There were ten of us altogether.
+excellence=being extremely good=The school aims for excellence.
+graduation=finishing school or university=We took photos at graduation.
+horizon=the line where the sky meets the land=The sun sank below the horizon.
+quantity=an amount=Quality matters more than quantity.
+scan=to copy or look through quickly=Scan the text for dates.
+supporter=a person who helps an idea or team=He is a loyal supporter.
+packing=putting things into bags=I finished packing.
+password=a secret word to get access=Change your password.
+rational=based on reason=Make a rational choice.
+accomplish=to finish something successfully=You accomplished a lot today.
+freezing=very cold=It is freezing outside.
+graph=a drawing that shows data=The graph shows growth.
+interact=to communicate with others=Children interact through play.
+measurement=the size found by measuring=Write down the measurements.
+passport=a document for travel abroad=Do not forget your passport.
+supportive=giving help and encouragement=My family is supportive.
+airline=a company that flies passengers=Which airline did you use?
+strengthen=to make stronger=Review strengthens memory.
+sunset=the time when the sun goes down=We watched the sunset.
+transform=to change completely=Study can transform your life.
+workplace=the place where you work=A friendly workplace matters.
+buyer=a person who buys=The buyer asked for a discount.
+differ=to be unlike=Opinions differ.
+eager=wanting very much=He is eager to learn.
+ladder=steps used to climb=He climbed the ladder.
+remainder=the part that is left=Pay the remainder later.
+uncertainty=not being sure=There is some uncertainty about the date.
+abandon=to leave and not return; to give up=Do not abandon your goal.
+bounce=to jump back after hitting=The ball bounced twice.
+confusing=hard to understand=The map is confusing.
+enthusiasm=great interest and energy=She studies with enthusiasm.
+instructor=a person who teaches a skill=The driving instructor was patient.
+isolation=being alone, away from others=Isolation can be hard.
+possess=to have or own=He possesses great skill.
+probability=how likely something is=The probability of rain is low.
+workout=a session of exercise=A short workout gives energy.
+civilisation=a developed society=The museum shows ancient civilisations.
+delicate=easily broken=Be careful, it is delicate.
+disappointment=sadness when hopes fail=He hid his disappointment.
+formally=in an official way=She was formally invited.
+preservation=keeping something safe from damage=The preservation of nature matters.
+sympathy=feeling sorry for someone=She showed sympathy.
+firmly=in a strong way=He firmly said no.
+indirect=not direct=This had an indirect effect.
+inspire=to make someone want to act=Her story inspired me.
+kindness=being friendly and caring=Thank you for your kindness.
+pause=a short stop=Take a short pause after each sentence.
+prescription=a doctor's note for medicine=You need a prescription.
+spelling=the letters that form a word=Check your spelling.
+accurately=correctly=Copy the number accurately.
+evident=clear to see=It is evident that you practised.
+honesty=telling the truth=I value honesty.
+negotiate=to discuss to reach a deal=We negotiated the price.
+propose=to suggest=I propose a short break.
+upload=to send a file to the internet=Upload your photo.
+absent=not present=He was absent yesterday.
+adapt=to change to fit new conditions=You will adapt quickly.
+construct=to build=They constructed a new school.
+expose=to show or leave unprotected=Expose yourself to English every day.
+habitat=the natural home of an animal=The forest is their habitat.
+hazard=a danger=Smoking is a health hazard.
+caution=care to avoid danger=Cross the road with caution.
+characteristic=a typical quality=Patience is a useful characteristic.
+continuously=without a break=It rained continuously.
+curiosity=a wish to know=Curiosity helps learning.
+delight=great pleasure=To my delight, I passed.
+fortunate=lucky=We were fortunate to get tickets.
+frustration=anger when you cannot succeed=Frustration is normal at first.
+memorable=easy to remember=It was a memorable trip.
+suspicion=a feeling that something is wrong=His behaviour raised suspicion.
+flu=an illness like a bad cold=She stayed home with flu.
+forbidden=not allowed=Parking is forbidden here.
+scholar=a person who studies deeply=The scholar wrote many books.
+tendency=a usual way of behaving=I have a tendency to rush.
+ambitious=wanting to succeed=She has an ambitious plan.
+annoyed=a little angry=I was annoyed by the noise.
+blend=to mix together=Blend the fruit with milk.
+correction=a change that fixes a mistake=Write down each correction.
+critic=a person who judges work=The critic liked the film.
+internationally=in many countries=The brand is known internationally.
+purse=a small bag for money=She lost her purse.
+reservation=an arrangement to keep a seat or room=I have a reservation.
+tense=nervous, or a verb form=Which tense is used here?
+adviser=a person who gives advice=Talk to a study adviser.
+consequently=as a result=He did not revise; consequently, he forgot.
+incorrect=wrong=That answer is incorrect.
+locate=to find the position of=I cannot locate the office.
+motive=a reason for doing something=What was his motive?
+refund=money given back=I asked for a refund.
+arise=to happen or appear=Problems may arise.
+translate=to change into another language=Translate the sentence.
+unclear=not clear=The instruction is unclear.
+affection=a feeling of liking and care=She has affection for her town.
+educate=to teach=Parents educate their children.
+gratitude=being thankful=He expressed his gratitude.
+outline=a short plan of the main points=Make an outline before you write.
+researcher=a person who does research=The researcher collected data.
+amazed=very surprised=I was amazed by your progress.
+compliment=a kind remark about someone=She paid me a compliment.
+continually=again and again=The phone rang continually all morning.
+enjoyable=giving pleasure=It was an enjoyable evening.
+prosperity=being rich and successful=The country seeks prosperity.
+shortage=not enough of something=There is a water shortage.
+stare=to look for a long time=Do not stare at people.
+conclude=to end, or to decide after thinking=We can conclude that it works.
+gesture=a movement that shows meaning=A smile is a friendly gesture.
+moisture=small drops of water=Plants need moisture.
+monument=a structure that honours people=We visited a monument.
+rebuild=to build again=They rebuilt the house.
+sensation=a physical feeling=I felt a strange sensation.
+slope=ground that goes up or down=We skied down the slope.
+unemployed=without a job=He has been unemployed since May.
+unite=to join together=Sport can unite people.
+biography=the story of a person's life=I read a biography.
+destructive=causing damage=The storm was destructive.
+emerge=to come out or appear=A new idea emerged.
+farewell=a goodbye=They held a farewell party.
+landlord=a person who rents out a home=The landlord fixed the heater.
+voyage=a long journey by sea=The voyage took a month.
+attachment=a file sent with an email=Open the attachment.
+consume=to use or eat=Cars consume fuel.
+mankind=all people=Space travel is a dream of mankind.
+appetite=the wish to eat=Exercise gives me an appetite.
+calculate=to find a number using maths=Calculate the total.
+distinguish=to see the difference=Can you distinguish the two sounds?
+extensively=a lot and widely=He has travelled extensively.
+messy=untidy=The desk is messy.
+pharmacy=a shop that sells medicine=The pharmacy is next to the bank.
+rubbish=waste that you throw away=Take out the rubbish.
+systematic=done in an ordered way=Use a systematic approach.
+vague=not clear or exact=His answer was vague.
+booking=an arrangement made in advance=Your booking is confirmed.
+allowance=money given regularly=He gets a small allowance.
+devastating=causing great harm=The news was devastating.
+diagram=a simple drawing that explains=Look at the diagram.
+favourable=good for something=The conditions are favourable.
+geographical=connected with places on Earth=The city has a good geographical position.
+timely=happening at the right time=Thank you for your timely help.
+breakthrough=an important discovery or step=Scientists made a breakthrough.
+convey=to communicate an idea=Words convey meaning.
+entertain=to amuse people=The show entertained the children.
+refusal=saying no=His refusal surprised us.
+certainty=being sure=I cannot say with certainty.
+endure=to bear something difficult=They endured a long winter.
+intentionally=on purpose=I did not do it intentionally.
+remedy=a way to fix a problem=Sleep is a good remedy for tiredness.
+revision=studying something again=Revision helps before exams.
+willingness=being ready to do something=Show a willingness to learn.
+absorb=to take in=Children absorb language quickly.
+accompany=to go with=I will accompany you to the station.
+competitor=a person or firm you compete with=Our competitor lowered prices.
+glimpse=a quick look=I caught a glimpse of the lake.
+spoil=to damage or make worse=Rain spoiled the picnic.
+undergo=to experience a process=The building will undergo repairs.
+minimise=to make as small as possible=Minimise distractions.
+restrict=to limit=The law restricts parking here.
+cautious=careful to avoid risk=Be cautious with your money.
+distribute=to give out to many people=Volunteers distribute food.
+encouragement=words that give hope=Thank you for your encouragement.
+hopeful=feeling that good things will happen=I am hopeful about the future.
+modify=to change slightly=Modify the plan if needed.
+prejudice=an unfair opinion formed early=Fight against prejudice.
+surround=to be all around=Mountains surround the city.
+allergic=made ill by a certain thing=He is allergic to cats.
+definite=clear and certain=I need a definite answer.
+ecological=connected with nature and living things=This is an ecological problem.
+participant=a person who takes part=Each participant gets a card.
+unwanted=not wanted=Delete unwanted messages.
+complement=to make something better by adding to it=Listening complements reading.

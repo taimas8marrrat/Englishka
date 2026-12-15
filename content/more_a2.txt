@@ -1,0 +1,48 @@
+@articlesclinic|Articles clinic: a, an, the or nothing|Клиника артиклей: a, an, the или ничего|Артикль клиникасы: a, an, the немесе ештеңе
+E: Use a/an for one of many things and for jobs (She is a teacher). Use the for something known, unique, or already mentioned (the sun, the film). Use no article for general plurals and uncountables (I like music) and in fixed phrases: go to school, go to bed, by bus, play football.
+R: a/an — один из многих и профессия (She is a teacher). The — известный, единственный или уже упомянутый предмет (the sun, the film). Без артикля — вещи вообще во мн. числе и неисчисляемые (I like music) и устойчивые фразы: go to school, go to bed, by bus, play football. Типичная ошибка: "She is teacher" — забыли a.
+K: a/an — көптің бірі және кәсіп (She is a teacher). The — белгілі, жалғыз немесе бұрын айтылған зат (the sun, the film). Артикльсіз — жалпы көпше және санауға келмейтін заттар (I like music) және тұрақты тіркестер: go to school, go to bed, by bus, play football. Жиі қате: "She is teacher" — a ұмытылған.
+x: I saw a film yesterday. The film was long.|Вчера я посмотрел фильм. Фильм был длинный.|Кеше мен фильм көрдім. Фильм ұзақ болды.
+x: The sun rises in the east.|Солнце встаёт на востоке.|Күн шығыстан шығады.
+x: I go to school by bus.|Я езжу в школу на автобусе.|Мен мектепке автобуспен барамын.
+x: She is a teacher.|Она учитель.|Ол мұғалім.
+x: I love music, but I do not like the music in this café.|Я люблю музыку, но мне не нравится музыка в этом кафе.|Мен музыканы жақсы көремін, бірақ осы кафедегі музыка ұнамайды.
+q: My sister is ___ engineer.|an|—|the
+q: I usually go to ___ bed at eleven.|—|the|a
+q: We had dinner in a café. ___ café was cheap.|The|A|—
+q: ___ sun is very hot today.|The|A|—
+q: I play ___ football every Saturday.|—|the|a
+q: She is ___ best player in the team.|the|a|—
+s: Describe your room and your day. Use a, the and no article.|Опиши свою комнату и свой день. Используй a, the и без артикля.|Бөлмең мен күніңді сипатта. a, the және артикльсіз қолдан.
+@prepsdep|Prepositions: time, place and fixed pairs|Предлоги времени, места и устойчивые пары|Уақыт, орын предлогтары және тұрақты жұптар
+E: Time: at 5 o'clock, at night, at the weekend; on Monday, on 5 May; in June, in 2024, in the morning. Place: at a point, in a space, on a surface. Fixed pairs: depend on, listen to (no "listen music"), interested in, arrive in a city / at a place, wait for, good at.
+R: Время: at 5 o'clock, at night, at the weekend; on Monday, on 5 May; in June, in 2024, in the morning. Место: at — точка, in — внутри, on — поверхность. Устойчивые пары: depend on (не "of"), listen to (не "listen music"), interested in (не "on"), arrive in a city / at a place (не "to"), wait for, good at.
+K: Уақыт: at 5 o'clock, at night, at the weekend; on Monday, on 5 May; in June, in 2024, in the morning. Орын: at — нүкте, in — ішінде, on — бет жағында. Тұрақты жұптар: depend on ("of" емес), listen to ("listen music" емес), interested in ("on" емес), arrive in a city / at a place ("to" емес), wait for, good at.
+x: I get up at seven on weekdays.|Я встаю в семь по будням.|Мен жұмыс күндері сағат жетіде тұрамын.
+x: It depends on the weather.|Это зависит от погоды.|Бұл ауа райына байланысты.
+x: She is interested in music.|Она интересуется музыкой.|Ол музыкамен қызығады.
+x: We arrived in Almaty at noon.|Мы приехали в Алматы в полдень.|Біз Алматыға түскі уақытта келдік.
+x: Please listen to me.|Пожалуйста, послушай меня.|Өтінемін, мені тыңда.
+q: It depends ___ the weather.|on|of|from
+q: I am interested ___ English.|in|on|about
+q: We arrived ___ Astana on Friday.|in|to|on
+q: Please listen ___ the teacher.|to|—|for
+q: The lesson starts ___ 9 o'clock.|at|in|on
+q: My birthday is ___ 5 May.|on|in|at
+s: Say when and where you study. Use at, on, in and one fixed pair.|Скажи, когда и где ты учишься. Используй at, on, in и одну устойчивую пару.|Қашан және қайда оқитыныңды айт. at, on, in және бір тұрақты жұпты қолдан.
+@wordorder|Do not drop be and do|Не пропускай be и do|be және do етістіктерін тастама
+E: Every English sentence needs a subject and a verb. Do not drop be or do: He is tired (not "He tired"), I do not like it (not "I no like"). Order: subject + verb + object + place + time. Questions: auxiliary + subject + verb.
+R: В каждом английском предложении нужны подлежащее и глагол. Не пропускай be и do: He is tired (не "He tired"), I do not like it (не "I no like"). Порядок: подлежащее + глагол + дополнение + место + время. Вопрос: вспомогательный глагол + подлежащее + глагол. Наречие часто перед глаголом: I always drink tea.
+K: Әрбір ағылшын сөйлемінде бастауыш пен етістік болуы керек. be немесе do етістігін тастама: He is tired ("He tired" емес), I do not like it ("I no like" емес). Тәртібі: бастауыш + етістік + толықтауыш + орын + уақыт. Сұрақ: көмекші етістік + бастауыш + етістік. Үстеу жиі етістіктің алдында тұрады: I always drink tea.
+x: He is very tired.|Он очень устал.|Ол қатты шаршаған.
+x: I do not like coffee.|Я не люблю кофе.|Маған кофе ұнамайды.
+x: She does not have time.|У неё нет времени.|Оның уақыты жоқ.
+x: Yesterday I went to the market.|Вчера я ходил на рынок.|Кеше мен базарға бардым.
+x: Where do you live?|Где ты живёшь?|Сен қайда тұрасың?
+q: My brother ___ very tall.|is|—|does
+q: I ___ like fish.|do not|not|am not
+q: She ___ have a car.|does not|not|is not
+q: ___ you live near the college?|Do|Are|Does
+q: I ___ tea in the morning.|always drink|drink always|am always drink
+q: Choose the correct sentence?|Yesterday I went to the shop.|Yesterday went I to the shop.|I yesterday went to the shop.
+s: Write five true sentences about you with am/is/are and do/does not.|Напиши пять правдивых предложений о себе с am/is/are и do/does not.|Өзің туралы am/is/are және do/does not қолданып, бес шынайы сөйлем жаз.

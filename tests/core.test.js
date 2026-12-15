@@ -1,0 +1,80 @@
+const test = require('node:test'), assert = require('node:assert');
+const C = require('../app/js/core.js');
+const data = n => require(`../app/data/${n}.json`);
+
+test('placement', () => {
+  assert.deepStrictEqual(C.placement({}), { known: 'zero', study: 'A1' });
+  assert.strictEqual(C.placement({ A1: 10, A2: 3, B1: 12 }).study, 'A2');
+  assert.strictEqual(C.placement({ A1: 12, A2: 9 }).study, 'B1');
+  assert.strictEqual(C.placement({ A1: 12, A2: 12, B1: 9 }).study, 'B2');
+  assert.strictEqual(C.placement({ A1: 12, A2: 12, B1: 12, B2: 12, C1: 12, C2: 12 }).study, 'C2');
+});
+test('forecast', () => {
+  assert.strictEqual(C.forecast('zero', 180).level, 'A2');
+  assert.strictEqual(C.forecast('A1', 180).level, 'B1');
+  assert.strictEqual(C.forecast('B1', 120).level, 'B2');
+});
+test('spaced repetition', () => {
+  let c = C.srsAnswer(undefined, true, '2026-12-31');
+  assert.deepStrictEqual(c, { box: 1, due: '2027-01-01' });
+  c = C.srsAnswer(c, true, '2027-01-01'); assert.strictEqual(c.due, '2027-01-04');
+  assert.deepStrictEqual(C.srsAnswer(c, false, '2027-01-04'), { box: 1, due: '2027-01-04' });
+});
+test('extra listening keeps the total time and every day has listening', () => {
+  for (const m of C.MINUTES) for (const day of [1, 2]) {
+    const s = C.session(m, day, true);
+    assert.strictEqual(s.reduce((a, p) => a + p.minutes, 0), m);
+    assert.strictEqual(s.filter(p => p.id === 'listen').length, 1);
+    assert.strictEqual(new Set(s.map(p => p.id)).size, s.length);
+    assert.ok(s.every(p => p.minutes > 0));
+  }
+});
+
+test('session fits the time and streak counts', () => {
+  for (const m of C.MINUTES) assert.strictEqual(C.session(m, 1).reduce((s, p) => s + p.minutes, 0), m);
+  assert.strictEqual(C.session(15, 2).some(p => p.id === 'listen'), true);
+  assert.strictEqual(C.streak({ '2026-01-01': { done: { a: true } }, '2026-01-02': { done: { a: true } } }, '2026-01-03'), 2);
+});
+test('content is consistent', () => {
+  assert.strictEqual(data('lessons').length, 107);
+  for (const l of data('lessons')) for (const q of l.quiz) { assert.ok(q.q.includes('___') || q.q.includes('?'), l.id + ' ' + q.q); assert.ok(!q.wrong.includes(q.a)); }
+  assert.strictEqual(new Set(data('words').map(w => w.id)).size, data('words').length);
+  for (const l of C.LEVELS) assert.strictEqual(data('test').filter(q => q.level === l).length, 12);
+});
+
+test('80/20: core lessons exist and new words follow the studied levels', () => {
+  const ids = data('lessons').map(l => l.id.split('-')[1]);
+  for (const c of C.CORE_LESSONS) assert.ok(ids.includes(c), c);
+  const words = [{ id: 'a', level: 'A1' }, { id: 'b', level: 'A2' }, { id: 'c', level: 'B1' }, { id: 'm', level: 'my' }];
+  assert.deepStrictEqual(C.wordQueue(words, {}, ['A1', 'A2'], 9, '2026-01-01').map(w => w.id), ['a', 'b', 'm']);
+});
+test('indicators, pace and safe links', () => {
+  const S = { skill: {}, topic: {} };
+  [true, false, false, false].forEach(ok => C.record(S, 'grammar', 'A1-be', ok));
+  assert.strictEqual(C.accuracy(S.skill.grammar), 25);
+  assert.deepStrictEqual(C.weakTopics(S.topic), [{ id: 'A1-be', pct: 25 }]);
+  assert.strictEqual(C.pace(48, 0, 1).behind, 0);
+  assert.strictEqual(C.pace(48, 10, 46).behind, 14);
+  assert.strictEqual(C.safeUrl('bbc.co.uk/learningenglish'), 'https://bbc.co.uk/learningenglish');
+  assert.strictEqual(C.safeUrl(''), '');
+  for (const bad of ['javascript:alert(1)', 'data:text/html,x', 'hello']) assert.strictEqual(C.safeUrl(bad), null, bad);
+});
+
+test('streak forgives one missed day, badges and writing checks', () => {
+  const on = { done: { a: true } };
+  assert.strictEqual(C.streak({ '2026-01-01': on, '2026-01-02': on, '2026-01-04': on }, '2026-01-04'), 3);
+  assert.strictEqual(C.streak({ '2026-01-01': on, '2026-01-04': on }, '2026-01-04'), 1);
+  assert.strictEqual(C.rank(0), 1); assert.strictEqual(C.rank(200), 3);
+  const bad = C.checkWriting("i has a a apple. she don't like it", 'A1').issues.map(i => i.code);
+  for (const c of ['cap', 'i', 'double', 'agree', 'end']) assert.ok(bad.includes(c), c + ' ' + bad);
+  assert.deepStrictEqual(C.checkWriting('I have an apple because I like fruit. She does not like it.', 'A1').issues, []);
+});
+
+test('time changes forecast and projection, word match', () => {
+  assert.ok(C.forecast('A2', 120).total > C.forecast('A2', 30).total);
+  assert.ok(C.forecast('A2', 60, 3).total < C.forecast('A2', 60, 7).total);
+  const a = C.project('A2', 30, 7, 1), b = C.project('A2', 120, 7, 1);
+  assert.ok(b.words > a.words && b.life > a.life && b.lessons > a.lessons);
+  assert.strictEqual(C.matchWords('I have been here', 'i have been here'), 1);
+  assert.strictEqual(C.matchWords('I have been here', 'I been there'), 0.5);
+});

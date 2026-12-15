@@ -239,6 +239,7 @@
     }
     if (run.kind === 'dialog') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     if (run.kind === 'lesson' && run.pct < 80) save();
+    if (run.kind === 'ielts') { if (pct >= 60) (S.read ||= {})[run.id] = true; if (run.tab === 'listening') heardOne(); }
     if (run.kind === 'text') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     save(); render();
   }
@@ -283,7 +284,7 @@
       const L = run.kind === 'lesson' && DB.lessons.find(x => x.id === run.id);
       return `<h1>${t('score')}: ${run.pct}%</h1><div class="ring pop" style="--p:${run.pct}"><b>${run.pct}%</b></div><p class="center">${msg}</p><p class="center muted">${say(run.pct >= 80 ? 'passed' : 'retry')}</p>
         ${L ? card(`<p>${esc(tx(L.task))}</p>${btn('task', t('p_speak'), L.id, 'primary')}`) : ''}
-        ${btn('nav', t('finish'), ['dialog', 'text'].includes(run.kind) ? 'speak' : 'today')}`;
+        ${run.kind === 'ielts' ? btn('nav', t('finish'), 'ielts') : btn('nav', t('finish'), ['dialog', 'text'].includes(run.kind) ? 'speak' : 'today')}`;
     }
     const it = run.items[run.i], a = run.answered;
     let body = '';
@@ -378,35 +379,49 @@
   const petStage = () => { const r = C.rank(S.xp); return r >= 8 ? 4 : r >= 5 ? 3 : r >= 3 ? 2 : 1; };
   const petMood = () => { const d = daysAway(); return d >= 4 ? 'weak' : d >= 2 ? 'sad' : S.days[today()] && Object.values(S.days[today()].done || {}).some(Boolean) ? 'happy' : 'ok'; };
   function petSvg(st, mood) {
-    const sc = [0, .78, .88, .97, 1.06][st], fur = '#f1f3fa', shade = '#cdd3e6', spot = '#555d7e';
+    const sc = [0, .78, .88, .97, 1.06][st], fur = '#f1f3fa', shade = '#cdd3e6', edge = '#a9b1cf', spot = '#555d7e', uid = 'p' + st + mood;
     const spots = [[78, 100], [96, 94], [112, 102], [88, 118], [104, 120], [70, 114], [124, 112], [84, 88], [120, 90]].slice(0, 2 + st * 2)
       .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${st >= 3 ? 5.5 : 4.5}" fill="none" stroke="${spot}" stroke-width="2.4"/><circle cx="${x}" cy="${y}" r="1.7" fill="${spot}"/>`).join('');
-    const eye = (x) => mood === 'happy' ? `<path d="M${x - 5} 78q5-7 10 0" fill="none" stroke="#2c3350" stroke-width="2.6" stroke-linecap="round"/>`
+    const eye = x => mood === 'happy' ? `<path d="M${x - 5} 78q5-7 10 0" fill="none" stroke="#2c3350" stroke-width="2.6" stroke-linecap="round"/>`
       : mood === 'weak' ? `<path d="M${x - 5} 77h10" stroke="#2c3350" stroke-width="2.6" stroke-linecap="round"/>`
-      : `<circle cx="${x}" cy="77" r="5.2" fill="#9fdcff" stroke="#2c3350" stroke-width="1.4"/><circle cx="${x}" cy="${mood === 'sad' ? 78 : 77}" r="2.4" fill="#1d2238"/>${mood === 'sad' ? `<path d="M${x - 6} 70l11 ${x < 150 ? 3 : -3}" stroke="${shade}" stroke-width="3" stroke-linecap="round"/>` : ''}`;
+      : `<g class="eye"><circle cx="${x}" cy="77" r="5.2" fill="#9fdcff" stroke="#2c3350" stroke-width="1.4"/><circle cx="${x}" cy="${mood === 'sad' ? 78 : 77}" r="2.4" fill="#1d2238"/></g>${mood === 'sad' ? `<path d="M${x - 6} 70l11 ${x < 150 ? 3 : -3}" stroke="${shade}" stroke-width="3" stroke-linecap="round"/>` : ''}`;
     const mouth = mood === 'happy' ? 'M147 90q-4 6-9 2M147 90q4 6 9 2' : mood === 'ok' ? 'M147 90q-3 4-8 2M147 90q3 4 8 2' : 'M139 96q8-6 16 0';
-    const ruff = st >= 3 ? `<circle cx="146" cy="82" r="35" fill="${shade}"/><circle cx="124" cy="92" r="14" fill="${shade}"/><circle cx="168" cy="92" r="14" fill="${shade}"/>` : '';
-    const aura = st >= 4 ? `<defs><radialGradient id="pg"><stop offset="0" stop-color="#a98bff" stop-opacity=".55"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="92" r="92" fill="url(#pg)"/>
-      <path d="M30 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM172 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#d9c8ff"/>` : '';
+    // every solid shape is drawn twice: a darker copy shifted down-right gives the visible thickness at its edge
+    const solid = (shape) => shape.replace(/<(\w+) ([^>]*?)\/>/g, (m, tag, attrs) => {
+      const back = attrs.replace(/fill="[^"]*"/, `fill="${edge}"`).replace(/stroke="[^"]*"/, `stroke="${edge}"`);
+      const shifted = tag === 'circle' ? back.replace(/cx="([\d.]+)"/, (q, v) => `cx="${+v + 3}"`).replace(/cy="([\d.]+)"/, (q, v) => `cy="${+v + 4}"`)
+        : tag === 'ellipse' ? back.replace(/cx="([\d.]+)"/, (q, v) => `cx="${+v + 3}"`).replace(/cy="([\d.]+)"/, (q, v) => `cy="${+v + 4}"`)
+        : back.replace(/x="([\d.]+)"/, (q, v) => `x="${+v + 3}"`).replace(/y="([\d.]+)"/, (q, v) => `y="${+v + 4}"`);
+      return `<${tag} ${shifted}/><${tag} ${attrs}/>`;
+    });
+    const ruff = st >= 3 ? solid(`<circle cx="146" cy="82" r="35" fill="${shade}" stroke="${edge}" stroke-width="1.5"/><circle cx="124" cy="92" r="14" fill="${shade}" stroke="${edge}" stroke-width="1.5"/><circle cx="168" cy="92" r="14" fill="${shade}" stroke="${edge}" stroke-width="1.5"/>`) : '';
+    const aura = st >= 4 ? `<circle cx="100" cy="92" r="92" fill="url(#pg${uid})"/><path d="M30 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3zM172 30l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#d9c8ff" class="twinkle"/>` : '';
     const gem = st >= 4 ? `<path d="M128 100l6 6-6 8-6-8z" fill="#7a4bff" stroke="#fff" stroke-width="1.5"/>` : '';
-    return `<svg class="pet-svg" viewBox="0 20 200 140" role="img" aria-label="${esc(t('petName'))}">${aura}
-      <g transform="translate(100 148) scale(${sc}) translate(-100 -148)"><g class="breath">
-        <g class="tail"><path d="M56 112C26 116 8 96 18 64" fill="none" stroke="${fur}" stroke-width="15" stroke-linecap="round"/><path d="M56 112C26 116 8 96 18 64" fill="none" stroke="${spot}" stroke-width="15" stroke-dasharray="3 11" stroke-linecap="butt" opacity=".75"/></g>
-        <rect x="62" y="120" width="17" height="28" rx="8.5" fill="${shade}"/><rect x="120" y="122" width="17" height="26" rx="8.5" fill="${shade}"/>
-        <ellipse cx="98" cy="112" rx="52" ry="30" fill="${fur}" stroke="${shade}" stroke-width="2"/>${spots}
-        <rect x="80" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${shade}" stroke-width="2"/><rect x="132" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${shade}" stroke-width="2"/>
-        <ellipse cx="89" cy="148" rx="11" ry="5" fill="${fur}" stroke="${shade}" stroke-width="2"/><ellipse cx="141" cy="148" rx="11" ry="5" fill="${fur}" stroke="${shade}" stroke-width="2"/>
-        ${ruff}<circle cx="128" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/><circle cx="164" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/><circle cx="128" cy="59" r="4" fill="${spot}"/><circle cx="164" cy="59" r="4" fill="${spot}"/>
-        <circle cx="146" cy="80" r="27" fill="${fur}" stroke="${shade}" stroke-width="2"/>
-        <path d="M130 62l4 6M162 62l-4 6M146 56v8" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>
-        ${eye(136)}${eye(156)}<path d="M142 85h10l-5 5z" fill="#d98fa0"/><path d="${mouth}" fill="none" stroke="#2c3350" stroke-width="2" stroke-linecap="round"/>
-        <path d="M128 88l-14-2M128 92l-14 3M164 88l14-2M164 92l14 3" stroke="${shade}" stroke-width="1.6" stroke-linecap="round"/>${gem}
+    const tailD = 'M56 112C26 116 8 96 18 64';
+    return `<svg class="pet-svg" viewBox="0 20 200 140" role="img" aria-label="${esc(t('petName'))}">
+      <defs><radialGradient id="pg${uid}"><stop offset="0" stop-color="#a98bff" stop-opacity=".55"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bg${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="${fur}"/><stop offset="1" stop-color="${shade}"/></linearGradient>
+        <radialGradient id="hg${uid}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="${fur}"/><stop offset="1" stop-color="${shade}"/></radialGradient></defs>
+      ${aura}<ellipse cx="100" cy="152" rx="${44 * sc}" ry="5" fill="#6a3de8" opacity=".13"/>
+      <g transform="translate(100 148) scale(${sc}) translate(-100 -148)"><g class="body">
+        <g class="tail"><path d="${tailD}" transform="translate(3 4)" fill="none" stroke="${edge}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${fur}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${spot}" stroke-width="15" stroke-dasharray="3 11" opacity=".75"/></g>
+        ${solid(`<rect x="62" y="120" width="17" height="28" rx="8.5" fill="${shade}" stroke="${edge}" stroke-width="1.5"/><rect x="120" y="122" width="17" height="26" rx="8.5" fill="${shade}" stroke="${edge}" stroke-width="1.5"/>`)}
+        ${solid(`<ellipse cx="98" cy="112" rx="52" ry="30" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`).replace(/fill="#f1f3fa"/, `fill="url(#bg${uid})"`)}${spots}
+        <g class="paw">${solid(`<rect x="80" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${edge}" stroke-width="1.5"/><rect x="132" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`)}
+        <ellipse cx="89" cy="148" rx="11" ry="5" fill="${fur}" stroke="${edge}" stroke-width="1.5"/><ellipse cx="141" cy="148" rx="11" ry="5" fill="${fur}" stroke="${edge}" stroke-width="1.5"/></g>
+        <g class="head">${ruff}
+          <g class="ear">${solid(`<circle cx="128" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="128" cy="59" r="4" fill="${spot}"/></g><g class="ear e2">${solid(`<circle cx="164" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="164" cy="59" r="4" fill="${spot}"/></g>
+          ${solid(`<circle cx="146" cy="80" r="27" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`).replace(/fill="#f1f3fa"/, `fill="url(#hg${uid})"`)}
+          <path d="M130 62l4 6M162 62l-4 6M146 56v8" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>
+          <g class="eyes">${eye(136)}${eye(156)}</g><path d="M142 85h10l-5 5z" fill="#d98fa0"/><path d="${mouth}" fill="none" stroke="#2c3350" stroke-width="2" stroke-linecap="round"/>
+          <path d="M128 88l-14-2M128 92l-14 3M164 88l14-2M164 92l14 3" stroke="${edge}" stroke-width="1.6" stroke-linecap="round"/>${gem}
+        </g>
       </g></g></svg>`;
   }
   function petCard(big) {
     const st = petStage(), mood = petMood(), r = C.rank(S.xp), next = [0, 3, 5, 8][st];
     const bar = next ? `<div class="meter"><span>${t('petGrow')}</span><b>${S.xp - C.rankStart(r)}/${C.rankStart(r + 1) - C.rankStart(r)} XP</b><progress max="${C.rankStart(next) - C.rankStart([0, 1, 3, 5][st])}" value="${Math.min(S.xp - C.rankStart([0, 1, 3, 5][st]), C.rankStart(next) - C.rankStart([0, 1, 3, 5][st]))}"></progress></div>` : '';
-    return card(`<div class="pet pet-${mood} ${big ? 'large' : ''}">${petSvg(st, mood)}<div class="petText"><h3>${t('petName')} · ${t('petSt' + st)}</h3><p class="muted">${t('petM_' + mood)}</p></div></div>${big ? bar + hint(t('petFood')) : ''}`);
+    return card(`<div class="pet pet-${mood} ${big ? 'large' : ''}" data-action="petPoke">${petSvg(st, mood)}<div class="petText"><h3>${t('petName')} · ${t('petSt' + st)}</h3><p class="muted">${t('petM_' + mood)}</p></div></div>${big ? bar + hint(t('petFood')) : ''}`);
   }
   const petCall = () => S.start && daysAway() >= 2 && S.petSeen !== today()
     ? card(`<div class="pet pet-${daysAway() >= 4 ? 'weak' : 'sad'}">${petSvg(petStage(), daysAway() >= 4 ? 'weak' : 'sad')}<div class="petText"><h3>${t('petCall')}</h3><p>${t('petCallText')}</p></div></div>${btn('startStep', t('startSession'), (daySteps()[0] || {}).id || 'lesson', 'primary')}${btn('petLater', t('petLater'), '', 'ghost')}`, 'focus') : '';
@@ -485,6 +500,7 @@
   const packPct = p => Math.round(100 * p.items.filter(w => S.srs[w.id]?.box >= 1).length / p.items.length);
   const lifePct = () => Math.round(100 * lifeItems().filter(w => S.srs[w.id]?.box >= 1).length / lifeItems().length);
   const BLOCKS = [['A', ['A1', 'A2'], true], ['B', ['B1', 'B2'], true], ['C', ['C1', 'C2'], false]];
+  const ieltsLevel = () => ({ A1: 'A2', A2: 'A2', B1: 'B1', B2: 'B2', C1: 'B2', C2: 'B2' })[S.level] || 'B1';
   const gearBtn = () => `<button type="button" class="btn gear" data-action="nav" data-arg="settings" aria-label="${esc(t('settings'))}">${ICONS.gear}</button>`;
   const princBtn = mod => btn('principle', t('princBtn'), mod, 'small princ');
   const lessonList = l => `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span class="num">${i + 1}</span><span class="grow">${esc(tx(x.title))}</span><span class="tags">${C.isCore(x.id) ? `<b class="badge">${t('coreTag')}</b>` : ''}${S.lessons[x.id]?.passed ? '<b class="ok">✓</b>' : ''}</span>`, x.id, 'item rich')).join('')}</div>`;
@@ -755,14 +771,61 @@
       const types = ['site', 'channel', 'video', 'text', 'other'];
       const shown = S.res.filter(r => !view.type || r.type === view.type);
       const link = (url, title) => { const u = C.safeUrl(url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(title)}</a>` : esc(title); };
-      return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('resources')}</h1>${hint(t('resHint'))}
-        <form data-form="res" class="card"><label>${t('title')}<input name="title" required maxlength="100"></label>
+      const G = DB.guide || [];
+      return `${back()}<h1>${t('resources')}</h1>${hint(t('resHint'))}
+        ${DB.ielts || DB.ielts_sets.length ? btn('nav', `<span class="grow"><b>${t('ieltsPractice')}</b><small>${t('ieltsCardText')}</small></span>`, 'ielts', 'item rich primary') : ''}
+        ${G.length ? `<h2>${t('recommend')}</h2><div class="stack">${G.map(sec => btn('guide', `<span class="grow"><b>${esc(tx(sec.title))}</b><small>${esc(tx(sec.summary))}</small></span>`, sec.id, 'item rich')).join('')}</div>` : ''}
+        <h2>${t('starter')}</h2>${card(`<ul>${STARTER.map(([n, u, k]) => `<li>${link(u, n)}<br><span class="muted">${t(k)}</span></li>`).join('')}</ul>`)}
+        <details class="card"><summary>${t('myLinks')}${S.res.length ? ` (${S.res.length})` : ''}</summary>
+        <form data-form="res"><label>${t('title')}<input name="title" required maxlength="100"></label>
           <label>${t('link')}<input name="url" inputmode="url" autocapitalize="off" maxlength="500" placeholder="https://"></label>
           <label>${t('kind')}<select name="type">${types.map(k => `<option value="${k}">${t('r_' + k)}</option>`).join('')}</select></label>
           <label>${t('note')}<textarea name="note" rows="3" maxlength="2000"></textarea></label><button class="btn primary">${t('add')}</button></form>
         <div class="row wrap">${['', ...types].map(k => btn('filter', t(k ? 'r_' + k : 'all'), k, (view.type || '') === k ? 'primary small' : 'small')).join('')}</div>
-        ${shown.map(r => card(`<h3>${link(r.url, r.title)}</h3><p class="muted">${types.includes(r.type) ? t('r_' + r.type) : ''}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${btn('delRes', t('del'), r.id, 'small ghost')}`)).join('')}
-        <h2>${t('starter')}</h2>${card(`<ul>${STARTER.map(([n, u, k]) => `<li>${link(u, n)}<br><span class="muted">${t(k)}</span></li>`).join('')}</ul>`)}`;
+        ${shown.map(r => card(`<h3>${link(r.url, r.title)}</h3><p class="muted">${types.includes(r.type) ? t('r_' + r.type) : ''}</p>${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${btn('delRes', t('del'), r.id, 'small ghost')}`)).join('')}</details>`;
+    },
+    guide() {
+      const sec = (DB.guide || []).find(x => x.id === view.id);
+      if (!sec) return `${btn('nav', t('guideBack'), 'res', 'ghost')}`;
+      return `${btn('nav', t('guideBack'), 'res', 'ghost')}<h1>${esc(tx(sec.title))}</h1>${card(`<p>${esc(tx(sec.summary))}</p>`, 'focus')}
+        ${sec.items.map((it, n) => `<details class="card guideItem" ${n === 0 ? 'open' : ''}><summary><span class="grow">${esc(tx(it.title))}</span>${it.min ? `<b class="badge">${it.min} ${t('min')}</b>` : ''}</summary><p>${esc(tx(it.body))}</p></details>`).join('')}
+        ${sec.links.length ? `<h2>${t('resources')}</h2>${card(`<ul>${sec.links.map(l => `<li><a href="${esc(C.safeUrl(l.url) || '#')}" target="_blank" rel="noopener noreferrer">${esc(l.name)}</a><br><span class="muted">${esc(tx(l.note))}</span></li>`).join('')}</ul>`)}` : ''}`;
+    },
+    ielts() {
+      const I = DB.ielts || {}, tab = view.tab || 'speaking', lv = view.lv || ieltsLevel();
+      const tabs = ['speaking', 'writing', 'reading', 'listening', 'tips'];
+      let body = '';
+      if (tab === 'speaking' || tab === 'writing') {
+        const parts = tab === 'speaking' ? ['sp1', 'sp2', 'sp3'] : ['w1', 'w2'];
+        const avail = parts.filter(p => (I[p]?.[lv] || []).length);
+        const part = avail.includes(view.part) ? view.part : avail[0];
+        const list = part ? I[part][lv] : [], item = list.length ? list[(view.i || 0) % list.length] : null;
+        body = !item ? `<p class="muted">${t('noItems')}</p>` : `<div class="chips">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
+          ${card(`<p class="question">${esc(tx(item))}</p><p class="muted">${t(tab === 'speaking' ? 'spRec' + part.slice(2) : 'wRec' + part.slice(1))}</p>
+            ${tab === 'speaking' ? `${btn('inext', t('nextPrompt'), '', 'primary')}${btn('nav', t('toLab'), 'lab')}`
+            : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
+          ${tab === 'writing' && view.result ? card(`<h3>${view.result.words} / ${view.result.minWords} ${t('wordsCount')}</h3><p>${t('linkersUsed')}: ${view.result.linkers.length ? esc(view.result.linkers.join(', ')) : '—'}</p>
+            ${view.result.issues.length ? `<ul>${view.result.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}`;
+        if (tab === 'writing' && item) view.ptext = tx(item);
+      } else if (tab === 'reading' || tab === 'listening') {
+        const kind = tab === 'reading' ? 'R' : 'L', sets = (DB.ielts_sets || []).filter(x => x.kind === kind && (x.level === lv));
+        body = `${hint(t('setsHint'))}<div class="stack">${sets.length ? sets.map(x => btn('iset', `<span class="num">${ICONS[kind === 'R' ? 'text' : 'dialog']}</span><span class="grow">${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level} · ${x.questions.length}</small>`, x.id, 'item rich')).join('') : `<p class="muted">${t('noItems')}</p>`}</div>`;
+      } else {
+        const tips = [...Object.keys(I.tip || {}).flatMap(sk => (I.tip[sk]?.[lv] || []).map(x => [sk, x]))];
+        body = `${card(`<h3>${t('examTips')}</h3>${['listening', 'reading', 'writing', 'speaking'].map(sk => { const l = tips.filter(x => x[0] === sk); return l.length ? `<h3>${t('it_' + sk)}</h3><ul>${l.map(x => `<li>${esc(tx(x[1]))}</li>`).join('')}</ul>` : ''; }).join('')}`)}
+          ${(I.cl?.[lv] || []).length ? card(`<h3>${t('selfCheck')}</h3><ul>${I.cl[lv].map(x => `<li>${esc(tx(x))}</li>`).join('')}</ul>`) : ''}`;
+      }
+      return `${btn('nav', t('guideBack'), 'res', 'ghost')}<h1>IELTS</h1>${hint(t('ieltsHint'))}
+        <div class="chips">${['A2', 'B1', 'B2'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>
+        <div class="tabs">${tabs.map(k => btn('itab', t('it_' + k), k, k === tab ? 'primary small' : 'small')).join('')}</div>${body}`;
+    },
+    iset() {
+      const x = (DB.ielts_sets || []).find(y => y.id === view.id);
+      if (!x) return btn('nav', t('back'), 'ielts', 'ghost');
+      const R = x.kind === 'R', left = 2 - (view.plays || 0);
+      return `${btn('nav', t('back'), 'ielts', 'ghost')}<h1>${esc(tx(x.title))}</h1><p class="muted">${x.level} · ${x.questions.length}</p>
+        ${R ? card(`<p class="en passage">${esc(x.body)}</p>`) : `<button type="button" class="btn primary huge" data-action="iplay" ${left <= 0 ? 'disabled' : ''}>${t('playScript')} · ${Math.max(0, left)} ${t('playsLeft')}</button>`}
+        ${btn('isetQuiz', t('startSet'), x.id, 'primary huge')}`;
     },
     quiz: quizView,
     today() {
@@ -948,7 +1011,7 @@
     },
     prompt: a => { view = { name: 'writing', p: Number(a) }; render(); },
     copyAi: async () => {
-      const msg = `I am learning English (level ${S.level}). Task: ${EXTRAS.writing[S.level][view.p || 0]}\nCorrect my text, explain each mistake briefly and give my CEFR level.\n\n${view.text}`;
+      const msg = `I am learning English (level ${S.level}). Task: ${view.ptext || EXTRAS.writing[S.level][view.p || 0]}\nCorrect my text, explain each mistake briefly and give my CEFR level.\n\n${view.text}`;
       const box = document.getElementById('copied');
       try { await navigator.clipboard.writeText(msg); box.textContent = t('copied'); }
       catch (e) { box.innerHTML = `<textarea rows="6" readonly>${esc(msg)}</textarea>`; }
@@ -972,6 +1035,15 @@
     showAll: () => { view.all = true; render(); },
     char: a => { S.char = a; S.voice = ''; if (a === 'uk') S.accent = 'en-GB'; if (a === 'us') S.accent = 'en-US'; Speech.prefer('', S.accent); Speech.setStyle(a); save(); render(); actions.voiceTest(); },
     speed: a => { S.speed = a; save(); render(); actions.voiceTest(); },
+    guide: a => go('guide', { id: a }),
+    itab: a => { view.tab = a; view.i = 0; view.part = null; view.result = null; view.text = ''; render(); },
+    ilevel: a => { view.lv = a; view.i = 0; view.part = null; render(); },
+    ipart: a => { view.part = a; view.i = 0; view.result = null; render(); },
+    inext: () => { view.i = (view.i || 0) + 1; view.result = null; view.text = ''; render(); },
+    iset: a => go('iset', { id: a, back: view.name, tab: view.tab, lv: view.lv }),
+    iplay: () => { const x = DB.ielts_sets.find(y => y.id === view.id); if ((view.plays || 0) >= 2) return; if (Speech.say(x.body, rate() * .95)) { view.plays = (view.plays || 0) + 1; render(); } else alert(t('noVoice')); },
+    isetQuiz: a => { const x = DB.ielts_sets.find(y => y.id === a); startRun('ielts', x.questions.map(q => choice(q.q, q.a, q.wrong, { skill: x.kind === 'R' ? 'reading' : 'listening' })), { id: a, tab: x.kind === 'R' ? 'reading' : 'listening', lv: x.level }); },
+    petPoke: (a, el) => { const p = el && el.closest ? el.closest('.pet') : document.querySelector('.pet'); if (!p) return; p.classList.remove('poke'); void p.offsetWidth; p.classList.add('poke'); },
     petLater: () => { S.petSeen = today(); save(); render(); },
     principle: a => go('principle', { mod: a, from: view.name }),
     wmode: a => { S.wmode = a; save(); view = { name: 'words' }; render(); },
@@ -1030,6 +1102,17 @@
     word: f => { const w = queue()[0]; const v = f.v.value.trim(); if (!v) return; view.shown = true; view.ok = C.normalize(v) === C.normalize(w.w); render(); },
     add: f => { const w = f.w.value.trim(), m = f.m.value.trim(); if (!w || !m) return; S.custom.push({ id: 'my:' + Date.now(), level: 'my', w, meaning: m }); save(); render(); },
     self: f => { ['c1', 'c2', 'c3'].forEach(k => C.record(S, 'speaking', null, f[k].checked)); mark('speak'); go('today'); },
+    iwriting: f => {
+      const text = f.text.value.trim(); if (!text) return;
+      const lv = view.lv || ieltsLevel(), prompt = view.ptext || '';
+      view.text = text; view.result = C.checkWriting(text, lv);
+      if (view.result.words >= view.result.minWords) {
+        const i = S.writings.findIndex(w => w.date === today() && w.prompt === prompt);
+        if (i >= 0) S.writings.splice(i, 1); else gain(15);
+        S.writings = [{ date: today(), prompt, text }, ...S.writings].slice(0, 30); mark('write');
+      }
+      save(); render();
+    },
     writing: f => {
       const text = f.text.value.trim(); if (!text) return;
       const prompt = EXTRAS.writing[S.level][view.p || 0];
@@ -1075,7 +1158,8 @@
   window.addEventListener('online', () => { if (DB.test && view.name !== 'quiz') render(); });
   window.addEventListener('offline', () => { if (DB.test && view.name !== 'quiz') render(); });
 
-  Promise.all(['simple', 'why'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
+  Promise.all(['simple', 'why', 'guide', 'ielts', 'ielts_sets', 'audio'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
+    .then(() => { Speech.setClips(Array.isArray(DB.audio) ? DB.audio : []); if (!Array.isArray(DB.guide)) DB.guide = []; if (!Array.isArray(DB.ielts_sets)) DB.ielts_sets = []; if (!DB.ielts || !DB.ielts.sp1) DB.ielts = null; })
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
   if ('serviceWorker' in navigator) {

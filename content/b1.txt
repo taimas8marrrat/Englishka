@@ -1,0 +1,280 @@
+@perfsimple|Present Perfect or Past Simple
+E: Present Perfect links the past to now. Past Simple is for a finished time: yesterday, in 2020, ago.
+x: I have finished my report, so I can relax.
+x: I finished my report two hours ago.
+x: She has worked here since 2023.
+x: She worked there for a year, then left.
+x: Have you heard the news yet?
+q: I ___ him last Friday.|met|have met|meet
+q: We ___ this flat for ten years, and we still love it.|have had|had|have
+q: He ___ born in 2005.|was|has been|is
+q: ___ you done your homework yet?|Have|Did|Are
+q: They moved here three years ___.|ago|before now|since
+q: I ___ never tried skiing.|have|did|am
+s: Talk about your education: what has happened and when.
+@perfcont|Present Perfect Continuous
+E: have/has been + -ing: an activity that started earlier and continues, or has just stopped with a visible result.
+x: I have been studying for three hours.
+x: She has been living in Astana since June.
+x: Why are your hands dirty? I have been fixing the car.
+x: How long have you been waiting?
+x: It has been raining all day.
+q: He ___ for two hours.|has been running|is running|runs
+q: How long have you ___ English?|been learning|learning|been learn
+q: I am tired because I ___.|have been working|work|am work
+q: She has been ___ since morning.|cooking|cooked|cook
+q: They ___ been talking all evening.|have|are|were
+q: I ___ him for years.|have known|have been knowing|am knowing
+s: Say what you have been doing lately and why.
+@pastperfect|Past Perfect
+E: had + past participle: the earlier of two past events.
+x: When I arrived, the film had started.
+x: She had never flown before that trip.
+x: He was upset because he had lost his wallet.
+x: They had already left when we called.
+x: Had you met him before the party?
+q: By the time we got there, the shop ___.|had closed|has closed|closes
+q: I was hungry because I ___ lunch.|had not had|have not had|was not having
+q: After she ___ the email, she regretted it.|had sent|has sent|was send
+q: He ___ seen snow before he visited Canada.|had never|has never|was never
+q: The thief had ___ before the police came.|escaped|escape|escaping
+q: ___ you finished before the bell rang?|Had|Have|Were
+s: Tell a story: when you arrived, what had already happened?
+@future|Future forms
+E: will: prediction or instant decision. going to: intention. Present Continuous: arranged event. Present Simple: timetable. will be -ing = in progress at a future time; will have + V3 = finished by a future time.
+x: I am meeting my friend at six.
+x: The train leaves at 9:15.
+x: I think prices will rise.
+x: I am going to apply for that job.
+x: This time tomorrow I will be flying to Istanbul.
+q: Our class ___ at 8:00 every day next term.|starts|is going start|start
+q: I ___ the dentist on Tuesday; I booked it.|am seeing|seeing|have seen
+q: Do not call at nine. I ___ an exam.|will be taking|take|am take
+q: A: The printer is broken. B: OK, I ___ a look.|will have|have had|am have
+q: She ___ study law; she has decided.|is going to|is going|goes to
+q: By Friday I ___ the project.|will have finished|finish|have finish
+s: Describe your arrangements, plans and predictions for this year.
+@cond2|Second Conditional
+E: If + Past Simple, would + verb: unreal or unlikely situations now or in the future.
+x: If I had more time, I would travel.
+x: If I were you, I would talk to her.
+x: What would you do if you won a million?
+x: She would get the job if she spoke better English.
+x: I would not do that if I were him.
+q: If I ___ rich, I would help my parents.|were|am|will be
+q: If he knew the answer, he ___ us.|would tell|will tell|tells
+q: What would you do if you ___ your passport?|lost|would lose|will lose
+q: I ___ go out if I had no homework.|would|will|can
+q: If she lived closer, we ___ meet more often.|could|can|will
+q: If I were you, I ___ that offer.|would accept|will accept|accepted
+s: Imagine you could live anywhere. Explain your choice.
+@cond3|Third Conditional
+E: If + had done, would have done: imagining a different past.
+x: If I had studied, I would have passed.
+x: If we had left earlier, we would not have missed the flight.
+x: She would have come if you had invited her.
+x: What would you have done in my place?
+x: If he had not helped me, I would have failed.
+q: If you had told me, I ___ helped.|would have|will have|had
+q: If it ___ rained, we would have gone camping.|had not|would not|has not
+q: She would have ___ the job if she had applied.|got|get|getting
+q: If I had known, I ___ not have said that.|would|had|did
+q: They would have won if they ___ harder.|had tried|would try|have tried
+q: What ___ you have done?|would|did|had been
+s: Talk about one past decision and how things could have been different.
+@passive|The passive in all tenses
+E: be (in the needed tense) + past participle. Use by for the doer.
+x: The work is being done now.
+x: The report has been sent.
+x: You will be informed tomorrow.
+x: This rule must be followed.
+x: The song was written by a local artist.
+q: A new school ___ built at the moment.|is being|was|has been
+q: The money has ___ paid.|been|being|be
+q: The results will ___ announced on Monday.|be|been|being
+q: The window was broken ___ a ball.|by|from|of
+q: This form must ___ in ink.|be filled|fill|be fill
+q: I ___ to the meeting yesterday.|was not invited|did not invite|have not invited
+s: Explain how something is made, step by step.
+@reported|Reported speech
+E: After said/told, tenses usually move back: am → was, will → would. Questions use normal word order.
+x: He said that he was tired.
+x: She told me she would call.
+x: They asked where I lived.
+x: I asked if he had finished.
+x: The teacher told us to open our books.
+q: She said she ___ busy.|was|were|be
+q: He ___ me that he loved his job.|told|said|spoke
+q: They asked me where ___.|I worked|did I work|do I work
+q: Mum asked ___ I was hungry.|if|that|what
+q: He told me ___ late.|not to be|not be|don't be
+q: "I will help." She said she ___ help.|would|was|is
+s: Retell a conversation you had today.
+@modals2|Possibility: might, must, can't
+E: must = I am sure it is true. might/may/could = possible. can't = I am sure it is not true. Past: must/can't/might + have + V3.
+x: She is not answering. She might be asleep.
+x: You have worked all night. You must be exhausted.
+x: That can't be Tom; he is in London.
+x: It could rain later.
+x: He must have forgotten about the meeting.
+q: I am not sure, but he ___ be at home.|might|must|can't
+q: She speaks French perfectly. She ___ have lived there.|must|can't|should not
+q: You ___ be serious! That is impossible.|can't|must|might
+q: Take a coat. It ___ get cold.|may|must be|can't
+q: The lights are off. They ___ have gone out.|must|can|are
+q: He ___ be hungry; he has just eaten.|can't|must|is
+s: Look at a person or photo and guess their job and mood.
+@gerund|Gerunds and infinitives: meaning changes
+E: remember/stop/try change meaning: stop smoking (quit) vs stop to smoke (pause in order to smoke).
+x: I stopped drinking coffee last year.
+x: We stopped to drink coffee on the way.
+x: Remember to lock the door.
+x: I remember locking the door.
+x: Try restarting your phone.
+q: Please remember ___ her tonight.|to call|calling|call
+q: I will never forget ___ the sea for the first time.|seeing|to see|see
+q: He stopped ___ sweets to stay healthy.|eating|to eat|eat
+q: Swimming ___ good exercise.|is|are|be
+q: She is good at ___.|drawing|draw|to draw
+q: I am looking forward to ___ you.|meeting|meet|met
+s: Talk about habits you stopped, tried and remember.
+@linkers|Linking ideas
+E: although / even though + clause; despite + noun or -ing; however starts a new sentence; so that shows purpose.
+x: Although it was late, we kept working.
+x: Despite the rain, the match continued.
+x: The plan is good. However, it is expensive.
+x: I wrote it down so that I would not forget.
+x: He is not only smart but also kind.
+q: ___ he was ill, he came to class.|Although|Despite|However
+q: ___ the traffic, we arrived on time.|Despite|Although|Even though
+q: I like the flat. ___, it is too far.|However|Because|Despite
+q: She spoke slowly ___ everyone could understand.|so that|because of|despite
+q: We stayed inside ___ the weather.|because of|because|so that
+q: ___ being tired, she finished the task.|Despite|Because|But
+s: Give your opinion on online study, using four linking words.
+@relative2|Extra-information clauses
+E: Clauses between commas add extra information. Use who, which, whose; not that. Whose shows possession.
+x: My brother, who lives in Aktau, is a chef.
+x: Astana, which is very windy, is my home.
+x: The man whose car was stolen called the police.
+x: He passed the exam, which surprised everyone.
+x: Our teacher, whose lessons I love, is leaving.
+q: She is the woman ___ son plays for our team.|whose|who's|which
+q: My phone, ___ I bought last week, is broken.|which|that|what
+q: Mr Lee, ___ teaches us, is from Korea.|who|which|that
+q: He arrived early, ___ was unusual.|which|what|that
+q: That is the writer ___ books I love.|whose|who|which
+q: The town ___ I grew up has changed.|where|which|whose
+s: Describe three people and places with extra details.
+@quantifiers|Too, enough, so, such
+E: too = more than needed. adjective + enough; enough + noun. so + adjective; such + (a) noun.
+x: It is too cold to swim.
+x: He is old enough to drive.
+x: We do not have enough chairs.
+x: The film was so good that I watched it twice.
+x: It was such a nice day that we walked.
+q: This coffee is ___ hot to drink.|too|enough|so much
+q: She is not tall ___ to reach it.|enough|too|so
+q: It was ___ a boring talk.|such|so|too
+q: The bag is ___ heavy that I cannot lift it.|so|such|too
+q: I cannot buy the car. I do not have ___ money.|enough|too|such
+q: There were ___ many people that we left early.|so|too|such
+s: Complain politely about a hotel or restaurant.
+@wishes|I wish / if only
+E: wish + past = want the present to be different. wish + had done = regret about the past. wish + would = annoyance or want change.
+x: I wish I knew the answer.
+x: I wish I had more free time.
+x: If only I had listened to you.
+x: She wishes she could sing.
+x: I wish it would stop raining.
+q: I wish I ___ taller.|were|am|will be
+q: He wishes he ___ to bed earlier last night.|had gone|went|goes
+q: I wish I ___ play the guitar.|could|can|will
+q: If only we ___ a car now!|had|have|will have
+q: She wishes she ___ that message yesterday.|had not sent|did not send|has not sent
+q: I wish you ___ stop interrupting.|would|will|do
+s: Say three wishes about now and one regret.
+@phrasal|Common phrasal verbs
+E: Verb + small word with a new meaning: find out (learn), give up (quit), put off (delay), look after (care for).
+x: I need to find out the price.
+x: Never give up.
+x: They put off the meeting until Monday.
+x: Can you look after my cat?
+x: We ran out of milk.
+q: I want to ___ smoking.|give up|give in|put up
+q: The match was put ___ because of snow.|off|out|up
+q: Who looks ___ your little sister while you work?|after|forward|through
+q: I cannot hear the TV. Please turn the music ___.|down|up|over
+q: I get ___ well with my classmates.|on|in|at
+q: We have run ___ of time.|out|off|away
+s: Tell a story using five phrasal verbs.
+@indirect|Polite and indirect questions
+E: After Could you tell me / Do you know, use statement word order.
+x: Could you tell me where the station is?
+x: Do you know what time it starts?
+x: I was wondering if you could help me.
+x: Would you mind opening the window?
+x: Can you tell me how much it costs?
+q: Could you tell me where ___?|the bank is|is the bank|the bank are
+q: Do you know when ___?|the train leaves|does the train leave|leaves the train
+q: Would you mind ___ a moment?|waiting|to wait|wait
+q: I wonder ___ she is coming.|whether|that|what
+q: May I ask why ___?|you left|did you leave|you did left
+q: Could you let me know if you ___ free?|are|be|is
+s: Role-play: ask a stranger for information politely.
+@tags|Question tags
+E: A positive sentence takes a negative tag, a negative one takes a positive tag. Use the same auxiliary.
+x: You are a student, aren't you?
+x: She does not drive, does she?
+x: We can start, can't we?
+x: He left early, didn't he?
+x: They have not finished, have they?
+q: It is cold today, ___?|isn't it|is it|doesn't it
+q: You like coffee, ___?|don't you|aren't you|do you
+q: He can't swim, ___?|can he|can't he|does he
+q: They went home, ___?|didn't they|don't they|weren't they
+q: She has not called, ___?|has she|hasn't she|did she
+q: We should leave, ___?|shouldn't we|should we|don't we
+s: Check five facts about a friend using tags.
+@makedo|Make, do, take, get
+E: make = create; do = tasks and work; take = time and actions; get = receive or become.
+x: I need to make a plan.
+x: Can you do me a favour?
+x: It takes an hour to get there.
+x: She got a new job.
+x: Take a break and have some tea.
+q: I always ___ my homework at night.|do|make|get
+q: Please don't ___ noise.|make|do|take
+q: It ___ me twenty minutes to walk.|takes|makes|does
+q: We ___ lost in the old town.|got|did|made
+q: Let us ___ a walk.|take|do|get
+q: Everyone can ___ a mistake.|make|do|take
+s: Describe your day using make, do, take and get.
+@prefer|Preferences: would rather, prefer
+E: prefer + noun or -ing + to; would rather + verb + than; had better + verb gives strong advice.
+x: I prefer tea to coffee.
+x: I would rather stay at home than go out.
+x: She prefers walking to driving.
+x: You had better hurry.
+x: Would you rather sit or stand?
+q: I prefer summer ___ winter.|to|than|from
+q: I would rather ___ a film than read.|watch|to watch|watching
+q: He prefers reading to ___ television.|watching|watch|watched
+q: You had better ___ a doctor.|see|to see|seeing
+q: I'd rather not ___ about it.|talk|to talk|talking
+q: Would you prefer ___ here or outside?|to eat|eat|ate
+s: Compare five pairs of things you like.
+@exclaim|So, such, what a
+E: so + adjective, such + (a) + adjective + noun, What a + (adj) + noun!, How + adjective!
+x: The film was so boring.
+x: It was such a lovely day.
+x: What a great idea!
+x: How kind of you!
+x: They are such friendly people.
+q: She is ___ clever.|so|such|what
+q: It was ___ a long queue.|such|so|how
+q: ___ a beautiful view!|What|How|So
+q: ___ strange!|How|What|Such
+q: He has ___ big eyes.|such|so|too
+q: I was ___ tired that I fell asleep.|so|such|too
+s: React to five pieces of news with exclamations.

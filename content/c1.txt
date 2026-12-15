@@ -1,0 +1,168 @@
+@inversion|Inversion for emphasis
+E: After never, rarely, not only, hardly, under no circumstances at the start, use question word order.
+x: Never have I seen such a view.
+x: Not only did she win, but she also set a record.
+x: Hardly had we sat down when the phone rang.
+x: Rarely do we get such an opportunity.
+x: Under no circumstances should you share your password.
+q: Never ___ such nonsense.|have I heard|I have heard|I heard have
+q: Not only ___ late, but he also forgot the files.|was he|he was|did he be
+q: No sooner had I left ___ it began to rain.|than|when|that
+q: Only after the exam ___ relax.|did I|I did|I
+q: Little ___ know what was coming.|did we|we did|we
+q: Under no circumstances ___ the door.|must you open|you must open|you open must
+s: Give a short speech about an achievement with three inversions.
+@subjunctive|The subjunctive and formal demands
+E: After suggest, demand, insist (meaning "demand"), it is essential that: use the base verb for every person (British English also allows should + base verb).
+x: I suggest that he see a specialist.
+x: It is essential that everyone be on time.
+x: They demanded that the report be published.
+x: She insisted that he stay.
+x: It is vital that the data remain private.
+q: The rules require that each member ___ a fee.|pay|to pay|paying
+q: It is important that she ___ informed.|be|being|to being
+q: He proposed that the meeting ___ postponed.|be|being|to be
+q: I recommend that he ___ this carefully.|read|to read|reading
+q: It is crucial that the system ___ tested.|be|being|to
+q: They asked that we ___ not use phones.|should|would|are
+s: Write and say five formal recommendations for your college or workplace.
+@participle|Participle clauses
+E: -ing for an active action, -ed for a passive one, having done for an earlier one. The subject must be the same in both parts.
+x: Walking home, I met an old friend.
+x: Built in 1905, the theatre is still in use.
+x: Having finished the report, she went home.
+x: Not knowing the answer, he stayed silent.
+x: Seen from above, the city looks tiny.
+q: ___ the news, she burst into tears.|Hearing|Heard|To hear
+q: ___ in simple English, the book is easy to read.|Written|Writing|Having written
+q: ___ all his money, he could not buy a ticket.|Having spent|To spend|Spent
+q: ___ what to do, I asked for help.|Not knowing|Not known|No knowing
+q: ___ by the storm, the bridge was closed.|Damaged|Damaging|Having damaged
+q: The man ___ by the window is my boss.|sitting|who sitting|sits
+s: Summarise your week using four participle clauses.
+@hedging|Hedging and cautious language
+E: Soften claims with tend to, appear to, it could be argued that, to some extent, is likely to.
+x: This tends to happen in large groups.
+x: The results appear to support the idea.
+x: It could be argued that exams measure memory.
+x: That is true to some extent.
+x: Prices are likely to remain high.
+q: The data ___ to suggest a link.|appear|is appearing|are appeared
+q: It ___ be argued that the plan is risky.|could|is|has
+q: Students ___ to forget what they never review.|tend|are tending|has tend
+q: She is ___ to agree; she always does.|likely|probably|possible
+q: This is true to some ___.|extent|length|size
+q: There is little ___ that the method works.|doubt|doubtful|doubting
+s: Discuss a controversial study habit without making absolute claims.
+@nominalisation|Nominalisation
+E: Turn verbs and adjectives into nouns for formal writing: decide - decision, grow - growth, able - ability.
+x: The growth of the city was rapid.
+x: Her decision to resign surprised us.
+x: The introduction of the rule caused confusion.
+x: There has been a significant reduction in costs.
+x: His failure to reply is worrying.
+q: They expanded quickly. Their rapid ___ impressed investors.|expansion|expanding|expandment
+q: The noun from "analyse" is ___.|analysis|analysation|analyse
+q: There was a sharp ___ in sales.|decline|declining|declination
+q: The ___ of the law took months.|implementation|implement|implementing
+q: We need proof of his ___ to do it.|ability|able|ableness
+q: The ___ of the film was delayed.|release|releasing|released
+s: Explain a news story in formal style using nouns.
+@advpassive|Advanced passive forms
+E: need + -ing, be + being + done, to have been done, get + done for events that happen to someone (informal).
+x: The car needs washing.
+x: I do not like being interrupted.
+x: He claims to have been cheated.
+x: She got promoted last month.
+x: The work ought to have been finished.
+q: The windows need ___.|cleaning|to clean|clean
+q: He hates ___ told what to do.|being|be|to being
+q: The painting is believed to have been ___.|stolen|stole|stealing
+q: She ___ fired for being late.|got|did|made
+q: This problem should have been ___ earlier.|solved|solve|solving
+q: I remember ___ taken to the zoo.|being|been|to be
+s: Describe how a service you use could be improved.
+@discourse|Discourse markers
+E: Signal your logic: moreover adds, consequently shows result, admittedly concedes, that said contrasts, in other words restates.
+x: The plan is cheap; moreover, it is simple.
+x: Sales fell; consequently, staff were cut.
+x: Admittedly, it is not perfect.
+x: That said, it is the best option we have.
+x: In other words, we must act now.
+q: He did not study; ___, he failed.|consequently|moreover|admittedly
+q: The hotel is small. ___, it is very comfortable.|That said|Consequently|In other words
+q: She is bright and, ___, hard-working.|moreover|whereas|otherwise
+q: ___, the method has limits, but it works.|Admittedly|Consequently|Likewise
+q: It is compulsory; ___, you cannot skip it.|in other words|on the contrary|meanwhile
+q: Leave now; ___ you will be late.|otherwise|moreover|namely
+s: Speak for two minutes on a topic using six markers.
+@futurepast|Future in the past
+E: was going to, would, was about to, was due to: the future as seen from the past. was to have done = planned but not done.
+x: I was going to call you.
+x: He knew he would regret it.
+x: We were about to leave when she arrived.
+x: The train was due to arrive at six.
+x: They were to have met in Paris.
+q: I was ___ to go out when it started to snow.|about|around|near
+q: She said she ___ help us the next day.|would|will|is going
+q: The concert was ___ to start at seven.|due|owing|about
+q: He was going ___ you, but he forgot.|to tell|telling|tell
+q: She was ___ have spoken at the event, but fell ill.|to|about|going
+q: Little did he know that he ___ become famous.|would|will|is to
+s: Talk about plans that did not happen.
+@ellipsis|Ellipsis and substitution
+E: Avoid repetition: so do I, neither can I, I think so, I hope not, if so, the one.
+x: I love jazz, and so does my brother.
+x: She cannot swim, and neither can I.
+x: Will it rain? I hope not.
+x: If so, we will stay in.
+x: I wanted to go but was not able to.
+q: "I am tired." "So ___ I."|am|do|have
+q: "I haven't seen it." "Neither ___ I."|have|am|do
+q: "Is he coming?" "I think ___."|so|it|that
+q: "Will it rain?" "I hope ___."|not|no|don't
+q: Do you have a pen? If ___, lend it to me.|so|it|yes
+q: He asked me to stay, but I didn't want ___.|to|it|that
+s: Have a short dialogue using substitution instead of repeating.
+@emphatic|Emphatic structures
+E: do/does/did stresses a fact; whatever/whoever generalise; the + comparative, the + comparative links two changes.
+x: I do understand your concern.
+x: She did call you, twice.
+x: Whatever happens, stay calm.
+x: The more you practise, the easier it gets.
+x: The sooner we start, the better.
+q: I ___ like your idea, honestly.|do|am|have
+q: The harder you work, ___ you learn.|the more|more the|the most
+q: ___ you choose, I will support you.|Whatever|Whenever|Wherever
+q: He ___ say he was sorry; I heard him.|did|was|had
+q: The older I get, ___ patient I become.|the more|more|the most
+q: ___ told you that was wrong.|Whoever|Whomever|Whatever
+s: Defend a personal principle with emphatic structures.
+@collocations|Strong collocations
+E: Words travel in pairs: make a decision, do research, take responsibility, heavy rain, deeply concerned.
+x: We need to make a decision today.
+x: She is doing research on sleep.
+x: You must take responsibility for it.
+x: Heavy rain caused delays.
+x: I am deeply concerned about the results.
+q: He ___ a serious mistake.|made|did|took
+q: Could you ___ me a favour?|do|make|give
+q: Please ___ attention to the instructions.|pay|make|do
+q: It was ___ rain all night.|heavy|strong|big
+q: I am ___ aware of the problem.|fully|strongly|much
+q: They ___ an agreement after long talks.|reached|arrived|did
+s: Describe your goals using eight collocations.
+@registers|Formal and informal register
+E: Match words to the reader: ask - enquire, get - obtain, help - assist. Avoid contractions and slang in formal writing.
+x: I am writing to enquire about the position.
+x: We would be grateful for your reply.
+x: Please find the document attached.
+x: Hey, can you send me that file?
+x: I look forward to hearing from you.
+q: Formal for "get": ___.|obtain|grab|pick up
+q: Formal for "ask about": ___.|enquire about|go on about|chat about
+q: Best ending of a formal letter: ___|Yours sincerely|See you|Cheers
+q: Formal: "We ___ to inform you of a delay."|regret|are bummed|feel bad
+q: Informal: "Can't ___ it!"|make|manufacture|accomplish
+q: Formal for "need": ___.|require|wanna|have got
+s: Say the same request to a friend and to a director.

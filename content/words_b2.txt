@@ -1,0 +1,275 @@
+federal=connected with the central government=It is a federal law.
+range=a set of different things of one type=We offer a wide range of courses.
+review=to look at something again=Review your notes tonight.
+version=a different form of something=Download the latest version.
+conference=a large formal meeting=She spoke at a conference.
+campaign=planned actions for a goal=They ran an advertising campaign.
+welcome=to greet with pleasure=We welcome new members.
+expected=thought likely to happen=The expected result is positive.
+growing=becoming bigger=There is a growing demand.
+commission=a fee for a sale, or an official group=The agent takes a commission.
+grand=large and impressive=The hotel has a grand entrance.
+literally=in the exact meaning of the words=He literally ran all the way.
+overall=considering everything=Overall, the trip was great.
+primary=main or first=Our primary goal is fluency.
+executive=a senior manager=She is a company executive.
+trial=a test period, or a court case=Try the free trial.
+division=a part of an organisation=He heads the sales division.
+species=a type of animal or plant=This species is rare.
+investment=money or time put in for a result=Education is a good investment.
+previously=before now=She previously worked in a bank.
+estate=property or land=He sells real estate.
+profile=a short description of a person=Update your profile.
+prime=most important or best quality=This is a prime location.
+remains=what is left=The remains of the castle are visible.
+dear=loved, or used to start a letter=Dear Sir, I am writing to you.
+technical=connected with practical skills or machines=We had a technical problem.
+evil=very bad and cruel=The story is about good and evil.
+reference=a mention, or a recommendation letter=My teacher gave me a reference.
+core=the central and most important part=Grammar is the core of the course.
+reaction=a response to something=What was her reaction?
+flat=level and smooth, or an apartment=The land is very flat.
+joint=shared by two or more=It was a joint project.
+purchase=to buy=You can purchase tickets online.
+crew=people working on a ship or plane=The crew helped the passengers.
+profit=money gained after costs=The shop made a small profit.
+domestic=inside one country or home=Domestic flights are cheaper.
+loan=money borrowed=He took a student loan.
+factor=something that affects a result=Sleep is an important factor.
+route=a way from one place to another=This route is shorter.
+squad=a small team=The football squad trains daily.
+abuse=wrong or cruel use=The rules prevent abuse of power.
+candidate=a person applying for a job=We interviewed five candidates.
+payment=money paid=The payment was successful.
+sector=a part of the economy=She works in the private sector.
+specifically=for a particular purpose=This app is specifically for learners.
+urban=connected with cities=Urban life is fast.
+determined=not willing to give up=He is determined to succeed.
+phase=a stage in a process=We are in the first phase.
+revenue=money a business receives=Revenue grew last year.
+assembly=a meeting, or putting parts together=The assembly of the desk was easy.
+draft=a first version of a text=Write a draft first.
+relevant=connected with the subject=Give a relevant example.
+statistics=facts shown in numbers=The statistics are clear.
+territory=an area of land=The animal defends its territory.
+corporation=a large company=He works for a corporation.
+motion=movement, or a proposal in a meeting=The motion of the sea made me sick.
+resolution=a firm decision=My resolution is to read daily.
+rural=connected with the countryside=They live in a rural area.
+plot=the story of a film, or a secret plan=The plot was hard to follow.
+index=a list in order, or a measure=Check the index at the back.
+scheme=an official plan=The company has a savings scheme.
+tight=firm or with little free space=My schedule is tight.
+ultimately=in the end=Ultimately, the choice is yours.
+creation=the act of making something=The app supports job creation.
+identify=to recognise and name=Can you identify the problem?
+manufacturing=making goods in factories=Manufacturing is important here.
+personnel=the people who work somewhere=Only personnel may enter.
+perspective=a way of seeing something=Look at it from my perspective.
+revolution=a great and sudden change=The internet caused a revolution.
+interior=the inside part=The interior of the house is bright.
+legislation=laws=New legislation was passed.
+panel=a group of experts=A panel judged the work.
+relief=a feeling after worry ends=It was a relief to pass.
+resistance=refusal to accept change=The plan met resistance.
+cable=a thick wire=Plug in the cable.
+client=a person who uses a professional service=The lawyer met a client.
+constant=happening all the time=Practice needs constant effort.
+expansion=becoming larger=The expansion of the firm was fast.
+significantly=by a large or important amount=My score improved significantly.
+peak=the highest point=Traffic peaks in the evening.
+portion=a part of a whole=Save a portion of your income.
+reform=a change to improve a system=The school needs reform.
+retirement=the time after you stop working=He saves for retirement.
+solar=connected with the sun=We use solar power.
+ultimate=final or greatest=Our ultimate goal is to speak freely.
+decade=ten years=Much changed in a decade.
+external=outside=The exam has an external examiner.
+therapy=treatment to help health=She is having therapy for her knee.
+commander=an officer in charge=The commander gave the order.
+detailed=with many facts=Give a detailed answer.
+quote=words repeated from someone=She began with a famous quote.
+convention=a usual way of doing things=Follow the convention for dates.
+gang=a group, often of criminals=The police stopped the gang.
+cabinet=senior ministers, or a cupboard=The cabinet met today.
+contemporary=belonging to the present time=I like contemporary art.
+criticism=saying what is wrong=Accept criticism calmly.
+effectively=in a way that works=Manage your time effectively.
+extensive=large in amount or range=He has extensive experience.
+formation=the way something is made=Study the formation of the past tense.
+jury=people who decide in court=The jury reached a decision.
+universal=true for everyone=Music is a universal language.
+consistent=always the same in quality=Be consistent in your study.
+necessarily=as a certain result=Expensive is not necessarily better.
+partnership=a business or working relationship=They formed a partnership.
+percentage=a number out of one hundred=What percentage passed?
+regardless=without being affected=Continue regardless of mistakes.
+circuit=a path for electricity, or a route=The circuit is broken.
+province=a region of a country=He comes from a small province.
+recognition=accepting that something is good=She received recognition for her work.
+assessment=a judgement of quality or level=The assessment takes an hour.
+gear=equipment for an activity=Bring your camping gear.
+sensitive=easily affected, or needing care=This is a sensitive topic.
+transition=a change from one state to another=The transition to work can be hard.
+administrative=connected with organising=She has administrative duties.
+alongside=next to or together with=He works alongside experts.
+penalty=a punishment=There is a penalty for late payment.
+publication=a printed or released work=This is her first publication.
+scheduled=planned for a time=The meeting is scheduled for noon.
+assault=a violent attack=The law punishes assault.
+concrete=real and definite, or a building material=Give me a concrete example.
+legend=an old story, or a famous person=The legend is very old.
+procedure=the correct way of doing something=Follow the safety procedure.
+replacement=a person or thing taking another's place=We need a replacement.
+label=a note attached to an object=Read the label.
+output=the amount produced=The factory raised its output.
+welfare=health and happiness=The school cares about student welfare.
+essentially=in the most important way=The two ideas are essentially the same.
+evolution=gradual development=The evolution of language is slow.
+institution=a large important organisation=The bank is an old institution.
+memorial=something built to remember people=We visited a war memorial.
+whereas=while on the other hand=He is calm, whereas she is lively.
+alliance=a union for a shared aim=The two firms formed an alliance.
+convinced=completely sure=I am convinced it will work.
+decent=good enough=He earns a decent salary.
+elite=the best or most powerful group=She trains with elite athletes.
+lifetime=the whole of a life=Learning lasts a lifetime.
+mortgage=a loan to buy a house=They pay a mortgage.
+potentially=possibly in the future=This is potentially dangerous.
+enterprise=a business or a bold project=It is a small family enterprise.
+valid=acceptable and legal=Your ticket is valid for a day.
+vital=extremely important=Water is vital.
+fraud=deceiving people for money=Beware of online fraud.
+genuine=real and honest=She showed genuine interest.
+comprehensive=including everything needed=This is a comprehensive guide.
+consent=permission=You need written consent.
+fate=what happens to someone=Nobody knows their fate.
+headquarters=the main office=The headquarters is in Astana.
+heritage=traditions passed down=Protect our cultural heritage.
+initiative=acting without being told=Show some initiative.
+residence=the place where you live=This is his official residence.
+ambassador=an official representative abroad=The ambassador arrived today.
+corruption=dishonest use of power=The report exposed corruption.
+exception=something not following the rule=There is one exception.
+input=ideas or information given=We value your input.
+outcome=the final result=The outcome was positive.
+commonwealth=a group of states or regions=The Commonwealth of Nations has fifty-six members.
+ease=lack of difficulty=She passed with ease.
+alert=quick to notice, or a warning=Stay alert while driving.
+compensation=money for loss or harm=They asked for compensation.
+ethnic=connected with a people or culture=The city has many ethnic groups.
+fundamental=basic and necessary=This is a fundamental rule.
+genius=a person with great ability=You do not need to be a genius.
+participation=taking part=Participation is free.
+proven=shown to be true=It is a proven method.
+radical=very great or extreme=We need a radical change.
+transmission=sending signals or passing on=The transmission was live.
+component=one part of a whole=Listening is a key component.
+faculty=a university department=She studies at the law faculty.
+innovation=a new idea or method=Innovation drives growth.
+manual=a book of instructions=Read the manual.
+concerning=about=I have a question concerning payment.
+database=organised stored information=Save the data in a database.
+disorder=a lack of order=The room was in disorder.
+dynamic=full of energy and change=It is a dynamic city.
+engagement=active involvement, or a promise to marry=Student engagement is high.
+investigate=to look for the facts=Police will investigate.
+psychology=the study of the mind=She studies psychology.
+stability=the state of not changing=The country wants stability.
+treaty=a formal agreement between states=The treaty was signed.
+cooperation=working together=Cooperation saves time.
+equity=fairness, or ownership value=The policy aims for equity.
+intellectual=connected with thinking=Chess is an intellectual game.
+regime=a government or a system of rules=He follows a strict training regime.
+certificate=an official document of achievement=You will receive a certificate.
+eligible=allowed to take part=Are you eligible for the grant?
+execution=carrying out a plan=Good execution matters.
+intent=purpose=He had no intent to harm.
+mature=fully grown or sensible=She is very mature.
+prevention=stopping something happening=Prevention is better than cure.
+revenge=hurting someone in return=Revenge solves nothing.
+submit=to send for review=Submit your essay by Friday.
+dispute=a serious disagreement=They settled the dispute.
+earnings=money earned=His earnings rose.
+margin=the edge or the difference=Write notes in the margin.
+utility=usefulness, or a public service=Pay the utility bills.
+acquisition=getting something new=Language acquisition takes time.
+bold=brave and confident=It was a bold decision.
+controversy=public disagreement=The plan caused controversy.
+segment=one part of something=The show has three segments.
+venture=a new risky project=It was a business venture.
+virtually=almost completely=It is virtually impossible.
+conventional=usual and traditional=He prefers conventional methods.
+mercy=kindness to someone you could punish=The judge showed mercy.
+venue=the place of an event=Where is the venue?
+conversion=changing from one form to another=Check the currency conversion.
+exclusively=only=This offer is exclusively for members.
+noble=having high moral qualities=It was a noble act.
+popularity=being liked by many=Its popularity is growing.
+toxic=poisonous or harmful=Avoid toxic chemicals.
+upgrade=to improve to a better version=Upgrade your software.
+coalition=a temporary union of groups=A coalition government was formed.
+discipline=controlled behaviour and practice=Discipline beats motivation.
+legendary=very famous=He is a legendary player.
+substance=a material, or the main point=The substance of the talk was clear.
+affordable=cheap enough to buy=The course is affordable.
+employer=a person or firm that hires=Ask your employer.
+fluid=a liquid, or changing easily=The situation is fluid.
+legitimate=legal or reasonable=It is a legitimate question.
+pension=money paid after retirement=She receives a pension.
+backup=a spare copy or support=Make a backup of your progress.
+evaluation=judging quality=The evaluation was positive.
+identical=exactly the same=The twins look identical.
+manufacturer=a company that makes goods=Contact the manufacturer.
+veteran=a person with long experience=He is a veteran teacher.
+wealthy=rich=She comes from a wealthy family.
+distinguished=successful and respected=He had a distinguished career.
+implement=to put a plan into action=We will implement the changes.
+opponent=a person on the other side=Respect your opponent.
+precisely=exactly=That is precisely what I mean.
+privilege=a special advantage=Education is a privilege.
+destiny=your future seen as fixed by fate=She believed it was her destiny to become a doctor.
+practically=almost=The work is practically done.
+devoted=very loyal and loving=She is devoted to her family.
+perception=the way you see something=Our perception may be wrong.
+rival=a competitor=Our rival opened a new shop.
+adoption=starting to use, or taking a child=The adoption of new tools was quick.
+anonymous=with no name given=The survey is anonymous.
+attendance=being present=Attendance is required.
+colonial=connected with ruling other lands=It is colonial history.
+genre=a type of film, book or music=What genre do you like?
+lease=a rental agreement=We signed a lease.
+surveillance=close watching=Cameras are used for surveillance.
+testimony=a formal statement of truth=Her testimony was important.
+embrace=to hug or accept willingly=Embrace your mistakes.
+legislature=the group that makes laws=The legislature passed the bill.
+preliminary=coming before the main part=These are preliminary results.
+strictly=exactly, without exceptions=Smoking is strictly forbidden.
+yield=to produce, or to give way=Practice will yield results.
+barrier=something that stops progress=Fear is a barrier.
+stake=a share or a risk=Much is at stake.
+tackle=to deal with a problem=Tackle the hardest task first.
+addiction=being unable to stop=Phone addiction is common.
+inflation=a general rise in prices=Inflation affects savings.
+justify=to give a good reason=Can you justify the cost?
+migration=movement to another place=Bird migration starts in autumn.
+provision=supplying something=The provision of water is vital.
+availability=being free or possible to get=Check seat availability.
+consciousness=the state of being aware=He lost consciousness.
+consultant=an expert who gives advice=We hired a consultant.
+corresponding=matching or related=Choose the corresponding answer.
+courtesy=polite behaviour=Show basic courtesy.
+demanding=needing much effort=It is a demanding job.
+prospect=a possibility in the future=The job has good prospects.
+retreat=to move back, or a quiet place=The army had to retreat.
+skilled=having ability=We need skilled workers.
+excessive=too much=Avoid excessive noise.
+pursuit=trying to get something=The pursuit of knowledge never ends.
+resume=to start again after a pause=Lessons resume on Monday.
+alternate=every other one=We train on alternate days.
+bankruptcy=being unable to pay debts=The firm faced bankruptcy.
+closure=the act of closing=The road closure caused delays.
+editorial=an opinion article by editors=I read the editorial.
+humble=not proud=He remains humble.
+hybrid=a mix of two things=We use a hybrid schedule.
+openly=without hiding=Speak openly about problems.

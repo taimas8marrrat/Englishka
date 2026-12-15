@@ -1,0 +1,117 @@
+coverage=reporting of news, or what is included=The event got wide coverage.
+premier=first or most important=It is the premier event of the year.
+debut=a first public appearance=She made her debut last year.
+clinical=connected with medical treatment=Clinical tests are planned.
+whilst=formal form of while=Whilst I agree, I have doubts.
+legacy=something left for the future=He left a lasting legacy.
+diversity=a range of different kinds=The city is known for its diversity.
+sacrifice=giving up something valuable=Success often needs sacrifice.
+carrier=a company that transports, or a holder=The carrier delayed the parcel.
+collaboration=working together on a task=The book was a collaboration.
+mechanism=the way something works=The mechanism of memory is complex.
+quest=a long search=Her quest for knowledge continues.
+suspension=stopping something for a time=His suspension lasts a week.
+dominant=strongest or most common=English is the dominant language online.
+charter=a written statement of rights=The club adopted a charter.
+criteria=standards used to judge=What are the selection criteria?
+transit=movement of people or goods=The parcel is in transit.
+scenario=a possible situation=Prepare for the worst scenario.
+sustainable=able to continue for a long time=Choose a sustainable routine.
+bulk=the large part of something=The bulk of the work is done.
+advisory=giving advice=He has an advisory role.
+compliance=obeying rules=The firm checks compliance with the law.
+trauma=a deep emotional or physical shock=Children need support after trauma.
+duration=the length of time=The duration of the course is three months.
+linear=in a straight line or a fixed step-by-step order=Progress is not always linear.
+restoration=returning to the former state=The restoration took two years.
+jurisdiction=legal authority over an area=This is outside our jurisdiction.
+notable=worth noticing=There was a notable improvement.
+hostile=very unfriendly=He faced a hostile audience.
+ethical=morally right=Is it ethical to copy?
+elaborate=detailed; to give more detail=Could you elaborate on that?
+comply=to obey a rule=You must comply with the policy.
+thereby=in that way=He left early, thereby missing the news.
+sentiment=a feeling or opinion=Public sentiment changed.
+verdict=a decision in court=The jury gave its verdict.
+aesthetic=connected with beauty=The design has aesthetic value.
+consultation=a meeting to discuss or advise=Book a free consultation.
+harassment=repeated unwanted behaviour=The school forbids harassment.
+precision=exactness=Measure with precision.
+crude=rough or not refined=This is a crude estimate.
+speculation=guessing without facts=It is pure speculation.
+portable=easy to carry=I bought a portable speaker.
+succession=a series, or taking over a role=She won three games in succession.
+inclusive=including everyone=We aim for an inclusive class.
+substantially=by a large amount=Costs fell substantially.
+synthetic=made artificially=This fabric is synthetic.
+robust=strong and reliable=We need a robust system.
+profound=very deep or great=It had a profound effect.
+demographic=connected with population=The demographic picture is changing.
+pioneer=the first person to do something=She was a pioneer in her field.
+likelihood=probability=The likelihood of success is high.
+immense=extremely large=He feels immense pressure.
+credibility=the quality of being believed=False claims damage credibility.
+irony=the opposite of what is expected=The irony is that he was right.
+fatigue=great tiredness=Fatigue lowers concentration.
+manipulation=controlling unfairly=Learn to spot manipulation.
+obscure=not well known or unclear=The reason remains obscure.
+niche=a small special area=He found a niche in the market.
+exploitation=unfair use of people=Laws prevent exploitation.
+inherent=existing as a natural part=Risk is inherent in business.
+refreshing=pleasantly new=Her honesty was refreshing.
+discourse=serious discussion=Public discourse matters.
+premise=an idea an argument rests on=The premise is wrong.
+citation=a reference to a source=Add a citation here.
+predecessor=the person who had the job before=He learned from his predecessor.
+retention=keeping something=Review improves retention.
+alignment=agreement or correct position=Check the alignment of goals.
+compromised=weakened or made unsafe=The account was compromised.
+continuity=going on without breaks=Continuity matters in study.
+contested=disputed=It is a contested issue.
+credible=believable=We need a credible source.
+norms=usual standards of behaviour=Social norms differ.
+naive=too ready to believe=It is naive to expect instant results.
+scrutiny=careful examination=The plan came under scrutiny.
+persecution=cruel unfair treatment=They fled persecution.
+insecure=not confident or not safe=He feels insecure about his accent.
+voluntarily=by choice=She voluntarily stayed late.
+spontaneous=not planned=It was a spontaneous trip.
+marginal=very small=The gain was marginal.
+meaningless=without meaning=The number is meaningless alone.
+apprentice=a person learning a trade=He works as an apprentice.
+durable=lasting a long time=The bag is durable.
+mutually=felt or done by both sides=The deal is mutually beneficial.
+versatile=able to do many things=She is a versatile writer.
+ruthless=without pity=He is ruthless in business.
+indefinitely=with no fixed end=The match was postponed indefinitely.
+salvage=to save from loss=They salvaged some files.
+accustomed=used to something=I am accustomed to early mornings.
+plausible=seeming true=That is a plausible explanation.
+assertion=a firm statement=He could not support his assertion.
+portray=to describe or show=The film portrays village life.
+comprise=to consist of=The course comprises six levels.
+beforehand=in advance=Prepare your answers beforehand.
+climax=the most exciting point=The story reaches its climax.
+prolific=producing a lot=He is a prolific author.
+cynical=doubting good motives=Do not be so cynical.
+resilient=able to recover quickly=Children are very resilient.
+wary=careful because of doubt=Be wary of easy promises.
+intuitive=easy to understand without study=The app is intuitive.
+superficial=not deep=I have only superficial knowledge.
+complementary=working well together=Our skills are complementary.
+detrimental=harmful=Lack of sleep is detrimental.
+intuition=knowing without reasoning=Trust your intuition with care.
+knowledgeable=knowing a lot=Ask a knowledgeable person.
+flourish=to grow and succeed=Small firms can flourish here.
+alleviate=to make less severe=Exercise alleviates stress.
+turmoil=great confusion=The market is in turmoil.
+speculate=to guess without proof=I will not speculate.
+oversee=to manage and watch=She oversees the project.
+tedious=boring and long=Data entry is tedious.
+provoke=to cause a reaction=The remark provoked anger.
+staggering=very surprising in size=The cost is staggering.
+lapse=a small failure=It was a lapse in concentration.
+elusive=hard to find or achieve=Fluency may seem elusive.
+suffice=to be enough=One example will suffice.
+notwithstanding=despite=Notwithstanding the delay, we succeeded.
+apprenticeship=a period of learning a trade=He completed an apprenticeship.

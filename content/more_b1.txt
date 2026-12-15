@@ -1,0 +1,42 @@
+@articlesgen|Articles 2: general ideas, names and zero article
+E: Use no article for general plurals and uncountables (Education is important). Use the for unique things, superlatives, rivers, mountain ranges, groups (the elderly) and countries with Republic, Kingdom or States. Use no article with most countries, cities, languages, meals, and in school, university, hospital, bed, church when we mean the main purpose.
+x: Education is important for society.
+x: The internet has changed the way we work.
+x: She studies at university in Almaty.
+x: The Syr Darya flows through Kazakhstan.
+x: The elderly need more support.
+q: ___ technology has changed our lives.|—|The|A
+q: He was taken to ___ hospital after the accident.|—|the|a
+q: We visited ___ United Kingdom last year.|the|—|a
+q: My brother is at ___ university in Astana.|—|the|an
+q: We went skiing in ___ Alps.|the|—|an
+q: ___ internet makes it easy to find information.|The|—|An
+s: Compare life in a city and a village. Use general ideas without the.
+@prepcolloc|Verb + preposition and fixed collocations
+E: Many verbs and adjectives take a fixed preposition: apply for, suffer from, pay for, afraid of, married to, good at, responsible for, different from. Some verbs take none: discuss something, enter a room, marry someone. Learn the whole phrase, not the preposition alone.
+x: We discussed the problem for an hour.
+x: She is married to a doctor.
+x: He applied for a job at a bank.
+x: This phone is different from mine.
+x: I am responsible for the project.
+q: We discussed ___ the plan yesterday.|—|about|on
+q: She is afraid ___ spiders.|of|from|with
+q: He is married ___ my cousin.|to|with|on
+q: I am good ___ maths.|at|in|on
+q: She paid ___ the tickets by card.|for|—|to
+q: He suffers ___ headaches.|from|of|with
+s: Describe a problem you discussed with a friend. Use three verb + preposition phrases.
+@paraphrase|Paraphrasing and synonyms
+E: A paraphrase keeps the meaning but changes the words. Four tools: synonyms (rise = increase), word class (rise quickly = a rapid rise), active or passive, and a new clause order. Keep numbers and key facts the same, and do not change the meaning.
+x: Many people use public transport. = A large number of people use public transport.
+x: Prices rose quickly. = There was a rapid rise in prices.
+x: The council built a new library. = A new library was built by the council.
+x: Because of the rain, we stayed at home. = We stayed at home because it was raining.
+x: Young people spend a lot of time online. = Teenagers spend long hours on the internet.
+q: Choose the best paraphrase of: Pollution has increased sharply?|There has been a sharp rise in pollution.|There has been a sharp fall in pollution.|There has been a slight rise in pollution.
+q: Choose the best paraphrase of: The government should build more schools?|More schools should be built by the government.|The government may build more schools.|More schools should build the government.
+q: Which word is closest to benefit in: Exercise has many benefits?|advantages|drawbacks|expenses
+q: Choose the best paraphrase of: A large number of students study abroad?|Many students choose to study overseas.|Few students choose to study overseas.|Most students study in their own country.
+q: Prices rose quickly. = There was a ___ rise in prices.|rapid|rapidly|rapidity
+q: Choose the best paraphrase of: Cars cause air pollution?|Air pollution is caused by cars.|Air pollution causes cars.|Cars are caused by air pollution.
+s: Take one IELTS question and rewrite it in two different ways.

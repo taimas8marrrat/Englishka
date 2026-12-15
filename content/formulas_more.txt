@@ -1,0 +1,13 @@
+A1-uncountable=some / much + advice, news, money (no -s, no a)
+A2-articlesclinic=a/an (one, job) / the (known) / — (general, go to school)
+A2-prepsdep=at + time, on + day, in + month; depend on, listen to
+A2-wordorder=S + be/do + ... ; Do/Does + S + V?
+B1-articlesgen=— (general) / the (unique, the + adj)
+B1-prepcolloc=afraid of, good at, apply for, suffer from, married to
+B1-paraphrase=synonym / word class / active-passive / clause order
+B2-task2=Intro + Body 1 (PEEL) + Body 2 (PEEL) + Conclusion
+B2-task1=Intro + Overview + Details; Yours faithfully / sincerely
+B2-cohesion=However, + clause / whereas / As a result, / This + noun
+B2-cautious=may, tend to, appear to, it is likely that
+B2-complexband7=who, which, whose / although + clause / if + past, would
+C1-speaking23=answer + reason + example; I would imagine that

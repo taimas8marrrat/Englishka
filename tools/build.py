@@ -1,0 +1,182 @@
+"""Builds app/data/*.json from content/*.txt. Run after editing content."""
+import json, pathlib, re
+R = pathlib.Path(__file__).resolve().parent.parent
+C, D = R/'content', R/'app'/'data'
+def lines(n): return [l.rstrip() for l in (C/n).read_text(encoding='utf-8').split('\n') if l.strip()]
+
+lessons = []
+LEVELS = ('A1', 'A2', 'B1', 'B2', 'C1', 'C2')
+HIGH = LEVELS[2:]          # English only
+formulas = dict(l.split('=', 1) for f in ('formulas.txt', 'formulas_more.txt') if (C/f).exists() for l in lines(f))
+for level in LEVELS:
+    n = 0
+    for l in [x for f in (level.lower()+'.txt', 'more_'+level.lower()+'.txt') if (C/f).exists() for x in lines(f)]:
+        if l.startswith('@'):
+            p = l[1:].split('|'); n += 1
+            title = {'en': p[1]}
+            if level not in HIGH: title.update(ru=p[2], kk=p[3])
+            cur = {'id': f'{level}-{p[0]}', 'level': level, 'n': n, 'title': title, 'rule': {}, 'examples': [], 'quiz': [], 'task': {}}
+            lessons.append(cur); continue
+        tag, body = l.split(': ', 1); p = body.split('|')
+        if tag in 'ERK' and len(tag) == 1: cur['rule'][{'E':'en','R':'ru','K':'kk'}[tag]] = body
+        elif tag == 'x': cur['examples'].append(dict(zip(('en','ru','kk'), p)))
+        elif tag == 'q':
+            assert len(p) == 4 and len(set(p[1:])) == 3, (cur['id'], l)
+            cur['quiz'].append({'q': p[0], 'a': p[1], 'wrong': p[2:]})
+        elif tag == 's': cur['task'] = dict(zip(('en','ru','kk'), p))
+        else: raise ValueError(l)
+
+words = []
+for level in LEVELS:
+    for l in lines(f'words_{level.lower()}.txt'):
+        p = l.split('='); assert len(p) == 3, l
+        w = {'id': f'{level}:{p[0]}', 'level': level, 'w': p[0]}
+        if level in HIGH: w.update({'def': p[1], 'ex': p[2]})
+        else: w.update(ru=p[1], kk=p[2])
+        words.append(w)
+
+# 80/20: most frequent words first inside each level
+try:
+    from wordfreq import zipf_frequency
+    order = {l: i for i, l in enumerate(LEVELS)}
+    words.sort(key=lambda w: (order[w['level']], -zipf_frequency(w['w'], 'en')))
+except ImportError:
+    print('wordfreq not installed: keeping file order')
+
+dialogs = []
+for l in lines('dialogs.txt'):
+    if l.startswith('@'):
+        p = l[1:].split('|'); t = {'en': p[1]}
+        if p[0] not in HIGH: t.update(ru=p[2], kk=p[3])
+        dialogs.append({'id': f'D{len(dialogs)+1}', 'level': p[0], 'title': t, 'lines': []})
+    elif l.startswith('? '):
+        p = l[2:].split('|'); dialogs[-1]['question'] = {'q': p[0], 'a': p[1], 'wrong': p[2:]}
+    else: dialogs[-1]['lines'].append(l)
+
+texts = []
+for l in lines('texts.txt'):
+    if l.startswith('@'):
+        p = l[1:].split('|'); t = {'en': p[1]}
+        if p[0] not in HIGH: t.update(ru=p[2], kk=p[3])
+        texts.append({'id': f'T{len(texts)+1}', 'level': p[0], 'title': t, 'body': '', 'questions': []})
+    elif l.startswith('? '):
+        p = l[2:].split('|'); assert len(p) == 4 and len(set(p[1:])) == 3, l
+        texts[-1]['questions'].append({'q': p[0], 'a': p[1], 'wrong': p[2:]})
+    else: texts[-1]['body'] = (texts[-1]['body'] + ' ' + l).strip()
+assert all(x['body'] and len(x['questions']) == 3 for x in texts)
+
+test = []
+for l in lines('test.txt'):
+    p = l.split('|'); assert len(p) == 7 and len(set(p[2:6])) == 4, l
+    hits = [x for x in lessons if x['id'].split('-', 1)[1] == p[6] and LEVELS.index(x['level']) <= LEVELS.index(p[0])]
+    assert len(hits) == 1, ('no lesson for', l)
+    test.append({'level': p[0], 'q': p[1], 'a': p[2], 'wrong': p[3:6], 'lesson': hits[0]['id']})
+
+listen = []
+for l in lines('listen.txt'):
+    p = l.split('|'); assert len(p) == 7 and len(set(p[3:])) == 4, l
+    listen.append({'level': p[0], 'say': p[1], 'q': p[2], 'a': p[3], 'wrong': p[4:]})
+assert all(sum(x['level'] == l for x in listen) == 5 for l in LEVELS)
+
+for x in lessons:
+    x['formula'] = formulas[x['id']]
+    need = ('en',) if x['level'] in HIGH else ('en','ru','kk')
+    assert len(x['examples'])==5 and len(x['quiz'])==6, x['id']
+    assert all(k in x['rule'] and k in x['task'] for k in need), x['id']
+    assert x['level'] in HIGH or all(len(e)==3 for e in x['examples']), x['id']
+
+# pronunciation (IPA) from the CMU dictionary; words it does not know get none
+try:
+    import cmudict, re
+    _d = cmudict.dict()
+    IPA = {'AA':'ɑ','AE':'æ','AH':'ʌ','AO':'ɔ','AW':'aʊ','AY':'aɪ','B':'b','CH':'tʃ','D':'d','DH':'ð','EH':'e','ER':'ɜr','EY':'eɪ','F':'f','G':'ɡ','HH':'h','IH':'ɪ','IY':'iː','JH':'dʒ','K':'k','L':'l','M':'m','N':'n','NG':'ŋ','OW':'oʊ','OY':'ɔɪ','P':'p','R':'r','S':'s','SH':'ʃ','T':'t','TH':'θ','UH':'ʊ','UW':'uː','V':'v','W':'w','Y':'j','Z':'z','ZH':'ʒ'}
+    def ipa_word(w):
+        v = _d.get(w.lower())
+        if not v: return None
+        ph = v[0]; syl = sum(p[-1].isdigit() for p in ph); out = []; mark = None
+        for p in ph:
+            base, stress = (p[:-1], p[-1]) if p[-1].isdigit() else (p, '')
+            if base == 'AH' and stress == '0': sym = 'ə'
+            elif base == 'ER' and stress == '0': sym = 'ər'
+            else: sym = IPA.get(base)
+            if sym is None: return None
+            if stress == '1' and syl > 1:
+                i = len(out)
+                while i > 0 and not out[i - 1][1]: i -= 1   # back over the consonants of this syllable
+                mark = i
+            out.append((sym, stress != ''))
+        if mark is not None: out.insert(mark, ('ˈ', False))
+        return ''.join(x[0] for x in out)
+    for w in words:
+        parts = [ipa_word(x) for x in re.split(r"[\s/]+", w['w'].replace('(', ' ').replace(')', ' ').strip()) if x]
+        if parts and all(parts): w['p'] = ' '.join(parts)
+    print('ipa', sum('p' in w for w in words), 'of', len(words))
+except ImportError:
+    print('cmudict not installed: no pronunciation')
+
+# optional layers: plain-words explanations and "why" explanations
+def merged(name):
+    # content/<name>.txt plus content/<name>_more.txt (new lessons)
+    return [l for f in (f'{name}.txt', f'{name}_more.txt') if (C / f).exists() for l in lines(f)]
+for src, dst, parse in (('simple.txt', 'simple', lambda p: (p[0], p[1:4])), ('why.txt', 'why', None)):
+    f = C / src
+    if not f.exists(): continue
+    if parse:
+        obj = {}
+        for l in merged('simple'):
+            p = l.split('|')
+            if len(p) == 4: obj[p[0]] = p[1:]
+    else:
+        obj = {'T': {}, 'L': {}}
+        for l in lines(src):
+            p = l.split('|')
+            if len(p) == 5 and p[0] in obj: obj[p[0]][p[1]] = p[2:]
+    (D / f'{dst}.json').write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(dst, len(obj) if parse else {k: len(v) for k, v in obj.items()})
+D.mkdir(parents=True, exist_ok=True)
+for name, obj in (('lessons',lessons),('words',words),('dialogs',dialogs),('texts',texts),('test',test),('listen',listen)):
+    (D/f'{name}.json').write_text(json.dumps(obj, ensure_ascii=False, separators=(',',':')), encoding='utf-8')
+print({'lessons':len(lessons),'words':len(words),'dialogs':len(dialogs),'texts':len(texts),'test':len(test),'listen':len(listen)})
+
+
+# Resources guide, IELTS tasks and IELTS reading/listening sets (optional files)
+def tri(p): return {'en': p[0], 'ru': p[1], 'kk': p[2]}
+if (C / 'guide.txt').exists():
+    secs = []
+    for l in lines('guide.txt'):
+        p = l.split('|')
+        if p[0] == 'S': secs.append({'id': p[1], 'title': tri(p[2:5]), 'summary': tri(p[5:8]), 'items': [], 'links': []})
+        elif p[0] == 'I': next(x for x in secs if x['id'] == p[1])['items'].append({'title': tri(p[2:5]), 'body': tri(p[5:8]), 'min': int(float(p[8] or 0))})
+        elif p[0] == 'L': next(x for x in secs if x['id'] == p[1])['links'].append({'name': p[2], 'url': p[3], 'note': tri(p[4:7])})
+    (D / 'guide.json').write_text(json.dumps(secs, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('guide', len(secs), sum(len(x['items']) for x in secs))
+if (C / 'ielts.txt').exists():
+    ie = {'sp1': {}, 'sp2': {}, 'sp3': {}, 'w1': {}, 'w2': {}, 'tip': {}, 'cl': {}}
+    for l in lines('ielts.txt'):
+        p = l.split('|'); k = p[0].lower()
+        if k in ('sp1', 'sp2', 'sp3', 'w1', 'w2', 'cl'): ie[k].setdefault(p[1], []).append(tri(p[2:5]))
+        elif k == 'tip': ie['tip'].setdefault(p[1], {}).setdefault(p[2], []).append(tri(p[3:6]))
+    (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
+if (C / 'ielts_sets.txt').exists():
+    sets = []
+    for l in lines('ielts_sets.txt'):
+        if l[0] == '@' and l[1] in 'RL' and l[2] == '|':
+            p = l[1:].split('|'); sets.append({'id': f'I{len(sets)+1}', 'kind': p[0], 'level': p[1], 'title': tri(p[2:5]), 'body': '', 'questions': []})
+        elif l.startswith('? '):
+            p = l[2:].split('|'); assert len(p) in (3, 4, 5) and len(set(p[1:])) == len(p) - 1, l
+            sets[-1]['questions'].append({'q': p[0], 'a': p[1], 'wrong': p[2:]})
+        else: sets[-1]['body'] = (sets[-1]['body'] + ' ' + l).strip()
+    assert all(x['body'] and len(x['questions']) >= 5 for x in sets)
+    (D / 'ielts_sets.json').write_text(json.dumps(sets, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts_sets', len(sets))
+
+# list of available recordings (app/audio/<id>.mp3); the id comes from the same hash as js/speech.js clipId
+(D / 'audio.json').write_text(json.dumps(sorted(f.stem for f in (R / 'app' / 'audio').glob('*.mp3')) if (R / 'app' / 'audio').exists() else []))
+for n, empty in (('guide', '[]'), ('ielts', '{}'), ('ielts_sets', '[]')):
+    if not (D / f'{n}.json').exists(): (D / f'{n}.json').write_text(empty)
+
+# new cache version whenever any app file changes, so installed phones get updates
+import hashlib, re
+h = hashlib.sha256()
+for f in sorted((R/'app').rglob('*')):
+    if f.is_file() and f.name != 'sw.js': h.update(f.read_bytes())
+sw = R/'app'/'sw.js'
+sw.write_text(re.sub(r"const VERSION = '[^']*'", f"const VERSION = '{h.hexdigest()[:10]}'", sw.read_text()))

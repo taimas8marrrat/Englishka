@@ -1,0 +1,399 @@
+@A1|Meeting|Знакомство|Танысу
+Hi, I am Alex. What is your name?
+My name is Dana. Nice to meet you.
+Where are you from, Dana?
+I am from Kazakhstan. And you?
+? Where is Dana from?|Kazakhstan|Japan|Spain
+@A1|In a cafe|В кафе|Кафеде
+Good morning. Can I help you?
+I would like a cup of tea, please.
+Anything to eat?
+Yes, a cheese sandwich. How much is it?
+? What does the customer drink?|tea|coffee|juice
+@A1|Asking the way|Как пройти|Жол сұрау
+Excuse me, is there a bank near here?
+Yes. Go straight and turn left.
+Is it far?
+No, it is only five minutes on foot.
+? How far is the bank?|five minutes|one hour|ten kilometres
+@A1|My day|Мой день|Менің күнім
+What time do you get up?
+I usually get up at seven.
+Do you have breakfast?
+Yes, I always have eggs and bread.
+? When does the person get up?|at seven|at nine|at six
+@A1|Shopping|Покупки|Сауда
+I am looking for a black jacket.
+What size do you wear?
+Medium. Can I try it on?
+Of course. The fitting room is over there.
+? What colour is the jacket?|black|blue|red
+@A2|Weekend plans|Планы на выходные|Демалыс жоспары
+What are you going to do this weekend?
+I am going to visit my grandparents. And you?
+I have not decided yet. Maybe I will go hiking.
+If the weather is good, you should go to the mountains.
+? Who is going to see grandparents?|the second speaker|the first speaker|nobody
+@A2|At the doctor|У врача|Дәрігерде
+What is the problem?
+I have had a headache since yesterday.
+You should drink more water and rest.
+Do I have to take any medicine?
+? How long has the headache lasted?|since yesterday|for a week|since Monday
+@A2|A phone call|Телефонный разговор|Телефонмен сөйлесу
+Hello, could I speak to Marat, please?
+He is not here at the moment. Can I take a message?
+Yes, please tell him that the meeting is at five.
+Sure, I will tell him when he comes back.
+? When is the meeting?|at five|at three|tomorrow morning
+@A2|A trip|Поездка|Сапар
+Have you ever been to Turkey?
+Yes, I went there last summer.
+How was it?
+It was the best holiday I have ever had.
+? When was the trip?|last summer|last winter|two years ago
+@A2|Renting a room|Аренда комнаты|Бөлме жалдау
+I am calling about the room. Is it still free?
+Yes, it is. It is small but very quiet.
+How much is the rent, and are bills included?
+Everything is included except the internet.
+? What is not included?|the internet|water|electricity
+@B1|Job interview|
+Why are you interested in this position?
+I have been studying finance, and I want to gain real experience.
+What would you do if you made a serious mistake?
+I would tell my manager immediately and suggest a solution.
+? What has the candidate been studying?|finance|medicine|law
+@B1|A complaint|
+I am afraid there is a problem with my order.
+I am sorry to hear that. Could you tell me what happened?
+It was supposed to arrive on Monday, but it has not come yet.
+Let me find out where it is and call you back.
+? What is the problem?|the order is late|the order is broken|the price is wrong
+@B1|Changing plans|
+I was wondering if we could put off our meeting.
+Sure. Has something come up?
+My car broke down, so I will have to take the bus.
+No worries. Would Thursday suit you instead?
+? Why does the meeting move?|a car broke down|someone is ill|bad weather
+@B1|Study advice|
+I wish I could speak more confidently.
+If I were you, I would record myself every day.
+I tried that once, but I gave up after a week.
+It might help to start with just five minutes.
+? What did the first speaker give up?|recording themselves|learning English|a job
+@B1|City or village|
+Would you rather live in a city or a village?
+Although cities are noisy, they offer more opportunities.
+However, life in a village is much calmer.
+That is true, but I am not used to it.
+? What does the second speaker say about cities?|more opportunities|less noise|cheaper life
+@B2|Asking for a raise|
+I wanted to talk about my salary, if you have a moment.
+Of course. What did you have in mind?
+Since January I have taken on two additional projects, and both finished on time.
+That is true. Let me look at the budget and get back to you on Friday.
+? What supports the request?|two extra finished projects|a new degree|a job offer
+@B2|A broken deadline|
+The files should have arrived yesterday.
+I know, and I am sorry. We had the server replaced and lost a day.
+You could have warned me.
+You are right. I will send them by noon and copy you on every update.
+? Why was there a delay?|the server was replaced|someone was ill|the files were lost
+@B2|Choosing a course|
+Have you thought about studying online?
+I have, though I am not convinced I would stay disciplined.
+What if you booked a fixed time, as if it were a class?
+That might work. It is worth a try.
+? What worries the second speaker?|staying disciplined|the price|the language
+@C1|A project review|
+Overall the launch went well, although there is room for improvement.
+Would you care to elaborate?
+Had we tested earlier, we would have caught the payment error.
+Agreed. I suggest that testing be scheduled from the first week.
+? What is suggested?|testing from the first week|a later launch|more staff
+@C1|Disagreeing politely|
+Remote work is clearly better for everyone.
+I see why you would say that, yet it tends to depend on the job.
+Admittedly, some roles need a shared space.
+Precisely. A blanket rule would hardly be fair.
+? What is the second view?|it depends on the job|remote work is bad|offices should close
+@C1|An interview answer|
+What would your last team say about you?
+I suspect they would say I ask a lot of questions.
+Is that a strength or a weakness?
+Both, though rarely have I regretted checking an assumption.
+? What habit is mentioned?|asking many questions|arriving late|working alone
+@C2|A difficult negotiation|
+Much as we value the partnership, the current terms are hardly sustainable.
+Would you be open to a phased adjustment?
+Possibly, provided that the first phase takes effect this quarter.
+Let us put that in writing and see where we stand.
+? What is the condition?|the first phase starts this quarter|prices fall by half|the contract ends
+@C2|Discussing research|
+The headline claims that coffee makes people smarter.
+It does nothing of the sort. The study merely reports a correlation.
+So the journalist overstated it?
+To put it mildly. Correlation is one thing and causation quite another.
+? What did the study report?|a correlation|a proven cause|no result
+@C2|Giving feedback|
+Well, it is not the shortest report I have ever read.
+I take it you would like me to cut it down.
+The argument is sound; it is simply buried.
+Point taken. I will lead with the conclusion.
+? What is wrong with the report?|the main point is hidden|the argument is false|it is too short
+@A2|At the pharmacy|В аптеке|Дәріханада
+Hello. Can I help you?
+I have a bad headache. Do you have something for it?
+Yes. Take one tablet after food.
+How much is it?
+? What is the problem?|a headache|a cough|a cold hand
+@A2|Asking the way|Как пройти|Жол сұрау
+Excuse me, where is the bus station?
+Go straight and turn left at the bank.
+Is it far?
+No, it is about five minutes on foot.
+? Where do you turn left?|at the bank|at the school|at the park
+@B1|Returning a purchase
+I bought these headphones on Monday, but one side does not work.
+I am sorry about that. Have you got the receipt?
+Here it is. Could I get a new pair?
+Of course. If we do not have your model in stock, we will give you your money back.
+? What does the customer want?|a new pair|a discount|a repair manual
+@B1|Making plans
+Are you free on Saturday, or are you still busy with your project?
+I have almost finished it, so I should be free.
+We could go to the lake if the weather is good.
+Great. I will bring some food, if you like.
+? Where might they go?|to the lake|to the cinema|to the office
+@B2|A shared flat
+I wanted to mention the kitchen, if you do not mind.
+Is it the dishes again?
+Partly. It would help if we agreed to wash them the same day.
+Fair enough. I will do mine tonight, and we can see how it goes.
+? What rule is suggested?|wash dishes the same day|cook together|buy a dishwasher
+@B2|Job interview follow-up
+You mentioned that you had led a small team. What went wrong, if anything?
+We underestimated how long testing would take.
+And what did you change?
+We now set the test dates first and plan backwards from them.
+? What was underestimated?|testing time|the budget|the team size
+@A2|Calling a taxi|Вызываем такси|Такси шақыру
+Hello, I need a taxi to the railway station, please.
+Of course. Where are you now?
+I am at twenty-five Green Street, next to the pharmacy.
+The car will be there in ten minutes. Do you have big bags?
+Yes, two large suitcases.
+? How many big bags does the caller have?|two|one|ten
+@A2|At the post office|На почте|Поштада
+I would like to send this parcel to Almaty.
+What is inside?
+A warm scarf and some sweets for my grandmother.
+Please put it on the scales. It will arrive in three days.
+? Who is the parcel for?|the grandmother|a teacher|a friend
+@A2|Joining a gym|Записываемся в спортзал|Спорт залына жазылу
+Can I see the gym before I pay?
+Sure. We are open from seven to eleven.
+Is there a discount for students?
+Yes, students pay less if they come before four o'clock.
+? How can a student pay less?|by coming before four|by bringing a friend|by paying for a year
+@A2|A broken screen|Разбитый экран|Сынған экран
+I dropped my phone and the screen is broken.
+Let me see. We can change it today.
+How long will it take?
+About two hours. Please save your photos first.
+? What must the customer do first?|save the photos|buy a new phone|wait two days
+@A2|At the hairdresser|В парикмахерской|Шаштаразда
+I would like a haircut on Saturday, please.
+Saturday is full. How about Sunday at noon?
+Sunday is fine. How much is it?
+It is three thousand tenge with washing.
+? When is the appointment?|on Sunday at noon|on Saturday morning|on Monday evening
+@A2|My card does not work|Карта не работает|Картам жұмыс істемей тұр
+Excuse me, the cash machine did not give me my card back.
+Did you enter the wrong code?
+Yes, three times.
+Then the card is blocked. Show me your ID and we will make a new one.
+? Why is the card blocked?|The code was wrong three times.|The card is too old.|There is no money on it.
+@A2|At the vet|У ветеринара|Ветеринарда
+What is the problem with your cat?
+She has not eaten since yesterday and she sleeps all day.
+Has she drunk any water?
+Only a little.
+We will take her temperature and do a test.
+? What is wrong with the cat?|She is not eating.|She has hurt her leg.|She cannot sleep.
+@B1|No internet at home
+Good evening, our internet has been down since this morning.
+I am sorry to hear that. Have you tried restarting the router?
+Twice. The red light stays on.
+In that case the problem is probably on the line. A technician can come tomorrow between nine and twelve.
+Could it be later? I will be at college then.
+I can book two o'clock instead.
+? When will the technician come?|at two o'clock tomorrow|this evening|tomorrow before nine
+@B1|Breakdown on the road
+Roadside assistance, how can I help?
+My car has stopped on the highway and it will not start.
+Are you somewhere safe?
+Yes, I am standing behind the barrier.
+Good. Can you see a kilometre sign?
+It says one hundred and forty.
+Stay there. A truck will reach you in about half an hour.
+? What helps the operator find the caller?|a kilometre sign|the colour of the car|a photo of the engine
+@B1|A group project
+We have to present on Friday and the slides are still empty.
+I thought you were preparing them.
+I said I would check them, not make them.
+All right, let us not argue. If I write the text tonight, can you add the charts tomorrow?
+Deal. Send it to me before ten.
+? What will the second speaker do tonight?|write the text|make the charts|cancel the presentation
+@B1|Renting a market stall
+I am interested in the stall near the entrance.
+That one is the most expensive, because everyone passes it.
+Would the price be lower if I took it for six months?
+I could reduce it by ten percent, but you would have to pay two months in advance.
+Let me think about it until Monday.
+? What is the condition for the discount?|paying two months in advance|selling only food|starting on Monday
+@B1|Planning a budget
+I never know where my money goes.
+Do you write down what you spend?
+Only the big things.
+The small ones are usually the problem. Try recording everything for one month.
+And then what?
+Then you decide what you would really miss if you stopped paying for it.
+? What advice is given first?|record every expense for a month|open a second account|stop buying anything
+@B1|At passport control
+What is the purpose of your visit?
+I am attending a three-day conference.
+Do you have an invitation?
+Yes, here it is, together with my return ticket.
+Where will you be staying?
+At a hotel near the conference centre.
+? Why is the traveller visiting?|for a conference|for a holiday|to look for work
+@B1|Talking to a mechanic
+The brakes make a strange noise when I slow down.
+How long has it been doing that?
+About a week, but only in the mornings.
+It may just be moisture, but I would not ignore it. Leave the car with me and I will call you before I change anything.
+? What does the mechanic promise?|to call before changing anything|to repair it for free|to finish within an hour
+@A1|A bus ticket|Билет на автобус|Автобус билеті
+One ticket to the centre, please.
+That is two hundred tenge.
+When is the next bus?
+It comes in five minutes.
+? When does the next bus come?|in five minutes|in one hour|tomorrow
+@A1|Where is my key|Где мой ключ|Кілтім қайда
+Mum, I cannot find my key.
+Is it in your bag?
+No, it is not.
+Look, it is on the chair.
+? Where is the key?|on the chair|in the bag|under the bed
+@A1|Ordering a pizza|Заказываем пиццу|Пиццаға тапсырыс беру
+Hello, I want a big pizza with cheese.
+Anything to drink?
+Yes, two bottles of water.
+Your address, please.
+Flat eight, ten Lake Street.
+? How many bottles of water?|two|eight|ten
+@A1|At the hotel|В гостинице|Қонақүйде
+Good evening. I have a reservation for tonight.
+What is your name, please?
+My name is Sara Kim.
+You are in room fifteen, on the second floor.
+? Which room does Sara have?|fifteen|five|fifty
+@A1|What time is it|Который час|Сағат неше болды
+Excuse me, what time is it?
+It is half past three.
+Oh no, I am late for my lesson.
+Run! The school is near.
+? Why is the person worried?|They are late for a lesson.|They are hungry.|They are lost.
+@A1|A new neighbour|Новый сосед|Жаңа көрші
+Hello, I am your new neighbour. My name is Bekzat.
+Nice to meet you. I am Olga.
+Do you have a ladder?
+Yes, you can take it today.
+? What does Bekzat need?|a ladder|a car|some bread
+@A1|At the library|В библиотеке|Кітапханада
+Can I take this book home?
+Yes. Do you have a card?
+No, I do not.
+It is free. Write your name here.
+? How much is the library card?|It is free.|one hundred tenge|It is very expensive.
+@A1|Lunch at college|Обед в колледже|Колледждегі түскі ас
+What are you eating?
+Rice with chicken. It is very good.
+I only have an apple today.
+Take some of my rice. I have too much.
+? What does the first person have?|an apple|rice with chicken|nothing to eat
+@A1|A walk with a dog|Прогулка с собакой|Итпен серуен
+Is this your dog?
+Yes, her name is Lada.
+How old is she?
+She is only six months old.
+? How old is the dog?|six months|six years|two months
+@B2|A deadline with a client
+We were hoping to see the finished site by Monday.
+I understand, but the photographs only reached us yesterday.
+Our launch is already announced.
+In that case I suggest we publish the main pages on Monday and add the gallery by Thursday.
+Would that cost extra?
+No, provided the text does not change again.
+? Under what condition is there no extra cost?|if the text stays the same|if the launch is cancelled|if the gallery is removed
+@B2|Remote or office
+I honestly get twice as much done at home.
+I do not doubt it, but the new people barely know whom to ask.
+So you would make everyone come in because of them?
+Not every day. Two fixed days would be enough, as long as we all pick the same ones.
+I could live with that.
+? What is the second speaker mainly concerned about?|helping new colleagues|the cost of the office|how much work is done at home
+@B2|After a rejection
+Thank you for taking my call. I was hoping to hear why I was not chosen.
+It was close. Your technical answers were strong.
+Where did I fall short, then?
+You described what your team did, but we could not tell what you had done yourself.
+That is useful. Would it be all right to apply again in spring?
+We would be glad if you did.
+? What was the weakness in the interview?|Their own contribution was unclear.|The technical answers were poor.|They arrived late.
+@B2|The neighbour upstairs
+I am sorry to bother you, but the drilling started before seven this morning.
+Did it? The builders told me they would begin at nine.
+I work late, so that is rather difficult for me.
+Of course. I will speak to them today and ask them to leave the noisy work until after ten.
+? What will the neighbour do?|ask the builders to start noisy work later|stop the renovation|move the other person
+@B2|An insurance claim
+I am calling about water damage in my kitchen.
+When did you first notice it?
+On Sunday night, though it may have been leaking before that.
+Please take photographs before anything is repaired, and keep the plumber's invoice.
+What if I have already thrown away the damaged shelf?
+Then describe it as precisely as you can.
+? What should the caller do before the repair?|photograph the damage|throw everything away|pay the insurance company
+@B2|Choosing a supplier
+The second offer is clearly cheaper.
+On paper, yes. Have you seen their delivery terms?
+Three to six weeks.
+Exactly. If we run out in December, the saving will not matter much.
+We could order from them for stock and keep the current firm for urgent items.
+Now that is worth considering.
+? What compromise is suggested?|using both suppliers for different needs|choosing only the cheaper one|delaying all orders until December
+@B2|Lending money to a friend
+Could you lend me some money until the end of the month?
+How much are we talking about?
+Fifty thousand. My laptop died and I need it for work.
+I can manage thirty, and I would like us to write down when you will pay it back.
+That is fair. I would rather do it that way too.
+? What does the second speaker offer?|a smaller sum with a written date|the full amount with no conditions|a different laptop
+@B2|A gap on the CV
+I see there is almost a year without a job here.
+Yes. I was looking after a relative for most of it.
+Did you manage to keep your skills up?
+I took two short courses and did some bookkeeping for a neighbour's shop.
+Could you tell me more about the bookkeeping?
+? How did the candidate keep their skills?|courses and some bookkeeping|a full-time job abroad|they did nothing at all
+@B2|Feedback on a draft
+Well, what did you think? Be honest.
+The argument is good, but it does not appear until the third page.
+I wanted to give the background first.
+I see why, though a busy reader may give up before reaching your point.
+So lead with the conclusion and cut the history?
+Shorten it rather than cut it.
+? What is the main advice?|state the point earlier|remove all the background|write a longer introduction

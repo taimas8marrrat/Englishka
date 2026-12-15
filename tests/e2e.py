@@ -1,0 +1,176 @@
+"""Browser test: onboarding, every screen, offline mode. Run: python3 -I tests/e2e.py <app_dir>"""
+import sys, subprocess, time, json
+from playwright.sync_api import sync_playwright
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', sys.argv[1]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1); errors = []
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch(args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream']); ctx = b.new_context(viewport={'width':390,'height':844}, permissions=['microphone']); pg = ctx.new_page()
+        pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('console', lambda m: m.type=='error' and errors.append(m.text))
+        pg.on('dialog', lambda d: d.accept())
+        act = lambda a, arg=None: pg.locator(f'[data-action="{a}"]' + (f'[data-arg="{arg}"]' if arg is not None else '')).first.click()
+        ctx.add_init_script("""window.webkitSpeechRecognition = window.SpeechRecognition = class {
+            start(){ setTimeout(()=>{ this.onstart(); const t=(document.getElementById('target')||{}).textContent||'hello';
+              const r=[{transcript:t}]; r.isFinal=true; this.onresult({resultIndex:0,results:[r]}); this.onend(); },50) }
+            stop(){} abort(){} };""")
+        home = lambda n: (act('nav','today'), None if n=='today' else (act('nav', n) if n in ('library','words','speak','me','more','skills','settings') else ((act('nav','more'), act('nav', n)) if n=='course' else (act('nav','library'), act('nav', n)))))
+        course = lambda: home('course')
+        pg.goto('http://localhost:8765/'); act('lang','ru'); act('test')
+        for _ in range(12): act('skip')
+        act('listenSkip')
+        assert 'A1' in pg.inner_text('#app'); act('toPlan'); act('begin'); pg.screenshot(path='/tmp/today.png')
+        pg.evaluate('navigator.serviceWorker.ready'); time.sleep(1)
+        ctx.set_offline(True); srv.terminate(); srv.wait(); pg.reload(); pg.wait_for_selector('[data-testid="nav-library"]')
+        course(); act('lesson','A1-be'); pg.screenshot(path='/tmp/lesson.png'); act('quizLesson')
+        lessons = pg.evaluate("fetch('data/lessons.json').then(r=>r.json())"); L = lessons[0]
+        answers = {q['q']:q['a'] for q in L['quiz']}
+        for i in range(11):
+            if pg.locator('.question').count() and not pg.locator('input[name=v]').count():
+                q = pg.inner_text('.question'); pg.get_by_role('button', name=answers[q], exact=True).click()
+            elif pg.locator('[data-action="checkBuild"]').count():
+                hint = pg.inner_text('.card .muted'); s = next(e['en'] for e in L['examples'] if e['ru']==hint)
+                for w in s.split(' '): pg.locator('[data-action="word"]').filter(has_text=w).first.click() if False else pg.locator('[data-action="word"]').get_by_text(w, exact=True).first.click()
+                act('checkBuild')
+            elif 'Переведи' in pg.inner_text('#app'):
+                h = pg.inner_text('.question'); pg.fill('input[name=v]', next(e['en'] for e in L['examples'] if e['ru']==h)); pg.locator('form .btn').click()
+            else:
+                pg.fill('input[name=v]', 'wrong'); pg.locator('form .btn').click()
+            act('advance')
+        assert '82%' in pg.inner_text('h1'), pg.inner_text('h1')
+        act('nav','today'); assert pg.locator('.is-done').count()==1
+        act('nav','words')
+        if pg.locator('[data-action="wpick"]').count(): act('wpick','0')
+        else: pg.fill('.wstage input[name=v]','x'); pg.locator('.wstage form .btn').click()
+        pg.screenshot(path='/tmp/word.png'); pg.locator('[data-action="grade"]').first.click()
+        act('nav','speak'); act('showAll'); act('text','T1'); act('textQuiz')
+        for _ in range(3): act('pick','0'); act('advance')
+        act('nav','speak'); act('showAll'); act('dialog','D1'); act('dialogQuiz'); act('pick','0'); act('advance'); act('nav','speak'); act('task','A1-be'); act('rec'); time.sleep(1); act('rec'); pg.wait_for_selector('audio')
+        # speaking studio: saved recordings, recognition, offline notice
+        assert pg.locator('.offline').count()==1
+        act('nav','speak'); act('nav','lab'); pg.wait_for_selector('#recList audio')
+        act('rec'); time.sleep(11); act('rec'); pg.wait_for_function("document.querySelectorAll('#recList audio').length==2")
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).days[Core.dayStr()].done.speak")
+        act('recoPhrase'); pg.wait_for_function("document.getElementById('heard').textContent.includes('10 / 10')")
+        pg.screenshot(path='/tmp/lab.png', full_page=True)
+        act('delRec'); pg.wait_for_function("document.querySelectorAll('#recList audio').length==1")
+        # translation switch in the speaking studio
+        home('speak'); act('nav','lab'); assert pg.locator('.tr').count()==0
+        pg.check('input[data-toggle="showTr"]'); assert pg.locator('.tr').count()>=10
+        pg.uncheck('input[data-toggle="showTr"]'); assert pg.locator('.tr').count()==0
+        # teacher review feeds the metrics
+        home('teacher'); pg.fill('input[name=who]','Aigerim <i>')
+        for k in ('speaking','pronunciation','grammar','writing'): pg.select_option(f'select[name={k}]','8')
+        pg.select_option('select[name=level]','B2'); pg.locator('form .btn').click(); assert 'Aigerim <i>' in pg.inner_text('#app')
+        home('skills'); txt = pg.inner_text('#app'); assert '8 / 10' in txt and '5.5–6.5' in txt
+        # progress card as a picture
+        home('share'); pg.wait_for_selector('img.progressCard')
+        with pg.expect_download() as dl: act('saveCard')
+        dl.value.save_as('/tmp/progress.png')
+        # saves made before this version are kept
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);delete s.reviews;delete s.showTr;localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        pg.wait_for_selector('[data-testid="nav-today"]')
+        # time setting changes the plan
+        count = lambda: (home('today'), pg.locator('.steps li').count())[1]
+        home('settings'); act('minutes','15'); assert count()==3
+        home('settings'); act('minutes','180'); assert count()==6
+        home('settings'); act('minutes','60'); assert count()==4; pg.screenshot(path='/tmp/today.png', full_page=True)
+        act('startStep'); assert pg.locator('h1').count()==1
+        # old saves measured in hours are kept
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);delete s.minutes;s.hours=2;localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        pg.wait_for_selector('[data-testid="nav-today"]'); assert '2 ' in pg.inner_text('#app .muted')
+        home('library'); pg.screenshot(path='/tmp/library.png', full_page=True); act('shelf','A'); assert pg.locator('[data-action="lesson"]').count()==17
+        home('library'); act('pack','shop'); assert pg.locator('[data-action="say"]').count()==30; pg.screenshot(path='/tmp/pack.png')
+        home('skills'); act('sim','120'); act('months','3'); assert 'IELTS' in pg.inner_text('#app'); pg.screenshot(path='/tmp/skills.png', full_page=True)
+        home('settings'); pg.screenshot(path='/tmp/me.png', full_page=True); act('lang','kk'); assert 'Баптау' in pg.inner_text('h1')
+        # B1 learner sees only English
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';s.known='A2';localStorage['englishka-v1']=JSON.stringify(s)})()")
+        pg.reload(); pg.wait_for_selector('[data-testid="nav-today"]')
+        import re
+        for n in ('today','library','words','speak','me'):
+            act('nav',n); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), (n, txt[:300])
+        act('nav','today'); act('nav','settings'); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), txt[:300]
+        # every lesson and text opens, then pass the A1 level test and move to A2
+        ids = [l['id'] for l in lessons]
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='C2';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        for i in ids: course(); act('lesson', i); assert pg.locator('[data-action="quizLesson"]').count()==1, i
+        for n in range(1,37): act('nav','speak'); act('showAll'); act('text', f'T{n}'); assert pg.inner_text('h1')
+        pg.evaluate("""ids=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='A1';s.from='A1';s.known='zero';s.ui='ru';
+          ids.filter(i=>i.startsWith('A1')).forEach(i=>s.lessons[i]={score:100,passed:true});localStorage['englishka-v1']=JSON.stringify(s)}""", ids)
+        pg.reload(); course(); act('final','A1')
+        all_q = {q['q']:q['a'] for l in lessons for q in l['quiz']}
+        for _ in range(25): pg.get_by_role('button', name=all_q[pg.inner_text('.question')], exact=True).click(); act('advance')
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).level")=='A2'
+        # the day card opens by itself after the last step, in every mode
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.days={};localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        home('settings'); act('tone','rude'); assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).tone")=='rude'
+        home('today')
+        for _ in range(8):
+            if pg.locator('[data-action="done"]').count()==0: break
+            pg.locator('[data-action="done"]').click()
+        pg.wait_for_selector('#cardBox img'); assert pg.locator('[data-action="saveCard"]').count()==1
+        pg.screenshot(path='/tmp/day.png', full_page=True)
+        pg.locator('#cardBox img').screenshot(path='/tmp/daycard.png')
+        home('today'); assert pg.locator('[data-action="nav"][data-arg="day"]').count()==1
+        act('toneNext'); assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).tone")=='normal'
+        # a finished test lists every mistake with the right answer
+        home('settings'); act('test')
+        for _ in range(12): act('skip')
+        act('listenSkip')
+        assert pg.locator('.miss').count()==12; pg.locator('summary', has_text='(12)').click(); pg.screenshot(path='/tmp/result.png', full_page=True)
+        course(); pg.screenshot(path='/tmp/course.png')
+        # resources: add, reject a script link, keep after reload, delete
+        home('res')
+        pg.locator('details').last.evaluate('d=>d.open=true'); pg.fill('input[name=title]','My channel'); pg.fill('input[name=url]','youtube.com/@x'); pg.locator('form .btn').click()
+        assert pg.locator('a[href="https://youtube.com/@x"]').count()==1
+        pg.locator('details').last.evaluate('d=>d.open=true'); pg.fill('input[name=title]','bad'); pg.fill('input[name=url]','javascript:alert(1)'); pg.locator('form .btn').click()
+        pg.reload(); home('res'); pg.locator('details').last.evaluate('d=>d.open=true'); assert pg.locator('[data-action="delRes"]').count()==1
+        assert pg.locator('a[href^="javascript"]').count()==0; pg.screenshot(path='/tmp/res.png'); act('delRes')
+        pg.locator('details').last.evaluate('d=>d.open=true'); assert pg.locator('[data-action="delRes"]').count()==0
+        # tests: word test, weekly check, retake does not lower the level
+        for kind in ('vocab','weekly'):
+            home('tests'); act(kind)
+            while pg.locator('[data-action="pick"]').count(): act('pick','0'); act('advance')
+            assert '%' in pg.inner_text('h1')
+        home('tests'); act('test')
+        for _ in range(12): act('skip')
+        act('listenSkip')
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).level")=='A2'
+        # a retake can lower the level, but only when the learner says so
+        act('setLevel','A1'); assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).level")=='A1'
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        home('tests'); act('test')
+        for _ in range(12): act('skip')
+        act('listenSkip')
+        assert pg.locator('[data-action="setLevel"][data-arg="A1"]').count()>=1; pg.locator('[data-action="setLevel"].huge').click()
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).level")=='A1'
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='A2';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        pg.screenshot(path='/tmp/tests.png', full_page=True)
+        home('core'); pg.locator('summary').first.click(); pg.screenshot(path='/tmp/core.png')
+        act('nav','me'); pg.screenshot(path='/tmp/me.png', full_page=True)
+        act('nav','today'); pg.screenshot(path='/tmp/today.png')
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        for n in ('core','tests','res'):
+            home(n); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', txt), (n, txt[:300])
+        # upper levels and the new practice screens
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='C1';s.from='C1';s.known='B2';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        xp = lambda: pg.evaluate("JSON.parse(localStorage['englishka-v1']).xp")
+        for n in ('library','more','skills','teacher','share','cards','writing','talk','challenges','awards'):
+            home(n); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', txt), (n, txt[:300])
+        home('cards'); before = xp(); act('reveal'); pg.screenshot(path='/tmp/card.png'); act('gradeF','1'); assert xp() > before
+        home('writing'); pg.fill('textarea[name=text]', 'i think he dont care. ' * 3); pg.locator('form .btn').click()
+        assert pg.locator('[data-action="copyAi"]').count()==1 and 'capital' in pg.inner_text('#app'); pg.screenshot(path='/tmp/writing.png', full_page=True)
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).writings.length")==0
+        pg.fill('textarea[name=text]', ' '.join(['Practice helps because it builds memory.']*40)); pg.locator('form .btn').click()
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).writings.length")==1
+        home('talk'); act('timer','60'); time.sleep(1.5); assert pg.inner_text('#clock') in ('0:59','0:58'); act('nextQ'); pg.screenshot(path='/tmp/talk.png', full_page=True)
+        home('challenges'); before = xp(); act('habit','phone'); act('taskDone','mirror'); assert xp()==before+40
+        home('awards'); pg.fill('textarea[name=why]', 'Remote job <b>x</b>'); pg.locator('form .btn').click()
+        assert 'Remote job <b>x</b>' in pg.inner_text('#app'); pg.screenshot(path='/tmp/today.png', full_page=True)
+        home('awards'); pg.screenshot(path='/tmp/awards.png', full_page=True)
+        pg.set_viewport_size({'width':320,'height':700})
+        for n in ('today','library','more','skills','teacher','share','core','tests','res','cards','writing','talk','challenges','awards'):
+            home(n)
+            ws = pg.evaluate("document.documentElement.scrollWidth"); assert ws<=320, (n, ws)
+        b.close()
+finally: srv.terminate()
+print('errors:', errors); print('E2E OK' if not errors else 'E2E FAIL')

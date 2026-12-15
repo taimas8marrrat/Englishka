@@ -1,0 +1,14 @@
+@speaking23|IELTS Speaking Part 2 and Part 3 language
+E: Part 2: use the one minute to note key words, not sentences. Structure the long turn: introduction (what, when, where), details (who, what happened), feelings and why it matters. Keep going with because, so, which meant that. Part 3: answer, give a reason, add an example. Speculate with I would imagine that, it might well be that. Compare time with In the past people used to ... whereas nowadays. Buy time with Well, let me think.
+x: I would like to talk about a teacher who changed the way I think about maths.
+x: It happened about three years ago, when I was preparing for my final exams.
+x: What made it special was that nobody expected me to succeed, which meant that every small step felt important.
+x: I would imagine that most people will work from home within a decade, although it might well depend on the industry.
+x: That is a tricky question, but I would say that it depends on the family.
+q: If you run out of things to say in Part 2, it is best to ___.|add details, feelings and reasons|stop and wait for the examiner|repeat the first sentence
+q: Which is the best way to extend a Part 3 answer?|Yes, mainly because it saves time. For example, ...|Yes.|Yes, I think yes.
+q: Which sentence speculates about the future?|I would imagine that cities will become greener.|I have been to a green city.|Cities were green in the past.
+q: In the past, people ___ letters, whereas nowadays they send messages.|used to write|use to write|were used to write
+q: In the preparation minute you should write ___.|key words|full sentences|the whole answer
+q: Which phrase buys thinking time naturally?|Well, let me think for a moment.|Um, um, um.|I do not know.
+s: Give a two-minute talk about a person who influenced you, then answer two Part 3 questions.

@@ -9,7 +9,7 @@ window.Speech = (() => {
   const FEM = /(samantha|\bava\b|allison|karen|susan|moira|tessa|fiona|kate|serena|victoria|zira|hazel|jenny|aria|emma|libby|sonia|female|nicky|joana|catherine|siri.*female|martha|stephanie|amy|joanna|salli|kimberly)/i;
   const MAL = /(daniel|\balex\b|oliver|thomas|arthur|rishi|david|\bmark\b|guy|ryan|aaron|gordon|male|fred|lee|george|brian|matthew|justin|joey|russell|james|ryan|eric)/i;
   // each character: wanted gender, pitch, speed multiplier (honest: only pitch and speed change, the timbre is the phone's)
-  const STYLES = { clear: { g: 'f', pitch: .92, rate: 1 }, deepman: { g: 'm', pitch: .78, rate: 1 }, santa: { g: 'm', pitch: .5, rate: .88 }, fawn: { g: 'f', pitch: 1.75, rate: 1.04 }, uk: { g: 'f', pitch: .95, rate: 1, lang: 'en-GB' }, us: { g: 'm', pitch: .95, rate: 1, lang: 'en-US' } };
+  const STYLES = { clear: { g: 'f', pitch: 1, rate: 1 }, deepman: { g: 'm', pitch: .92, rate: 1 }, santa: { g: 'm', pitch: .8, rate: .9 }, fawn: { g: 'f', pitch: 1.2, rate: 1.03 }, uk: { g: 'f', pitch: 1, rate: 1, lang: 'en-GB' }, us: { g: 'm', pitch: 1, rate: 1, lang: 'en-US' } };
   const gender = v => (MAL.test(v.name || '') && !/female/i.test(v.name || '')) ? 'm' : FEM.test(v.name || '') ? 'f' : '?';
   const rank = v => { const i = CLEAR.findIndex(r => r.test(v.name || '')); return i < 0 ? CLEAR.length : i; };
   const tag = v => String(v.lang).replace('_', '-').toLowerCase();
@@ -33,7 +33,25 @@ window.Speech = (() => {
   const onVoices = fn => { changed = fn; };
   const current = () => { pick(); return voice?.voiceURI; };
   pick(); if (synth) synth.onvoiceschanged = () => { pick(); changed(); };
+  // optional real recordings: app/audio/<id>.mp3, listed in data/audio.json; the phone voice is the fallback
+  let clips = new Set(), clip = null;
+  const clipId = text => {
+    let a = 0x811c9dc5, b = 0x1b873593; const t = String(text).trim();
+    for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b + c, 2246822519) >>> 0; b ^= b >>> 13; }
+    return a.toString(16).padStart(8, '0') + b.toString(16).padStart(8, '0');
+  };
+  const setClips = list => { clips = new Set(list || []); };
+  function playClip(text, rate) {
+    const id = clipId(text);
+    if (!clips.has(id)) return false;
+    if (clip) { clip.pause(); clip = null; }
+    const a = clip = new Audio(`audio/${id}.mp3`);
+    a.playbackRate = Math.min(2, Math.max(.5, rate)); a.preservesPitch = true; a.mozPreservesPitch = true; a.webkitPreservesPitch = true;
+    a.play().catch(() => { clips.delete(id); if (synth && clip === a) { clip = null; const u = new SpeechSynthesisUtterance(text); if (voice) u.voice = voice; u.lang = voice ? voice.lang : 'en-US'; u.rate = rate; synth.speak(u); } });
+    return true;
+  }
   function say(text, rate = 1) {
+    if (playClip(text, rate)) return true;
     if (!synth) return false;
     pick(); synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
@@ -98,9 +116,10 @@ window.Speech = (() => {
   }
   function halt() {
     if (synth) synth.cancel();
+    if (clip) { clip.pause(); clip = null; }
     clearTimeout(watchdog);
     if (reco) { reco.onend = reco.onerror = reco.onresult = null; reco.abort(); reco = null; }
     if (rec && rec.state === 'recording') { rec.cancelMeter(); rec.onstop = null; rec.stream.getTracks().forEach(t => t.stop()); rec.stop(); }
   }
-  return { say, setStyle, styles, voices, prefer, current, onVoices, toggle, halt, recognise, canRecognise };
+  return { say, setClips, clipId, setStyle, styles, voices, prefer, current, onVoices, toggle, halt, recognise, canRecognise };
 })();

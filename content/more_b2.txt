@@ -1,0 +1,70 @@
+@task2|IELTS Writing Task 2: essay structure
+E: Write at least 250 words in four paragraphs. Introduction: paraphrase the question and give your position. Body 1 and Body 2: one main idea each, built with PEEL (Point, Explanation, Example, Link). Conclusion: restate your position, add no new ideas. Answer every part of the question.
+x: Intro: It is sometimes argued that university education should be free for everyone. I partly agree, as free places would widen access, but a fully free system is hard to fund.
+x: Point: One key reason why free education is beneficial is that it removes financial barriers.
+x: Explanation and example: Talented students from poorer families may otherwise give up their studies. For instance, in Germany, where fees are low, a far wider range of families send children to university.
+x: Link: Therefore, reducing costs would help the whole economy, not only individual students.
+x: Conclusion: In conclusion, although funding remains a challenge, I believe that low fees offer the fairest way to widen access to higher education.
+q: In an opinion essay, where should your position appear clearly?|In the introduction and again in the conclusion|Only in the conclusion|Only in the first body paragraph
+q: PEEL stands for Point, Explanation, Example and ___.|Link|List|Limit
+q: Which opening best paraphrases: Some people believe that university education should be free?|It is argued by some that higher education ought to cost students nothing.|Some people believe that university education should be free.|University education is a topic that everybody likes.
+q: Which sentence is best for a conclusion?|In conclusion, although there are drawbacks, I believe the advantages outweigh them.|In conclusion, another important reason is the cost of books.|In conclusion, I will now talk about transport.
+q: Which topic sentence is the strongest?|One key reason why remote work is beneficial is that it saves commuters time.|Remote work is good.|I will write about remote work now.
+q: In PEEL, what does the Example do?|It supports the explanation with specific evidence.|It repeats the point.|It introduces a new topic.
+s: Plan an essay on a topic of your choice: write your position and two PEEL paragraphs.
+@task1|IELTS Writing Task 1: data and letters
+E: Academic Task 1 needs 150 words in 20 minutes: paraphrase the title, write an overview of the main trends without numbers, then two detail paragraphs with grouped data. Trend language: rise, grow, fall, decline, fluctuate, remain stable, peak at, plummet; steadily, sharply, slightly. Comparison: twice as high as, the second-highest, whereas. General Task 1 letters: Dear Sir or Madam ... Yours faithfully (formal); Dear Mr Brown ... Yours sincerely (semi-formal); Hi Anna ... Best wishes (informal).
+x: The line graph shows how car ownership changed in three countries between 2000 and 2020.
+x: Overall, car ownership rose steadily in all three countries, while bus use fell.
+x: Exports climbed sharply from 20 to 50 million tonnes and peaked at 80 million in 2015.
+x: Spending on food was twice as high as spending on travel, whereas housing was the second-largest item.
+x: Dear Sir or Madam, I am writing to complain about a faulty laptop that I bought from your shop last week.
+q: Sales ___ from 20 to 50 million between 2010 and 2020.|rose|rised|raised
+q: Which sentence is an overview?|Overall, car ownership rose steadily, while bus use fell.|In 2010, 40 per cent of people owned a car.|The chart shows car ownership in Kazakhstan.
+q: Which closing is correct when you do not know the name of the reader?|Yours faithfully|Yours sincerely|Best wishes
+q: Exports peaked ___ 80 tonnes in 2015.|at|in|to
+q: Spending on food was ___ spending on travel.|twice as high as|twice higher than|two times more high as
+q: Which opening suits a letter to a friend?|Hi Anna, thanks for your email.|Dear Sir or Madam, I am writing to enquire about|To whom it may concern, I am writing to inform you
+s: Describe a simple graph in four sentences: introduction, overview and two details.
+@cohesion|Cohesion and paragraphing
+E: Choose linkers by function: addition (in addition, furthermore), contrast (however, whereas, nevertheless), cause (because of, owing to), result (consequently, as a result), example (for instance). However starts a new sentence and is followed by a comma. Use reference words (this, such, these, the former, the latter) and pronouns instead of repeating nouns. Avoid starting every sentence with Firstly, Secondly, Moreover. Give each paragraph one central idea.
+x: Public transport is cheap. However, it is often crowded.
+x: Cars are convenient, whereas buses are cheaper.
+x: Many cities have built cycle lanes. This has reduced traffic in the centre.
+x: Prices rose sharply. As a result, fewer people bought new cars.
+x: Both cars and trains pollute, but the former does so far more.
+q: Prices have risen. ___, wages have stayed the same.|However|Moreover|Therefore
+q: ___ the heavy rain, the match went ahead.|Despite|Although|However
+q: Many young people leave villages. ___ trend causes labour shortages.|This|These|There
+q: Which sentence uses however correctly?|It was expensive. However, we bought it.|It was expensive however we bought it.|It was expensive, however we bought it.
+q: The factory closed. ___, hundreds of people lost their jobs.|As a result|Despite this|In contrast
+q: Which pair avoids repetition best?|Cars are popular. They are also expensive.|Cars are popular. Cars are also expensive.|Cars are popular and cars are also expensive and cars pollute.
+s: Write a paragraph of five sentences with four different linkers and one reference word.
+@cautious|Hedging and cautious language
+E: Academic writing avoids absolute claims. Use modals (may, might, could), verbs (tend to, appear to, suggest), adverbs (generally, probably, often), quantifiers (some, many, a majority of) and phrases (it is likely that, to some extent). Avoid always, never, all, everyone, prove and obviously unless you can prove it.
+x: Children who read often tend to perform better at school.
+x: This may be due to higher family incomes.
+x: The evidence suggests that sleep affects memory.
+x: It is likely that prices will continue to rise.
+x: In many cases, older workers are more reliable.
+q: Social media ___ cause anxiety in some teenagers.|may|always|must
+q: Which sentence is more suitable for academic writing?|Technology tends to make people less active.|Technology makes everybody lazy.|Technology is the only reason people are lazy.
+q: Research ___ that exercise improves mood.|suggests|proves|promises
+q: Young people are ___ more open to change.|generally|always|totally
+q: ___ that the new law will reduce crime.|It is likely|It is certain|It will be
+q: Which sentence is the most cautious?|Many people prefer online shopping.|All people prefer online shopping.|Everyone prefers online shopping.
+s: Rewrite three strong claims about technology or education in a cautious way.
+@complexband7|Complex sentences for Band 7
+E: Band 7 needs a good mix of simple and complex sentences with few errors. Relative clauses: who, which, whose; add commas for extra information (Kazakhstan, which is large, ...). Concession: although + clause, despite + noun or -ing; never although ... but. Conditionals: If + present, will; If + past, would; unless; provided that. Check commas and tenses.
+x: People who live in cities often have better access to healthcare.
+x: Online shopping, which has grown rapidly, threatens small shops.
+x: Although public transport is cheaper, many people still prefer cars.
+x: Despite living in a large city, she rarely uses public transport.
+x: If governments invested more in rail, fewer people would drive.
+q: The man ___ car was stolen called the police.|whose|who|which
+q: Kazakhstan, ___ is the ninth-largest country in the world, has a small population.|which|that|what
+q: ___ the high cost, many families pay for private tuition.|Despite|Although|However
+q: Although the course was expensive, ___.|it was worth it|but it was worth it|however it was worth it
+q: If more people ___ public transport, roads would be less crowded.|used|use|would use
+q: You will not pass ___ you study harder.|unless|if|even if
+s: Write three sentences about education: one with a relative clause, one with concession and one with a conditional.

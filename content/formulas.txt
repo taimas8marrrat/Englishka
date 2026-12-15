@@ -1,0 +1,94 @@
+A1-be=I am / he, she, it is / you, we, they are
+A1-pronouns=my, your, his, her, its, our, their + noun
+A1-articles=a + consonant sound, an + vowel sound, the = known thing
+A1-plurals=noun + s / es; this, that = 1; these, those = 2+
+A1-havegot=I, you, we, they have / he, she, it has
+A1-thereis=There is + singular / There are + plural
+A1-present=S + V(s); don't, doesn't + V; Do, Does + S + V?
+A1-frequency=S + always + V; S + be + always
+A1-can=S + can / can't + V
+A1-imperative=V! / Don't + V!
+A1-prepositions=at + time, on + day, in + month, year
+A1-continuous=am, is, are + V-ing
+A1-was=I, he, she, it was / you, we, they were
+A1-pastsimple=S + V2 / V-ed; didn't + V; Did + S + V?
+A1-questions=Wh- + do/does/did + S + V? / Wh- + be + S?
+A1-likes=like + V-ing; would like + to V
+A2-pscont=habit: V(s) / now: am, is, are + V-ing
+A2-pastcont=was, were + V-ing + when + V2
+A2-perfect=have, has + V3
+A2-forsince=have, has + V3 + for (period) / since (start)
+A2-goingto=be going to + V (plan) / will + V (decision)
+A2-comparative=adj-er than / more adj than / as adj as
+A2-superlative=the adj-est / the most adj
+A2-countable=many + plural / much + uncountable
+A2-should=should / shouldn't + V
+A2-haveto=have to, must + V / don't have to = no need
+A2-infinitive=want + to V / enjoy + V-ing
+A2-conditional1=If + V(s), will + V
+A2-relative=who (people), which (things), where (places)
+A2-passive1=be + V3
+A2-usedto=used to + V
+A2-toomuch=too + adj / adj + enough / enough + noun
+A2-someany=some (+), any (?, -), no = not any
+A2-polite=Could you + V? / Can I have ...? / I would like ...
+A2-timeclauses=will + V when + V(s)
+A2-adverbs=adj + ly; good = well
+B1-perfsimple=have + V3 (link to now) / V2 (finished time)
+B1-perfcont=have, has been + V-ing
+B1-pastperfect=had + V3 (earlier past)
+B1-future=will / going to / am V-ing / V(s) timetable
+B1-cond2=If + V2, would + V
+B1-cond3=If + had V3, would have V3
+B1-passive=be (tense) + V3 (+ by)
+B1-reported=said that + tense one step back
+B1-modals2=must = sure, might = possible, can't = impossible
+B1-gerund=stop V-ing (quit) / stop to V (pause to do)
+B1-linkers=although + clause / despite + noun, V-ing
+B1-relative2=noun, who / which / whose ..., verb
+B1-quantifiers=too + adj; adj + enough; so + adj; such a + noun
+B1-wishes=wish + V2 (now) / wish + had V3 (past)
+B1-phrasal=verb + particle = new meaning
+B1-indirect=Could you tell me + wh- + S + V?
+B1-tags=positive, negative tag? / negative, positive tag?
+B1-makedo=make a plan, do a task, take time, get a job
+B1-prefer=prefer A to B / would rather V than V
+B1-exclaim=so + adj / such a + adj + noun / What a + (adj) + noun!
+B2-mixedcond=If + had V3, would + V (now)
+B2-futureperf=will have V3 (by) / will be V-ing (at)
+B2-narrative=V2 + was V-ing + had V3 + had been V-ing
+B2-causative=have, get + object + V3
+B2-reportverbs=offer to V / suggest V-ing / warn sb to V
+B2-passivereport=It is said that ... / He is said to V
+B2-inversionintro=It is X that ... / What I need is ...
+B2-modalspast=should, could, must, might, can't + have V3
+B2-articlesadv=general: no article / specific: the
+B2-preposverbs=verb, adjective + fixed preposition
+B2-emphdo=However + adj + S + V, ...
+B2-phrasal2=V + particle (+ with)
+B2-comparadv=far, much, slightly + comparative / twice as ... as
+B2-relativeadv=whose / preposition + whom, which / what = the thing that
+B2-hypothetical=It is time, as if, suppose + V2
+B2-wordform=-tion, -ment, -ness / -ful, -less, -able / un-, dis-
+C1-inversion=Never / Not only + auxiliary + S + V
+C1-subjunctive=suggest, demand that + S + base V
+C1-participle=V-ing / V3 / Having V3, + main clause
+C1-hedging=S + tend to / appear to / is likely to + V
+C1-nominalisation=verb, adjective to noun
+C1-advpassive=need V-ing / being V3 / to have been V3
+C1-discourse=add, result, concede, contrast, restate
+C1-futurepast=was going to / about to / due to + V
+C1-ellipsis=So do I / Neither can I / I think so
+C1-emphatic=do + V; The more ..., the more ...
+C1-collocations=make a decision, do research, pay attention
+C1-registers=formal: obtain, enquire, require
+C2-cleftadv=So + adj + was + S + that ...
+C2-nuancemodal=might as well / needn't have V3 / may well
+C2-idioms=learn the whole phrase and its situation
+C2-rhetoric=repetition, three, question, contrast
+C2-precision=speaker implies, listener infers
+C2-irony=not + opposite = understatement
+C2-academic=claim, evidence, concession, conclusion
+C2-concise=one strong verb beats a long phrase
+C2-negotiation=I see your point; would you be open to ...?
+C2-mastery=meaning, structure, grammar, words, punctuation

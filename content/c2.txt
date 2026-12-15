@@ -1,0 +1,140 @@
+@cleftadv|Advanced focusing
+E: Fronting and pseudo-clefts control emphasis: Such was ..., So great was ..., What it comes down to is ...
+x: So great was the demand that the site crashed.
+x: Such was his anger that he left.
+x: What it comes down to is trust.
+x: Gone are the days of cheap flights.
+x: Try as I might, I could not remember.
+q: So loud ___ that nobody could speak.|was the music|the music was|did the music
+q: ___ was the shock that she sat down.|Such|So|Very
+q: Try ___ he might, he could not open it.|as|so|like
+q: ___ are the days when letters took weeks.|Gone|Went|Going
+q: Strange ___ it may seem, I enjoy exams.|though|despite|however
+q: What it all ___ down to is money.|comes|goes|falls
+s: Deliver a persuasive opening using three focusing structures.
+@nuancemodal|Nuance with modal verbs
+E: will for habits and annoyance, would for past habit, may well for likelihood, might as well for lack of a better option, needn't have for unnecessary action.
+x: He will leave the lights on.
+x: She may well be right.
+x: We might as well walk.
+x: You needn't have brought anything.
+x: I daresay it will improve.
+q: There is nothing on TV; we ___ go to bed.|might as well|would better|better to
+q: You ___ cooked; we had already eaten.|needn't have|mustn't have|couldn't have
+q: He ___ interrupting me, and it drives me mad.|will keep|has keep|is keep
+q: That ___ be true, but it changes nothing.|may well|ought|need
+q: As a child I ___ spend hours by the river.|would|will|was used
+q: You ___ have seen his face!|should|ought have|might to
+s: Describe someone's annoying and lovable habits with nuance.
+@idioms|Idioms in context
+E: Use idioms sparingly and exactly: a blessing in disguise, call it a day, on the fence, cut corners, the last straw.
+x: Losing that job was a blessing in disguise.
+x: It is late; let us call it a day.
+x: I am still on the fence about it.
+x: They cut corners to save money.
+x: His rude reply was the last straw.
+q: To stop working for the day: ___|call it a day|make it a night|close the day
+q: To be undecided: ___|be on the fence|be under the weather|be off the hook
+q: To do something cheaply and badly: ___|cut corners|cut edges|turn corners
+q: Something bad that turns out well: ___|a blessing in disguise|a mixed bag|a wolf in sheep's clothing
+q: The final problem after many: ___|the last straw|the last drop|the final nail
+q: To understand someone's hint: ___|read between the lines|read behind the lines|read the lines
+s: Tell a story that naturally includes three idioms.
+@rhetoric|Rhetorical devices
+E: Persuade with repetition, the rule of three, rhetorical questions and balanced contrast.
+x: We can learn, we can adapt, we can succeed.
+x: Who does not want a fair chance?
+x: It is not what you know but how you use it.
+x: Small steps, steady habits, lasting change.
+x: If not now, when?
+q: "Who would refuse that?" is a ___ question.|rhetorical|reported|tag
+q: Balanced contrast: "Ask not what your country can do for you; ask what ___ do for your country."|you can|you can to|can you
+q: The rule of three lists ___ items.|three|two|seven
+q: Repeating the start of each sentence creates ___.|emphasis|confusion only|a passive
+q: "It is not the fall ___ the rise that matters."|but|than|nor
+q: ___ only is it cheap, it is also fast.|Not|No|None
+s: Give a two-minute persuasive speech with three devices.
+@precision|Precise word choice
+E: Choose the exact word: imply vs infer, affect vs effect, fewer vs less, comprise vs compose.
+x: The tone implies that he is unhappy.
+x: From his tone I infer that he is unhappy.
+x: Sleep affects memory.
+x: The effect was immediate.
+x: The team comprises six people.
+q: The speaker ___ and the listener infers.|implies|infers|refers
+q: The new rule had a strong ___.|effect|affect|effective
+q: There are ___ mistakes than before.|fewer|less|lesser
+q: The committee ___ ten members.|comprises|composes|consists
+q: She gave me wise ___.|advice|advise|advises
+q: The news did not ___ him.|affect|effect|effects
+s: Explain the difference between three pairs of confusing words.
+@irony|Understatement and irony
+E: Understatement says less than you mean: not the best, not exactly, a bit of a problem. Tone carries the meaning.
+x: It was not the best day of my life.
+x: He is not exactly punctual.
+x: We have a bit of a problem.
+x: Well, that went smoothly.
+x: She is no stranger to hard work.
+q: "Not exactly cheap" means ___.|quite expensive|very cheap|free
+q: "She is no stranger to hard work" means she ___.|often works hard|avoids work|is new to work
+q: "Not bad at all" means ___.|pretty good|terrible|average at most
+q: "A bit of a disaster" is an example of ___.|understatement|hyperbole|a passive
+q: "I could eat a horse" is ___.|exaggeration|understatement|a promise
+q: "Well, that went smoothly" after a failure is ___.|irony|a compliment|a question
+s: Describe a bad day using only understatement.
+@academic|Academic argument
+E: State a claim, support it, concede a limit, conclude. Attribute carefully: studies suggest, the evidence indicates.
+x: This essay argues that routine matters more than talent.
+x: The evidence indicates a clear pattern.
+x: Admittedly, the sample is small.
+x: This does not necessarily imply causation.
+x: On balance, the benefits outweigh the risks.
+q: The evidence ___ a clear link.|indicates|says|tells
+q: Correlation does not ___ causation.|imply|infer|apply
+q: On ___, the plan is sound.|balance|weight|measure
+q: The benefits ___ the costs.|outweigh|overweigh|outbalance
+q: A limitation of this study ___ its size.|is|are|being
+q: These findings should be interpreted with ___.|caution|cautious|carefulness
+s: Argue a thesis for three minutes with a counter-argument.
+@concise|Concision and style
+E: Cut empty words: because instead of due to the fact that; now instead of at this point in time. Prefer strong verbs.
+x: We decided to postpone the event.
+x: The report shows three risks.
+x: Because it rained, we stayed in.
+x: She now works remotely.
+x: Please reply by Friday.
+q: Shorter: "due to the fact that" = ___|because|for the reason that|owing to the fact that
+q: Shorter: "at this point in time" = ___|now|at the present moment|at this current point
+q: Stronger: "make an examination of" = ___|examine|do an examination of|take an examination of
+q: Remove the extra word: "return back" = ___|return|return back again|returning back
+q: Shorter: "in order to" = ___|to|in order for|so as to
+q: Shorter: "has the ability to" = ___|can|is capable of being able|has the possibility to
+s: Explain a complex idea in five short sentences.
+@negotiation|Diplomatic language
+E: Disagree without attacking: I see your point, however; Would you be open to; I am afraid that may not be feasible.
+x: I see your point, although I have a concern.
+x: Would you be open to another option?
+x: I am afraid that may not be feasible.
+x: Perhaps we could meet halfway.
+x: Correct me if I am wrong.
+q: Most diplomatic refusal: ___|I am afraid that may not be possible.|No way.|That is stupid.
+q: "Would you be ___ to discussing it?"|open|opened to|opening to
+q: "Perhaps we could meet ___."|halfway|in the middle way|at the centre
+q: "Correct me if I ___ wrong."|am|will be|would
+q: Soft disagreement: ___|I see it a little differently.|You are wrong.|Nonsense.
+q: "I was wondering ___ you could reconsider."|whether|that|what
+s: Negotiate a deadline extension with an imaginary manager.
+@mastery|Self-editing at mastery level
+E: Check in order: meaning, structure, grammar, word choice, punctuation. A dependent clause cannot stand alone.
+x: Although the task was long, we completed it.
+x: The data were collected over two years.
+x: Each of the students has a tablet.
+x: Neither answer is correct.
+x: The number of users has doubled.
+q: Each of the players ___ a number.|has|have|are
+q: The number of cars ___ risen.|has|have|are
+q: A number of people ___ complained.|have|has|is
+q: Neither of the plans ___ realistic.|is|be|being
+q: Choose the correct form: ___ rare to see rain here.|It's|Its|Its'
+q: The sentence "Because it was late." is ___.|a fragment|complete|a question
+s: Record a talk, transcribe it and correct your own text.

@@ -1,0 +1,320 @@
+@pscont|Present Simple or Continuous|Present Simple или Continuous|Present Simple мен Continuous
+E: Simple = habits and facts. Continuous = now or temporary. know, like, want are usually not used with -ing.
+R: Simple — привычки и факты. Continuous — сейчас или временно. know, like, want обычно без -ing.
+K: Simple — әдет пен ақиқат. Continuous — қазір немесе уақытша. know, like, want әдетте -ing алмайды.
+x: I usually drink tea, but today I am drinking coffee.|Обычно я пью чай, но сегодня пью кофе.|Әдетте шай ішемін, бірақ бүгін кофе ішіп отырмын.
+x: She works in a bank.|Она работает в банке.|Ол банкте жұмыс істейді.
+x: This month he is working from home.|В этом месяце он работает из дома.|Бұл айда ол үйден жұмыс істеп жүр.
+x: I do not know the answer.|Я не знаю ответа.|Мен жауабын білмеймін.
+x: Why are you wearing a coat?|Почему ты в пальто?|Неге пальто киіп жүрсің?
+q: Water ___ at 100 degrees.|boils|is boiling|boil
+q: Listen! Someone ___.|is singing|sings|sing
+q: I ___ this song.|like|liking|likes
+q: He ___ with friends this week.|is staying|stay|are staying
+q: What ___ you usually do on Sunday?|do|are|is
+q: Now I ___ what you mean.|understand|understanding|understands
+s: Compare what you usually do and what you are doing this month.|Сравни обычные дела и дела этого месяца.|Әдеттегі және осы айдағы істеріңді салыстыр.
+@pastcont|Past Continuous|Past Continuous|Past Continuous
+E: was/were + -ing: an action in progress in the past, often interrupted by Past Simple.
+R: was/were + -ing: длительное действие в прошлом, часто прерванное другим (Past Simple).
+K: was/were + -ing: өткенде созылған әрекет, көбіне басқа әрекет (Past Simple) бөледі.
+x: I was sleeping when you called.|Я спал, когда ты позвонил.|Сен қоңырау шалғанда мен ұйықтап жатыр едім.
+x: She was cooking at six.|В шесть она готовила.|Ол сағат алтыда тамақ пісіріп жатыр еді.
+x: While we were walking, it started to rain.|Пока мы гуляли, пошёл дождь.|Біз серуендеп жүргенде жаңбыр басталды.
+x: What were you doing last night?|Что ты делал вчера вечером?|Кеше кешке не істеп отырдың?
+x: They were not listening to me.|Они меня не слушали.|Олар мені тыңдамай отырды.
+q: I ___ TV when she came in.|was watching|am watching|were watching
+q: They ___ football at five.|were playing|was playing|are playing
+q: While he ___, the phone rang.|was eating|eats|were eating
+q: She fell while she ___.|was running|run|is running
+q: When I saw him, he ___ for a bus.|was waiting|waits|were waiting
+q: What ___ you doing at noon?|were|was|did
+s: Describe a moment when something interrupted you.|Опиши, как тебя что-то прервало.|Істеп жатқан ісіңді бір нәрсе бөлген сәтті сипатта.
+@perfect|Present Perfect: experience|Present Perfect: опыт|Present Perfect: тәжірибе
+E: have/has + past participle: experience or result now. No finished time words. With yesterday use Past Simple.
+R: have/has + 3-я форма: опыт или результат сейчас. Не используй с точным временем (вчера, в 2020): там нужен Past Simple.
+K: have/has + етістіктің 3-формасы: тәжірибе немесе қазіргі нәтиже. «Кеше» сияқты нақты уақытпен Past Simple қолданылады.
+x: I have been to London.|Я бывал в Лондоне.|Мен Лондонда болғанмын.
+x: She has never tried sushi.|Она никогда не пробовала суши.|Ол ешқашан суши жеп көрмеген.
+x: Have you ever seen the sea?|Ты когда-нибудь видел море?|Теңізді көрген кезің болды ма?
+x: We have just finished.|Мы только что закончили.|Біз жаңа ғана бітірдік.
+x: He has lost his keys.|Он потерял ключи.|Ол кілтін жоғалтып алды.
+q: I have ___ this film.|seen|saw|see
+q: She ___ never been abroad.|has|have|is
+q: ___ you ever eaten horse meat?|Have|Did|Are
+q: I ___ him yesterday.|saw|have seen|has seen
+q: We have ___ dinner.|already had|had already|already have
+q: Has he ___ his homework?|done|did|do
+s: Tell about five things you have and have never done.|Что ты уже делал и чего ни разу?|Не істедің, нені ешқашан істемедің?
+@forsince|For and since|For и since|For және since
+E: for + a period (two years). since + a starting point (2024). With unfinished time use Present Perfect.
+R: for + период, since + начальная точка. С незаконченным временем — Present Perfect.
+K: for + мерзім, since + басталу нүктесі. Аяқталмаған уақытпен Present Perfect қолданылады.
+x: I have lived here for five years.|Я живу здесь пять лет.|Мен мұнда бес жылдан бері тұрамын.
+x: She has worked there since May.|Она работает там с мая.|Ол онда мамырдан бері жұмыс істейді.
+x: How long have you known him?|Как давно ты его знаешь?|Оны қашаннан бері білесің?
+x: We have not met since school.|Мы не виделись со школы.|Біз мектептен бері кездеспедік.
+x: He has been ill for a week.|Он болеет неделю.|Ол бір аптадан бері ауырып жүр.
+q: I have studied English ___ two months.|for|since|from
+q: She has been here ___ Monday.|since|for|during
+q: How ___ have you had this phone?|long|much time|far
+q: We have known each other ___ 2020.|since|for|in
+q: He has not slept ___ 20 hours.|for|since|at
+q: I ___ this car since June.|have had|have|am having
+s: Say how long you have done your hobbies and studies.|Как давно ты чем-то занимаешься?|Немен қаншадан бері айналысасың?
+@goingto|Going to and will|Going to и will|Going to және will
+E: going to = a plan or clear sign. will = decision now, promise, prediction.
+R: going to — план или явный признак. will — решение сейчас, обещание, прогноз.
+K: going to — жоспар немесе айқын белгі. will — сол сәттегі шешім, уәде, болжам.
+x: I am going to visit my grandmother.|Я собираюсь навестить бабушку.|Мен әжеме барғалы отырмын.
+x: It is heavy. I will help you.|Тяжело. Я помогу.|Ауыр екен. Көмектесейін.
+x: Look at the clouds. It is going to rain.|Посмотри на тучи, будет дождь.|Бұлтқа қара, жаңбыр жауғалы тұр.
+x: I will not tell anyone.|Я никому не скажу.|Мен ешкімге айтпаймын.
+x: What are you going to study?|Что ты собираешься изучать?|Не оқуды жоспарлап отырсың?
+q: The phone is ringing. I ___ it.|will get|am going get|getting
+q: We have tickets. We ___ fly on Friday.|are going to|are going|go to
+q: I think she ___ pass.|will|wills|is
+q: Watch out! You ___ fall.|are going to|are going|go to
+q: I promise I ___ call.|will|am|going
+q: ___ you going to come?|Are|Will|Do
+s: Tell your plans for next month and two predictions.|Планы на следующий месяц и два прогноза.|Келесі айға жоспарыңды және екі болжамыңды айт.
+@comparative|Comparatives|Сравнительная степень|Салыстырмалы шырай
+E: short adjective + -er than; long: more ... than. good-better, bad-worse. as ... as = equal.
+R: короткое прилагательное +er than, длинное — more ... than. good-better, bad-worse. as...as — равенство.
+K: қысқа сын есім +er than, ұзын — more ... than. good-better, bad-worse. as...as — теңдік.
+x: Astana is colder than Almaty.|В Астане холоднее, чем в Алматы.|Астана Алматыдан суық.
+x: This book is more interesting than that one.|Эта книга интереснее той.|Мына кітап анадан қызығырақ.
+x: My English is better now.|Мой английский стал лучше.|Қазір ағылшыным жақсарды.
+x: He is as tall as his father.|Он такой же высокий, как отец.|Ол әкесіндей бойлы.
+x: The bus is cheaper than a taxi.|Автобус дешевле такси.|Автобус таксиден арзан.
+q: A car is ___ than a bike.|faster|more fast|fastest
+q: This test is ___ than the last one.|more difficult|difficulter|most difficult
+q: Today is ___ than yesterday.|worse|badder|more bad
+q: She is as old ___ me.|as|than|like as
+q: My bag is ___ than yours.|bigger|biger|more big
+q: He speaks more slowly ___ I do.|than|that|then
+s: Compare two cities, two phones or two people.|Сравни два города, телефона или человека.|Екі қаланы немесе екі телефонды салыстыр.
+@superlative|Superlatives|Превосходная степень|Күшейтпелі шырай
+E: the + -est or the most ... . good-the best, bad-the worst.
+R: the + -est или the most. good-the best, bad-the worst.
+K: the + -est немесе the most. good-the best, bad-the worst.
+x: This is the best day of my life.|Это лучший день в моей жизни.|Бұл өмірімдегі ең жақсы күн.
+x: He is the tallest in the class.|Он самый высокий в классе.|Ол сыныптағы ең ұзыны.
+x: It was the most expensive hotel.|Это был самый дорогой отель.|Бұл ең қымбат қонақүй болды.
+x: January is the coldest month.|Январь — самый холодный месяц.|Қаңтар ең суық ай.
+x: She is the youngest in the team.|Она самая младшая в команде.|Ол команданың ең кішісі.
+q: She is ___ student here.|the best|the goodest|better
+q: It is the ___ river in the country.|longest|longer|most long
+q: That was the ___ film I have seen.|most boring|boringest|more boring
+q: Monday is ___ day.|the worst|the baddest|worse
+q: Who is the ___ in your family?|youngest|younger than|most young
+q: He is one of the richest men ___ the world.|in|of|at
+s: Talk about the best and worst things this year.|Лучшее и худшее за год.|Жылдың ең жақсы және ең жаман сәттерін айт.
+@countable|Much, many, some, any|Much, many, some, any|Much, many, some, any
+E: many + countable, much + uncountable. a few / a little. some in positives and offers, any in negatives and questions.
+R: many — исчисляемые, much — неисчисляемые. some — в утверждениях и в предложениях угостить или попросить (Would you like some…?), any — в вопросах и отрицаниях.
+K: many — саналатын, much — саналмайтын; a few / a little — «аз». some — болымды сөйлем мен ұсыныста, any — сұрақ пен болымсызда.
+x: How many people are there?|Сколько там людей?|Онда неше адам бар?
+x: I do not have much money.|У меня немного денег.|Менде ақша көп емес.
+x: There is a little sugar left.|Осталось немного сахара.|Аздап қант қалды.
+x: I have a few questions.|У меня есть несколько вопросов.|Бірнеше сұрағым бар.
+x: Would you like some bread?|Хочешь хлеба?|Нан алғың келе ме?
+q: How ___ water do you drink?|much|many|few
+q: How ___ friends came?|many|much|little
+q: There are a ___ apples.|few|little|much
+q: We do not have ___ milk.|any|some|many
+q: I need a ___ time.|little|few|many
+q: Would you like ___ tea?|some|any of|many
+s: Describe what food you have at home.|Какая еда есть дома?|Үйде қандай тағам бар?
+@should|Should: advice|Should: советы|Should: кеңес
+E: should / should not + base verb gives advice.
+R: should / shouldn't + глагол без to — совет.
+K: should / shouldn't + to-сыз етістік — кеңес.
+x: You should sleep more.|Тебе стоит больше спать.|Саған көбірек ұйықтағаның жөн.
+x: He should not smoke.|Ему не стоит курить.|Оның темекі шекпегені дұрыс.
+x: What should I do?|Что мне делать?|Мен не істегенім жөн?
+x: We should leave now.|Нам стоит уйти сейчас.|Біздің қазір шыққанымыз жөн.
+x: I think you should see a doctor.|Думаю, тебе стоит сходить к врачу.|Менің ойымша, дәрігерге қаралғаның жөн.
+q: You look tired. You ___ rest.|should|ought|have
+q: You ___ eat so much sugar.|should not|not should|don't should
+q: ___ I call her?|Should|Does|Am
+q: He should ___ harder.|study|to study|studies
+q: What should we ___?|bring|bringing|brought
+q: She ___ take an umbrella.|should|shoulds|has
+s: A friend has an exam tomorrow. Give advice.|У друга завтра экзамен, дай советы.|Досыңда ертең емтихан, кеңес бер.
+@haveto|Must and have to|Must и have to|Must және have to
+E: have to / must = necessary. do not have to = not necessary. must not = forbidden.
+R: have to / must — надо. don't have to — необязательно. mustn't — нельзя.
+K: have to / must — керек. don't have to — міндетті емес. mustn't — тыйым (болмайды).
+x: I have to work on Saturday.|В субботу мне надо работать.|Сенбіде жұмыс істеуім керек.
+x: You must wear a seat belt.|Нужно пристегнуться.|Қауіпсіздік белдігін тағу міндетті.
+x: You do not have to pay.|Платить не обязательно.|Төлеу міндетті емес.
+x: You must not park here.|Здесь нельзя парковаться.|Мұнда көлік қоюға болмайды.
+x: Did you have to wait long?|Тебе долго пришлось ждать?|Ұзақ күтуге тура келді ме?
+q: She ___ get up early every day.|has to|have to|have
+q: It is free. You ___ pay.|don't have to|mustn't|haven't
+q: You ___ smoke here. It is forbidden.|mustn't|don't have to|needn't
+q: Yesterday I ___ go to the bank.|had to|must|have to
+q: Do you ___ wear a uniform?|have to|must|has to
+q: I ___ finish this today.|must|have|musts
+s: Name your duties and rules at study or work.|Обязанности и правила на учёбе или работе.|Оқудағы немесе жұмыстағы міндеттер мен ережелерді айт.
+@infinitive|Verb + to / verb + -ing|Глагол + to или -ing|Етістік + to немесе -ing
+E: want, decide, hope, plan + to do. enjoy, finish, avoid, keep + doing.
+R: want, decide, hope, plan + to. enjoy, finish, avoid, keep + -ing.
+K: want, decide, hope, plan + to. enjoy, finish, avoid, keep + -ing.
+x: I want to learn English.|Я хочу выучить английский.|Мен ағылшын тілін үйренгім келеді.
+x: She decided to move.|Она решила переехать.|Ол көшуге шешім қабылдады.
+x: He finished eating.|Он доел.|Ол тамақтанып болды.
+x: Keep practising every day.|Продолжай тренироваться каждый день.|Күн сайын жаттыға бер.
+x: I went to the shop to buy bread.|Я пошёл в магазин за хлебом.|Мен нан алуға дүкенге бардым.
+q: I hope ___ you soon.|to see|seeing|see
+q: We enjoy ___ films.|watching|to watch|watch
+q: He decided ___ a new job.|to find|finding|find
+q: Have you finished ___?|reading|to read|read
+q: They plan ___ a house.|to build|building|build
+q: Avoid ___ the same mistake.|making|to make|make
+s: Talk about your goals: want to, plan to, enjoy.|Расскажи о целях.|Мақсаттарың туралы айт.
+@conditional1|First Conditional|Условные предложения: реальное условие|Болашақтағы шарт
+E: If + Present Simple, will + verb. No will after if.
+R: If + Present Simple, will + глагол. После if слово will не ставится.
+K: If + Present Simple, will + етістік. if-тен кейін will қойылмайды.
+x: If it rains, we will stay home.|Если пойдёт дождь, останемся дома.|Жаңбыр жауса, үйде қаламыз.
+x: If you study, you will pass.|Если будешь учиться, сдашь.|Оқысаң, тапсырасың.
+x: I will call you if I have time.|Позвоню, если будет время.|Уақытым болса, қоңырау шаламын.
+x: What will you do if you miss the bus?|Что ты будешь делать, если не успеешь на автобус?|Автобусқа үлгермесең, не істейсің?
+x: If he does not hurry, he will be late.|Если не поторопится, опоздает.|Асықпаса, кешігеді.
+q: If I ___ time, I will help.|have|will have|am having
+q: If she calls, I ___ you.|will tell|told|would tell
+q: We will go if the weather ___ good.|is|will be|be
+q: If you ___ now, you will catch it.|leave|will leave|leaving
+q: He ___ angry if you forget.|will be|was|has been
+q: ___ you do not sleep, you will be tired.|If|Will|Than
+s: Finish: If I learn English, I will...|Продолжи: If I learn English, I will...|Жалғастыр: If I learn English, I will...
+@relative|Who, which, that, where|Who, which, where|Who, which, where
+E: who = people, which = things, that = both, where = places.
+R: who — люди, which — предметы, that — оба, where — места.
+K: who — адам, which — зат, that — екеуі де, where — орын.
+x: The man who lives here is a pilot.|Мужчина, который здесь живёт, пилот.|Мұнда тұратын кісі — ұшқыш.
+x: This is the book which I told you about.|Это книга, о которой я тебе говорил.|Бұл мен саған айтқан кітап.
+x: That is the school where I studied.|Это школа, где я учился.|Бұл мен оқыған мектеп.
+x: I like people that tell the truth.|Мне нравятся люди, которые говорят правду.|Маған шынын айтатын адамдар ұнайды.
+x: She has a phone that takes great photos.|У неё телефон, который отлично снимает.|Оның тамаша түсіретін телефоны бар.
+q: A doctor is a person ___ helps sick people.|who|which|where
+q: This is the key ___ opens the door.|which|who|where
+q: That is the cafe ___ we met.|where|which|who
+q: I know a girl ___ speaks Chinese.|who|where|which
+q: The film ___ we saw was long.|that|who|where
+q: A library is a place ___ you can read.|where|who|what
+s: Explain five words without naming them.|Объясни 5 слов, не называя их.|5 сөзді атамай түсіндір.
+@passive1|Passive: is made, was built|Пассивный залог (начало)|Ырықсыз етіс (Passive): is made, was built
+E: be + past participle when the action matters more than who did it.
+R: be + 3-я форма, когда важно действие, а не кто его сделал.
+K: кім істегені емес, әрекет маңызды болса: be + 3-форма.
+x: English is spoken all over the world.|На английском говорят во всём мире.|Ағылшынша бүкіл әлемде сөйленеді.
+x: This house was built in 1990.|Этот дом построен в 1990 году.|Бұл үй 1990 жылы салынған.
+x: Bread is made from flour.|Хлеб делают из муки.|Нан ұннан жасалады.
+x: My bike was stolen.|Мой велосипед украли.|Велосипедім ұрланды.
+x: Where are these phones made?|Где делают эти телефоны?|Бұл телефондар қайда жасалады?
+q: Rice ___ in many countries.|is grown|is grow|is grew
+q: The bridge ___ last year.|was built|is built|was build
+q: These cars are ___ in Japan.|made|make|making
+q: The letter was ___ yesterday.|sent|send|sended
+q: ___ the room cleaned every day?|Is|Does|Has
+q: The windows ___ broken by the wind.|were|was|did
+s: Say where things around you were made.|Где сделано то, что тебя окружает?|Айналаңдағы заттар қайда жасалған?
+@usedto|Used to|Used to: раньше|Used to: бұрын
+E: used to + verb: a past habit or state that is not true now.
+R: used to + глагол: раньше так было, а теперь нет.
+K: used to + етістік: бұрын солай болған, қазір емес.
+x: I used to play football.|Раньше я играл в футбол.|Бұрын футбол ойнайтынмын.
+x: She used to live in a village.|Раньше она жила в селе.|Ол бұрын ауылда тұратын.
+x: He did not use to like fish.|Раньше он не любил рыбу.|Ол бұрын балықты ұнатпайтын.
+x: Did you use to have long hair?|У тебя раньше были длинные волосы?|Бұрын шашың ұзын еді ме?
+x: There used to be a cinema here.|Раньше здесь был кинотеатр.|Бұрын мұнда кинотеатр болған.
+q: I ___ to be shy.|used|use|was use
+q: Did you ___ to walk to school?|use|used|using
+q: She used to ___ a lot.|read|reading|reads
+q: There ___ to be a park here.|used|uses|use
+q: He did not ___ to cook.|use|used|uses
+q: We used to ___ in Shymkent.|live|living|lived
+s: Compare your childhood with your life now.|Сравни детство и сейчас.|Балалық шағың мен қазірді салыстыр.
+@adverbs|Adverbs: quickly, well, hard|Наречия|Үстеулер
+E: adjective + -ly tells how: slow-slowly. Irregular: good-well, fast-fast, hard-hard.
+R: прилагательное + -ly отвечает на «как». Исключения: well, fast, hard.
+K: сын есім + -ly «қалай?» сұрағына жауап береді. Ерекше: well, fast, hard.
+x: Please speak slowly.|Говори медленно, пожалуйста.|Баяу сөйле, өтінемін.
+x: She sings well.|Она хорошо поёт.|Ол жақсы ән салады.
+x: He drives carefully.|Он водит осторожно.|Ол көлікті абайлап жүргізеді.
+x: They work hard.|Они усердно работают.|Олар тынбай еңбек етеді.
+x: The test was extremely easy.|Тест был предельно простой.|Тест өте оңай болды.
+q: He runs very ___.|fast|fastly|more fastly
+q: She speaks English ___.|well|good|goodly
+q: Read the text ___.|carefully|careful|care
+q: I studied ___ for the exam.|hard|hardly|harder than
+q: The baby is sleeping ___.|quietly|quiet|quietness
+q: It is a ___ car.|slow|slowly|slowness
+s: Describe how you do your daily tasks.|Как ты выполняешь повседневные дела?|Күнделікті істерді қалай атқарасың?
+@toomuch|Too, very, enough|Too, very, enough: слишком, очень, достаточно|Too, very, enough: тым, өте, жеткілікті
+E: very makes a word stronger; too means more than is good; enough goes after an adjective (tall enough) but before a noun (enough time).
+R: very усиливает; too означает «слишком»; enough стоит после прилагательного (tall enough), но перед существительным (enough time).
+K: very күшейтеді; too «тым» дегенді білдіреді; enough сын есімнен кейін (tall enough), бірақ зат есімнен бұрын (enough time) тұрады.
+x: This tea is very hot.|Этот чай очень горячий.|Бұл шай өте ыстық.
+x: This bag is too heavy.|Эта сумка слишком тяжёлая.|Бұл сөмке тым ауыр.
+x: He is old enough to drive.|Он достаточно взрослый, чтобы водить машину.|Ол көлік жүргізуге жасы жетеді.
+x: We have enough time.|У нас достаточно времени.|Уақытымыз жеткілікті.
+x: I ate too much.|Я слишком много съел.|Мен тым көп жедім.
+q: I can't buy it. It is ___ expensive.|too|enough|many
+q: She is not tall ___.|enough|too|very
+q: Do we have ___ money?|enough|too|very
+q: Thank you, the film was ___ good.|very|enough|too much
+q: There are ___ many cars here; we cannot find a place to park.|too|enough|much
+q: He drank too ___ coffee.|much|many|more
+s: Say what is too difficult for you and what is easy enough.|Скажи, что для тебя слишком сложно, а что достаточно легко.|Саған нелер тым қиын, нелер жеткілікті жеңіл екенін айт.
+@someany|Some, any, no|Some, any, no|Some, any, no
+E: some in positive sentences and offers; any in questions and negatives; no = not any.
+R: some в утверждениях и предложениях угощения; any в вопросах и отрицаниях; no = not any.
+K: some болымды сөйлемде және ұсыныста; any сұрақ пен болымсызда; no = not any.
+x: I need some water.|Мне нужно немного воды.|Маған су керек.
+x: Do you have any questions?|У тебя есть вопросы?|Сұрағың бар ма?
+x: There is no milk.|Молока нет.|Сүт жоқ.
+x: Would you like some tea?|Хочешь чаю?|Шай ішесің бе?
+x: I do not have any change.|У меня нет сдачи.|Менде майда ақша жоқ.
+q: There are ___ apples on the table.|some|any|none
+q: Is there ___ bread?|any|a|many
+q: I haven't got ___ brothers.|any|some|no
+q: We have ___ time, so hurry.|no|any|not
+q: Would you like ___ advice?|some|a|many
+q: She doesn't know ___ here.|anyone|someone|no one
+s: Look into your fridge and say what there is and is not.|Загляни в холодильник и скажи, что там есть и чего нет.|Тоңазытқышқа қарап, нелер бар, нелер жоқ екенін айт.
+@polite|Polite requests|Вежливые просьбы|Сыпайы өтініштер
+E: Could you + verb?, Can I have ...?, I would like ... are polite ways to ask.
+R: Could you + глагол?, Can I have ...?, I would like ... — вежливые просьбы.
+K: Could you + етістік?, Can I have ...?, I would like ... — сыпайы өтініштер.
+x: Could you help me, please?|Не мог бы ты мне помочь, пожалуйста?|Маған көмектесе аласың ба?
+x: Can I have a receipt?|Можно мне чек?|Чек бере аласың ба?
+x: I would like to book a table.|Я хотел бы забронировать столик.|Үстел брондағым келеді.
+x: May I sit here?|Можно здесь сесть?|Мұнда отыруға бола ма?
+x: Would you mind waiting?|Ты не против подождать?|Күте тұрсаң қалай болады?
+q: ___ you open the window, please?|Could|Have|Are
+q: I ___ like a ticket.|would|am|do
+q: ___ I use your phone?|May|Am|Would
+q: Could you ___ that again?|say|to say|saying
+q: Would you mind ___ the door?|closing|close|to close
+q: Can I ___ the menu?|have|to have|having
+s: Ask for five things politely.|Вежливо попроси пять вещей.|Бес нәрсені сыпайы сұра.
+@timeclauses|When, before, after|When, before, after: время в будущем|When, before, after: болашақ туралы осы шақ
+E: Use the Present Simple, not will, for the future after when, before, after, until and as soon as.
+R: После when, before, after, until, as soon as будущее выражается Present Simple.
+K: when, before, after, until, as soon as-тан кейін болашақ іс Present Simple арқылы айтылады.
+x: I will call you when I get home.|Я позвоню, когда приду домой.|Үйге жеткенде қоңырау шаламын.
+x: Wait until the light is green.|Подожди, пока загорится зелёный.|Жасыл шам жанғанша күт.
+x: Before you leave, turn off the light.|Перед уходом выключи свет.|Кетер алдында жарықты сөндір.
+x: After I finish, we will eat.|Когда я закончу, мы поедим.|Бітірген соң тамақтанамыз.
+x: As soon as she comes, we will start.|Как только она придёт, начнём.|Ол келе сала, бастаймыз.
+q: I will text you when I ___.|arrive|will arrive|arriving
+q: Wait here until he ___ back.|comes|will come|come
+q: Before you ___, say goodbye.|go|will go|going
+q: After she ___ lunch, she will study.|has|will have|having
+q: As soon as it stops raining, we ___ out.|will go|went|have gone
+q: When I am older, I ___ travel.|will|am|do
+s: Say what you will do when you get home.|Скажи, что сделаешь, когда придёшь домой.|Үйге барғанда не істейтініңді айт.

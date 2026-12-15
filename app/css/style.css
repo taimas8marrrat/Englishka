@@ -167,10 +167,34 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 .pet.large { flex-direction: column; text-align: center; } .pet.large .pet-svg { width: 100%; max-width: 280px; height: auto; }
 .petText { min-width: 0; } .petText p { margin-top: var(--s1); }
 .pet-weak .pet-svg { filter: grayscale(.55) opacity(.85); } .pet-sad .pet-svg { filter: grayscale(.2); }
-.pet .breath { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
-.pet .tail { transform-box: fill-box; transform-origin: 90% 85%; animation: sway 4.5s ease-in-out infinite; }
-@keyframes breathe { 50% { transform: scale(1.015, 1.03); } }
-@keyframes sway { 50% { transform: rotate(5deg); } }
+.pet { cursor: pointer; }
+.pet-svg .body, .pet-svg .head, .pet-svg .tail, .pet-svg .ear, .pet-svg .eyes, .pet-svg .paw { transform-box: fill-box; }
+.pet-svg .body { transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite, hop 9s ease-in-out infinite 2s; }
+.pet-svg .head { transform-origin: 25% 90%; animation: nod 7s ease-in-out infinite; }
+.pet-svg .tail { transform-origin: 92% 88%; animation: sway 3.2s ease-in-out infinite; }
+.pet-svg .ear { transform-origin: 50% 90%; animation: twitch 6s ease-in-out infinite 1s; } .pet-svg .ear.e2 { animation-delay: 3.5s; }
+.pet-svg .eyes { transform-origin: 50% 50%; animation: blink 5.5s infinite; }
+.pet-svg .paw { transform-origin: 50% 100%; animation: step 9s ease-in-out infinite 2s; }
+.pet-svg .twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+.pet-happy .body { animation-duration: 3s, 6s; } .pet-happy .tail { animation-duration: 1.8s; }
+.pet-weak .body, .pet-weak .tail { animation-duration: 6s; } .pet-weak .head { transform: rotate(8deg); animation: none; } .pet-sad .ear { transform: rotate(-12deg); animation: none; }
+.pet.poke .body { animation: jump .7s cubic-bezier(.3, 1.6, .5, 1); } .pet.poke .tail { animation: sway .5s ease-in-out 3; } .pet.poke .head { animation: nod .6s ease-in-out 2; }
+@keyframes breathe { 50% { transform: scale(1.015, 1.035); } }
+@keyframes hop { 0%, 90%, 100% { translate: 0 0; } 94% { translate: 0 -7px; } 97% { translate: 0 0; } }
+@keyframes nod { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-4deg); } 65% { transform: rotate(3deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+@keyframes twitch { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-10deg); } 96% { transform: rotate(4deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes step { 0%, 62%, 100% { transform: rotate(0); } 70% { transform: rotate(-6deg) translateY(-2px); } 78% { transform: rotate(0); } }
+@keyframes jump { 0% { translate: 0 0; } 35% { translate: 0 -16px; } 60% { translate: 0 0; } 75% { translate: 0 -5px; } 100% { translate: 0 0; } }
+@keyframes twinkle { 50% { opacity: .35; } }
 .top + .row, .top + p { margin-top: var(--s2); }
 
 .card > .ring { margin-left: auto; margin-right: auto; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.tabs .btn { flex: 1 1 auto; padding-left: 10px; padding-right: 10px; }
+.passage { line-height: 1.75; font-size: 1.05rem; }
+.guideItem summary { gap: var(--s3); } .guideItem p { padding-top: var(--s2); }
+.btn.item.rich small { display: block; font-weight: 400; color: inherit; opacity: .75; }
+.btn.item.rich.primary .grow b { color: var(--on-accent); }

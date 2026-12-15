@@ -1,0 +1,350 @@
+@A1|My family|Моя семья|Менің отбасым
+My name is Arman. I am nineteen years old. I live in Taraz with my family. My father is a driver and my mother is a teacher. I have one sister. Her name is Amina. She is ten. We have a cat. It is black and very funny.
+? Where does Arman live?|in Taraz|in Astana|in London
+? What is his mother's job?|a teacher|a doctor|a driver
+? How old is Amina?|ten|nineteen|twelve
+@A1|My room|Моя комната|Менің бөлмем
+This is my room. It is small but nice. There is a bed near the window. There is a table and a chair. My books are on the table. There are two pictures on the wall. I do not have a television. I read and study here every evening.
+? Where is the bed?|near the window|near the door|under the table
+? How many pictures are there?|two|one|five
+? What is not in the room?|a television|a bed|a chair
+@A1|A busy morning|Занятое утро|Қарбалас таң
+Dina gets up at six o'clock. She drinks tea and eats bread with butter. At seven she walks to the bus stop. The bus is often full. She starts work at eight. Today she is late because it is snowing and the bus is slow.
+? When does Dina get up?|at six|at seven|at eight
+? How does she get to work?|by bus|by car|by train
+? Why is she late today?|snow|she is ill|she slept
+@A1|At the market|На рынке|Базарда
+On Sunday I go to the market with my mother. We buy meat, rice, apples and milk. The apples are cheap today. The meat is expensive. My mother talks to the sellers. I carry the bags. They are very heavy.
+? When do they go to the market?|on Sunday|on Monday|on Friday
+? What is cheap today?|apples|meat|milk
+? Who carries the bags?|the writer|the mother|the seller
+@A1|My friend|Мой друг|Менің досым
+I have a good friend. His name is Ruslan. He is tall and he has short hair. He likes football and music. He can play the guitar very well. He cannot cook. On Saturdays we meet in the park and talk.
+? What can Ruslan do well?|play the guitar|cook|swim
+? When do they meet?|on Saturdays|every day|on Mondays
+? What does Ruslan like?|football and music|cooking|reading
+@A1|The weather|Погода|Ауа райы
+Summer in my city is very hot. Winter is long and cold, and it is often windy. I like spring. The days are warm and there are flowers in the parks. Autumn is nice too, but it rains a lot.
+? What is winter like?|long and cold|short and warm|hot
+? Which season does the writer like?|spring|winter|summer
+? What happens a lot in autumn?|rain|snow|wind
+@A2|A new job|Новая работа|Жаңа жұмыс
+Last month Aigerim started a new job at a small company. At first she was nervous because she did not know anybody. Her manager showed her around and gave her simple tasks. Now she feels more comfortable. She has already made two friends, and she is going to take an English course, because some customers come from abroad.
+? How did Aigerim feel at first?|nervous|bored|angry
+? Who helped her?|her manager|her sister|a customer
+? Why will she study English?|some customers are foreign|she is moving abroad|her friends asked
+@A2|A trip to Burabay|Поездка в Бурабай|Бурабайға сапар
+We went to Burabay last July. We took an early train and arrived before noon. The lake was beautiful and the air was fresh. While we were walking in the forest, it started to rain, so we ran to a small cafe. We waited there for an hour. It was not a problem, because the food was delicious.
+? How did they travel?|by train|by bus|by plane
+? What happened in the forest?|it started to rain|they got lost|they met a friend
+? How long did they wait?|an hour|all day|ten minutes
+@A2|Sleep and study|Сон и учёба|Ұйқы мен оқу
+Many students study late at night before an exam. This is not a good idea. When you sleep, your brain saves new information. If you sleep only four hours, you will forget more and think more slowly. It is better to study a little every day and go to bed on time.
+? What does the brain do during sleep?|saves information|forgets everything|stops working
+? What is better?|a little study every day|studying all night|no study
+? What happens if you sleep four hours?|you think more slowly|you learn faster|nothing
+@A2|Online shopping|Покупки в интернете|Интернет арқылы сауда
+I bought a pair of shoes online last week. They were cheaper than in the shop. When the box arrived, the shoes were too small. I sent a message to the company. They answered quickly and said that I did not have to pay for the return. I received the right size three days later.
+? What was wrong?|the size|the colour|the price
+? Who paid for the return?|not the buyer|the buyer|a friend
+? When did the new pair arrive?|three days later|the same day|never
+@A2|Healthy habits|Полезные привычки|Пайдалы дағдылар
+Timur used to spend every evening on his phone. He felt tired and his eyes hurt. He decided to change one thing: after nine o'clock the phone stays in the kitchen. Now he reads for twenty minutes before sleep. It was difficult for a week, but after that it became normal.
+? What did Timur change?|where the phone is at night|his job|his food
+? What does he do before sleep now?|reads|watches films|runs
+? How long was it difficult?|a week|a year|a day
+@A2|Learning with films|Учёба по фильмам|Фильммен үйрену
+Films can help you learn English, but only if you are active. Choose a short scene of two or three minutes. Watch it once without subtitles. Then watch it again with English subtitles and write down five useful phrases. Finally, repeat the lines aloud and try to sound like the actors.
+? How long should the scene be?|two or three minutes|two hours|ten seconds
+? What should you write down?|five useful phrases|every word|the actors' names
+? What is the last step?|repeat the lines aloud|delete the film|translate everything
+@B1|The 80/20 idea
+The 80/20 principle says that a small part of our effort often brings most of the result. It is a rule of thumb rather than an exact law. In language learning, frequent words and basic structures appear again and again, so they deserve attention first. However, this does not mean you can ignore the rest. Once the core is solid, you have to widen your reading and listening.
+? What is the principle?|a rule of thumb|an exact law|a grammar rule
+? What should you learn first?|frequent words|rare words|poetry
+? What comes after the core?|wider reading and listening|stopping|only tests
+@B1|Why we forget
+If you study a word once, you will probably lose it within a few days. This is normal. Memory becomes stronger when you try to recall something just as you are beginning to forget it. That is why short reviews with growing gaps work better than one long session. Testing yourself may feel harder than rereading, but that effort is exactly what helps.
+? What strengthens memory?|recalling information|reading once|sleeping less
+? Which schedule works better?|reviews with growing gaps|one long session|no reviews
+? How does self-testing feel?|harder than rereading|easier|useless
+@B1|A difficult interview
+Madina had been preparing for weeks, but when the interviewer asked about her weaknesses, her mind went blank. Instead of pretending, she asked for a moment to think. Then she explained that she used to avoid speaking in meetings and described what she had done to change. Later the manager told her that the honest answer had impressed him.
+? What happened after the question?|she could not think at first|she left|she laughed
+? What did she talk about?|a weakness she worked on|her salary|her holiday
+? What impressed the manager?|her honesty|her speed|her clothes
+@B1|Working from home
+Working from home saves time and money, because you do not have to travel. On the other hand, it can be lonely, and it is easy to keep working late into the evening. People who manage it well usually set a fixed schedule, work in one particular place and arrange regular calls with colleagues. Without these habits, the freedom can turn into stress.
+? Name an advantage.|no travel|more meetings|longer hours
+? Name a problem.|loneliness|high travel costs|too many colleagues
+? What helps?|a fixed schedule|working in bed|no calls
+@B1|Speaking without fear
+Many learners understand a lot but stay silent because they are afraid of mistakes. Yet mistakes are information: they show you what to practise next. Start with situations where little can go wrong, such as describing your room to yourself. After that, record a one-minute talk. When you feel ready, find a partner and agree to speak only English for ten minutes.
+? Why do learners stay silent?|fear of mistakes|no time|no phone
+? What are mistakes?|information|failure|a reason to stop
+? What is the last step?|speak with a partner|write an essay|buy a book
+@B1|Money basics
+A budget is simply a plan for your money. First, write down how much you receive each month. Next, list the costs you cannot avoid, such as rent and transport. Whatever remains can be divided between saving and spending. If you save even a small amount regularly, you will be better prepared for unexpected events.
+? What is a budget?|a plan for money|a bank|a loan
+? What do you list after income?|necessary costs|holidays|presents
+? Why save regularly?|to be ready for surprises|to pay more tax|to spend more
+@B2|The attention economy
+Many free apps earn money by keeping us on the screen. Endless feeds remove the natural stopping points that a newspaper or a television programme once provided. Researchers disagree about how harmful this is, and the effects probably differ from person to person. What is within our control is the environment: notifications can be switched off, and a phone can be left in another room while we work.
+? How do many free apps earn money?|by keeping users on screen|by selling phones|by charging every user
+? What do researchers think about the harm?|they disagree|it is proven equal for all|there is none
+? What can a person control?|the environment|the business model|other users
+@B2|A career change
+After eight years as an accountant, Saule decided to retrain as a nurse. Friends told her she would regret giving up a stable salary. She had saved for two years beforehand, which meant she could study without taking a loan. The course has been more demanding than she expected, yet she says she has never once wished she had stayed.
+? What was her old job?|accountant|nurse|teacher
+? How did she pay for study?|with savings|with a loan|with a grant
+? How does she feel?|she has no regrets|she wants to return|she is undecided
+@B2|Water in the steppe
+In dry regions every litre matters. Farmers who once flooded their fields are being encouraged to use drip irrigation, which delivers water straight to the roots. The equipment is expensive to install, so some governments offer subsidies. Critics point out that saved water is sometimes used to expand fields, leaving rivers no better off than before.
+? What does drip irrigation do?|sends water to the roots|floods fields|collects rain
+? Why are subsidies offered?|installation is expensive|water is free|farmers are few
+? What do critics say?|saved water may be used to expand|the method wastes more|rivers are full
+@C1|The illusion of fluency
+Rereading a page produces a pleasant sense of familiarity, and it is easy to mistake that feeling for knowledge. Only when the book is closed does the gap appear. Self-testing is uncomfortable precisely because it exposes what we cannot yet retrieve. Yet that discomfort is not a sign of failure; it is where much of the learning takes place. A student who feels slightly frustrated may well be progressing faster than one who feels at ease.
+? What does rereading create?|a sense of familiarity|a perfect memory|boredom only
+? Why is self-testing uncomfortable?|it reveals gaps|it takes money|it is forbidden
+? What may frustration indicate?|progress|failure|laziness
+@C1|Cities without cars
+Proposals to close city centres to private cars tend to provoke fierce debate. Shop owners often fear that customers will disappear, whereas supporters argue that pleasant streets attract more visitors. The outcome appears to depend heavily on what replaces the car. Where reliable public transport is already in place, the transition is usually smoother; where it is not, residents on the outskirts may bear a disproportionate share of the cost.
+? What do shop owners fear?|losing customers|higher rents|more visitors
+? What does the outcome depend on?|what replaces the car|the weather|shop size
+? Who may pay more without transport?|people on the outskirts|tourists|shop owners only
+@C1|Feedback that works
+Telling someone they did well is agreeable but seldom useful. Effective feedback is specific, timely and concerned with the work rather than the person. It also leaves room for action: a comment that cannot be acted upon merely records a judgement. Perhaps the most neglected step is the last one, in which the receiver tries again while the advice is still fresh.
+? What is seldom useful?|general praise|specific advice|quick replies
+? Feedback should focus on ___.|the work|the person|the grade
+? What step is often neglected?|trying again|writing a judgement|saying thanks
+@C2|On expertise
+It is tempting to suppose that experts simply know more. They do, but the more telling difference lies in what they notice. Where a novice sees thirty-two pieces on a board, a strong chess player perceives threats and familiar patterns. This compression, built through long and attentive practice, frees the mind to weigh what is genuinely uncertain. It does not, however, travel well: mastery of one domain confers no particular authority in another, a fact that eminent people have occasionally been slow to grasp.
+? What is the key difference in experts?|what they notice|how loud they are|their age
+? What does compression free the mind to do?|weigh uncertainty|forget patterns|stop practising
+? Does expertise transfer to other fields?|not particularly|always|only for eminent people
+@C2|The trouble with averages
+An average is a convenient fiction. A town may boast a comfortable mean income while most of its residents struggle, the figure being dragged upward by a handful of fortunes. None of this makes the calculation wrong; it merely answers a question nobody asked. Before being impressed by a number, one would do well to enquire what has been folded into it, what has been left out, and who stood to gain from presenting it that way.
+? Why can the mean income mislead?|a few fortunes raise it|the maths is wrong|nobody is rich
+? What should you ask about a number?|what it includes and omits|only its size|who typed it
+? The writer calls an average ___.|a convenient fiction|a proven fact|a useless lie
+@C2|Translation and loss
+Every translator eventually confronts a sentence that refuses to cross over. A pun collapses, a courtesy sounds stiff, a single word demands a clause. To lament what is lost is natural, but it overlooks what is gained: the reader who would otherwise have had nothing at all. The honest translator does not pretend the two versions are identical. She chooses, sentence by sentence, which loss is least costly.
+? What problem does a translator face?|some sentences do not transfer|there are no readers|words are too short
+? What is gained by translating?|readers get access|the original improves|puns survive always
+? How does the honest translator work?|chooses the smallest loss|claims both are identical|skips hard lines
+@A2|A day at the market|День на рынке|Базардағы күн
+On Saturdays Aliya goes to the market with her mother. They arrive early because the vegetables are fresh then. Aliya buys tomatoes and apples, and her mother chooses meat. A kilo of apples is not expensive. Before they go home, they drink tea in a small cafe.
+? When does Aliya go to the market?|on Saturdays|on Sundays|every evening
+? Why do they arrive early?|the food is fresh|it is cheaper at night|the cafe closes
+? What do they do before going home?|drink tea|cook lunch|buy shoes
+@A2|A new flat|Новая квартира|Жаңа пәтер
+Daniyar moved to a new flat last month. It is smaller than his old one, but it is near his college. Now he walks there in ten minutes, so he sleeps longer in the morning. The only problem is the noise from the street. He is going to buy thick curtains.
+? Is the new flat bigger?|no, smaller|yes, bigger|the same
+? How does he get to college?|on foot|by bus|by taxi
+? What is the problem?|noise|the price|no light
+@A2|Lost phone|Потерянный телефон|Жоғалған телефон
+Yesterday Madina left her phone on the bus. She noticed it when she got home. Her brother called the number, and the driver answered. He said she could pick it up at the last stop. Madina thanked him and took him some sweets.
+? Where did she leave the phone?|on the bus|at home|in a shop
+? Who answered the call?|the driver|her brother|a police officer
+? What did she bring?|sweets|money|flowers
+@B1|Learning in small steps
+Many people start learning with great energy and give up after two weeks. The problem is usually not ability but the size of the plan. Twenty minutes a day is easy to repeat, while three hours on Sunday is easy to skip. Once a habit is formed, you can make it longer without much effort.
+? Why do many people give up?|their plan is too big|they have no ability|books are expensive
+? What is easier to repeat?|twenty minutes a day|three hours on Sunday|one day a month
+? When can you add more time?|after the habit is formed|on the first day|never
+@B1|The first interview
+Arman was so nervous before his first interview that he could not eat. The manager asked him to describe a problem he had solved. He talked about a school project that had nearly failed. She did not ask about grades at all. A week later he was offered the job.
+? How did Arman feel?|nervous|bored|angry
+? What did she ask him to describe?|a problem he had solved|his grades|his family
+? What happened a week later?|he got an offer|he was refused|he had another test
+@B1|Shopping online
+Buying online saves time, but it has some risks. Photos do not always show the real colour or size. Before paying, it is worth reading reviews, especially the negative ones. You should also check how long you have to return an item. A very low price can be a warning sign.
+? What may photos not show?|the real colour or size|the price|the shop name
+? Which reviews are especially useful?|negative ones|the longest ones|the oldest ones
+? What can a very low price be?|a warning sign|a guarantee|a gift
+@B2|Working from anywhere
+Remote work was once a rare privilege; now many job advertisements mention it. Employees gain time and flexibility, but they also report that it is harder to switch off. Some firms have responded by agreeing quiet hours during which no one is expected to reply. Whether this works depends largely on managers following the rule themselves.
+? What do employees find harder?|switching off|finding jobs|commuting
+? How have some firms responded?|with quiet hours|with lower pay|by banning laptops
+? What does success depend on?|managers following the rule|the laptop brand|office size
+@B2|Why memory fades
+Forgetting is not simply a failure of memory. The brain constantly sorts information and lets go of what appears unimportant. Meeting a word once tells it very little. Meeting the same word after a day, then a week, then a month signals that it is worth keeping.
+? What does the brain let go of?|what seems unimportant|everything new|only numbers
+? What does one meeting with a word do?|very little|makes it permanent|deletes others
+? What signals that a word matters?|meeting it again over time|reading it once loudly|writing it in red
+@B2|A city that walks
+When the old centre was closed to cars, shopkeepers predicted disaster. During the first months some did lose customers who used to drive in. By the second year, however, more people were walking through, and new cafes had opened. Residents now complain mainly about delivery vans.
+? What did shopkeepers predict?|disaster|higher profits|no change
+? What happened by the second year?|more people walked through|all shops closed|cars returned
+? What do residents complain about now?|delivery vans|the cafes|the walking
+@A2|The beekeeper|Пчеловод|Омарташы
+Marat keeps bees in a village near the mountains. He has twelve hives. In spring he checks them every week. In July he collects the honey with his daughter. They wear white suits and hats because bees can sting. Last year they sold thirty kilos of honey at the market and gave the rest to friends.
+? How many hives does Marat have?|twelve|thirty|seven
+? When does he collect the honey?|in July|in spring|in December
+? Why do they wear special suits?|Bees can sting.|It is very cold.|The market asks for it.
+@A2|Night at the bakery|Ночь в пекарне|Наубайханадағы түн
+Aigerim is a baker. She starts work at three in the morning, when the city is asleep. First she makes the dough, and then she waits for one hour. At six the first bread is ready. She likes her job because the shop smells wonderful, but she has to go to bed very early.
+? When does she start work?|at three in the morning|at six in the evening|at one in the afternoon
+? What does she do after making the dough?|She waits for an hour.|She opens the shop.|She goes to bed.
+? What is difficult about her job?|She has to go to bed early.|The shop smells bad.|She works in the evening.
+@A2|A library of things|Библиотека вещей|Заттар кітапханасы
+In our district there is an unusual library. You do not borrow books there. You borrow things: a drill, a tent, a sewing machine or a big pot for a party. You pay a small fee every month. You must bring the thing back clean in one week. It is cheaper than buying something you need only once.
+? What can you borrow there?|tools and other things|only books|money
+? How long can you keep a thing?|one week|one day|one month
+? Why is it useful?|It is cheaper than buying.|Everything is new.|It is completely free.
+@A2|The youngest referee|Самый молодой судья|Ең жас төреші
+Daulet is seventeen and he is a football referee. At weekends he works at matches for children. He runs a lot and carries two cards in his pocket. Sometimes parents shout at him. He stays calm and explains the rule. He wants to work at bigger matches one day.
+? Who plays in his matches?|children|professional players|parents
+? What does he do when parents shout?|He stays calm and explains.|He stops the match.|He shouts too.
+? What is his dream?|to work at bigger matches|to play in a famous team|to become a teacher
+@A2|Stars above the steppe|Звёзды над степью|Дала үстіндегі жұлдыздар
+Last Friday our science club went thirty kilometres from the city to look at the stars. There were no street lights, so the sky was very bright. Our teacher had a small telescope. I saw the rings of Saturn for the first time. It was cold, and I was happy that I had my warm coat.
+? Why did they leave the city?|to see a darker sky|to visit a museum|to meet a new teacher
+? What did the speaker see for the first time?|the rings of Saturn|a big fire|a shooting star
+? What was the weather like?|cold|hot|rainy
+@A2|Dinner in the dormitory|Ужин в общежитии|Жатақханадағы кешкі ас
+When Nurlan moved to the dormitory, he could not cook anything. He ate bread and sausage every day. Then his neighbour showed him how to make rice with vegetables. It is cheap and it takes thirty minutes. Now Nurlan cooks on Sundays for four students, and the others wash the dishes.
+? What did Nurlan eat at first?|bread and sausage|rice with vegetables|soup
+? Who taught him to cook?|his neighbour|his mother|a chef
+? What do the other students do?|wash the dishes|cook the rice|buy bread
+@A2|Talking with hands|Разговор руками|Қолмен сөйлесу
+Asel works in a small coffee shop. One regular customer cannot hear. Asel wanted to talk to him, so she started to learn sign language online. She practises ten minutes every evening. Now she can say good morning, thank you and see you tomorrow. The customer was very surprised and smiled.
+? Why did Asel start learning signs?|to talk to a customer|to get more money|to pass an exam
+? How long does she practise every evening?|ten minutes|one hour|three hours
+? How did the customer react?|He was surprised and happy.|He was angry.|He did not notice.
+@B1|The long road of a parcel
+When you order something cheap from another country, it may travel thousands of kilometres before it reaches you. First it waits in a warehouse until there are enough parcels to fill a truck. Then it crosses the border, where officers check the documents. If the description on the box is unclear, the parcel can be held for days. Companies that deliver quickly are not always driving faster. Usually they simply make fewer mistakes with the paperwork, so nothing has to be checked twice.
+? Why does a parcel first wait in a warehouse?|until a truck can be filled|until the customer pays again|until the weather improves
+? What can cause a delay at the border?|an unclear description|a small parcel|a fast driver
+? According to the text, why are some companies quicker?|They make fewer paperwork mistakes.|They drive faster.|They avoid the border.
+@B1|The repair cafe
+Once a month a group of volunteers turns a school hall into a repair cafe. People bring broken lamps, torn jackets and broken radios. Nobody simply takes your object and fixes it. You sit next to the volunteer and watch, and often you are asked to hold the screwdriver yourself. The organisers say that the aim is not only to reduce rubbish. They want people to stop being afraid of opening things and looking inside.
+? How often does the repair cafe take place?|once a month|every day|once a year
+? What are visitors expected to do?|watch and help with the repair|leave the object and go|pay for new parts first
+? What is one aim of the organisers?|to make people less afraid of repairing|to sell new lamps|to train professional engineers
+@B1|Volunteer rescuers
+Kairat is an accountant during the week, but he is also a volunteer in a mountain rescue team. When a walker does not return before dark, he may get a message and leave home within twenty minutes. Most searches end well: the person has taken the wrong path or has a flat phone battery. Kairat says that the most useful thing walkers can do is very simple. They should tell someone where they are going and when they expect to be back.
+? What is Kairat's main job?|accountant|professional rescuer|doctor
+? What often happens to missing walkers?|They take a wrong path.|They are never found.|They are hurt by animals.
+? What advice does Kairat give?|Tell someone your route and return time.|Always walk at night.|Take two cars.
+@B1|The first sale
+Madina had been making leather wallets as a hobby for a year before she tried to sell one. She took photographs on the kitchen table and wrote a short description. For three weeks nothing happened. Then she changed the photographs, showing the wallet in a person's hand with money and cards inside. The first order arrived two days later. She realised that buyers had not been able to imagine the size of the thing they were looking at.
+? How long had she made wallets before selling?|a year|three weeks|two days
+? What did she change?|the photographs|the price|the leather
+? Why had people not bought earlier?|They could not imagine the size.|The wallets were too cheap.|She had no description.
+@B1|Behind the curtain
+The audience sees two hours of a play, but the people behind the curtain start much earlier. The lighting technician tests every lamp. The costume assistant repairs a button that came off the night before. One person, the stage manager, follows the whole script and tells everyone when to act. If the performance goes well, hardly anyone in the hall thinks about her. She considers that the best possible compliment.
+? Who tells everyone when to act?|the stage manager|the lighting technician|the audience
+? What does the costume assistant do in the text?|repairs a button|writes the script|sells tickets
+? Why is being unnoticed a compliment?|It means everything worked smoothly.|She does not like the actors.|The hall was empty.
+@B1|Less food in the bin
+A supermarket in our city used to throw away large amounts of bread every evening. The manager did not want to bake less, because empty shelves annoy late customers. Instead, the shop started selling bags of unsold bread at a third of the price an hour before closing. Students and families now come especially at that time. The shop earns a little money, and far less food ends up in the bin.
+? Why did the manager not simply bake less?|Empty shelves annoy late customers.|Bread was very cheap.|The bakers refused.
+? When are the cheap bags sold?|an hour before closing|early in the morning|only at weekends
+? What is the result?|less food is thrown away|the shop closed|bread became more expensive
+@B1|Drones over the fields
+On a large farm it can take a whole day to walk round the fields and find a problem. Some farmers now send a small drone instead. From above, a dry patch or a damaged crop is easy to notice because its colour is different. The drone does not solve anything by itself: somebody still has to go there and find out what is wrong. What it saves is the time spent looking.
+? What do farmers use drones for?|to find problems in fields|to plant all the crops|to carry animals
+? How can a problem be noticed from above?|by a different colour|by a loud sound|by the smell
+? What does the drone mainly save?|time spent searching|water|the cost of seeds
+@A1|The postman|Почтальон|Пошташы
+Serik is a postman. He starts work at eight. He has a big blue bag. He walks to many houses every day. He likes people, but he does not like big dogs.
+? What is Serik's job?|a postman|a driver|a cook
+? What colour is his bag?|blue|black|green
+? What does he not like?|big dogs|people|walking
+@A1|A swimming lesson|Урок плавания|Жүзу сабағы
+Aliya is seven. On Saturday she goes to the swimming pool with her father. The water is warm. She can swim a little. Her teacher is very kind. After the lesson she is hungry and eats a banana.
+? When does she go to the pool?|on Saturday|on Monday|on Friday
+? How is the water?|warm|cold|dirty
+? What does she eat after the lesson?|a banana|an apple|bread
+@A1|At the zoo|В зоопарке|Хайуанаттар бағында
+I work at a zoo. In the morning I give food to the animals. The monkeys like fruit. The elephant drinks a lot of water. My favourite animal is the camel. It is big and calm.
+? Where does the speaker work?|at a zoo|at a school|in a shop
+? What do the monkeys like?|fruit|meat|bread
+? What is the favourite animal?|the camel|the elephant|the monkey
+@A1|The bus driver|Водитель автобуса|Автобус жүргізушісі
+My uncle drives a bus. His bus is number twelve. It goes from the park to the hospital. He gets up at five o'clock. He says good morning to everyone. In the evening he is tired.
+? What is the number of the bus?|twelve|five|twenty
+? Where does the bus go?|to the hospital|to the airport|to the zoo
+? When does he get up?|at five|at seven|at ten
+@A1|A birthday cake|Торт на день рождения|Туған күн торты
+Today is my brother's birthday. He is ten. My mother is making a cake. I am helping her. We need eggs, milk and sugar. There is no milk at home, so I am going to the shop.
+? Whose birthday is it?|the brother's|the mother's|the speaker's
+? What is the mother doing?|making a cake|reading a book|washing the floor
+? Why is the speaker going to the shop?|there is no milk|there are no eggs|there is no sugar
+@A1|A small garden|Маленький сад|Кішкентай бақша
+My grandmother has a small garden. There are apple trees and red flowers. There is a long bench too. In summer we drink tea there. My grandmother tells funny stories.
+? What trees are in the garden?|apple trees|orange trees|there are no trees
+? When do they drink tea there?|in summer|in winter|at night
+? Who tells stories?|the grandmother|the father|the speaker
+@A1|My mother is a nurse|Моя мама медсестра|Анам медбике
+My mother is a nurse. She works in a hospital. Sometimes she works at night. She wears a white uniform. She helps sick people. On her free day she sleeps and then we go for a walk.
+? Where does she work?|in a hospital|in a school|at home
+? What does she wear?|a white uniform|a black suit|a red dress
+? What do they do on her free day?|go for a walk|go to work|cook for the hospital
+@A1|Football in the yard|Футбол во дворе|Аулада футбол
+After school the boys play football in the yard. Timur is very fast. Ruslan is tall, so he is the goalkeeper. They do not have a real goal. They use two school bags.
+? Who is fast?|Timur|Ruslan|the teacher
+? Why is Ruslan the goalkeeper?|He is tall.|He is fast.|He is the oldest.
+? What do they use for a goal?|two school bags|two chairs|two trees
+@A1|A train to the village|Поезд в деревню|Ауылға пойыз
+We are on a train. We are going to see my grandfather. The journey is four hours. My sister is sleeping. I am looking out of the window. I can see horses and long fields.
+? Who are they going to see?|the grandfather|a doctor|a friend
+? How long is the journey?|four hours|two hours|one day
+? What is the sister doing?|sleeping|reading|eating
+@A1|The music lesson|Урок музыки|Музыка сабағы
+Dana has a music lesson on Wednesday. She plays the dombyra. It is a Kazakh instrument with two strings. Her teacher is old and patient. Dana practises every evening for twenty minutes.
+? When is the lesson?|on Wednesday|on Sunday|on Thursday
+? How many strings does the dombyra have?|two|six|four
+? How long does she practise every evening?|twenty minutes|two hours|five minutes
+@B2|The four-day experiment
+When a small design firm announced that it would close every Friday, its clients expected missed deadlines. The director had a different worry: that people would simply squeeze five days of pressure into four. For the first month that is more or less what happened. Things improved only after the team looked at where the hours actually went and cancelled most of their regular meetings. By the end of the trial, output was roughly the same as before. The director is careful not to call it a miracle. In her view, the shorter week did not make anyone work faster; it made wasted time impossible to ignore.
+? What did the director fear at first?|that the pressure would just be compressed|that clients would stop paying|that staff would leave
+? What finally improved the situation?|cancelling most regular meetings|hiring more people|working on Fridays again
+? What is the director's conclusion?|The change exposed wasted time.|People began to work much faster.|The trial failed completely.
+@B2|Why the queue feels long
+A hotel once received constant complaints about its slow lifts. Replacing them would have been enormously expensive, so someone suggested putting mirrors in the lobby instead. The complaints largely stopped, although the lifts were no faster than before. Whether the story happened exactly like that is hard to say, but it is often told because the principle is familiar. Waiting with nothing to do feels longer than waiting while occupied. Uncertainty makes it worse: ten minutes on a platform with a clear announcement is easier to bear than five minutes of silence.
+? Why were mirrors suggested?|They were much cheaper than new lifts.|They made the lifts faster.|The guests asked for them.
+? How does the writer treat the story?|as useful but not certainly accurate|as a proven historical fact|as completely invented
+? What makes waiting worse?|not knowing what is happening|having something to look at|hearing announcements
+@B2|Shade is not decoration
+In many cities trees are still treated as something pleasant to add once the serious work is finished. A street with mature trees, however, can be noticeably cooler on a summer afternoon than one without them. The difficulty is that a sapling planted today will offer little shade for years, and the official who paid for it may have left office long before anyone benefits. Young trees also die if nobody waters them through their first summers. Counting how many were planted is therefore a poor measure of success. The better question is how many are still alive after five years.
+? What problem does the writer see with political timing?|Benefits arrive after officials have gone.|Trees grow too quickly.|Voters dislike trees.
+? Why is counting planted trees misleading?|Many may die without care.|The numbers are always false.|Old trees are not counted.
+? Which view does the writer reject?|that trees are mainly decoration|that trees need water|that streets get hot
+@B2|The price of a second life
+A used phone can look like a bargain until the battery fails after a month. Sellers who refurbish devices have realised that what buyers fear is not scratches but the unknown. Some now publish the battery condition, list every replaced part and offer a six-month warranty. Their phones are not the cheapest on the market, yet they sell steadily. It seems that people are prepared to pay a little more if someone else carries the risk. A very low price with no information, by contrast, often makes a careful customer suspicious.
+? What do buyers mainly fear, according to the text?|not knowing the real condition|visible scratches|paying by card
+? What do some sellers now provide?|details of the parts and a warranty|a free second phone|the lowest price available
+? How may a very low price affect a careful buyer?|It raises suspicion.|It guarantees a sale.|It has no effect.
+@B2|On air after midnight
+The community radio station has no paid presenters. Its night programme is run by a retired nurse who plays old songs and reads messages from listeners. Station managers once proposed replacing her with an automatic playlist, which would have cost nothing. They abandoned the idea after looking through the letters. Taxi drivers, security guards and new parents did not mention the music much. What they valued was knowing that somebody else was awake. A playlist could reproduce the songs, but not the sense of company.
+? Who presents the night programme?|a retired nurse|a paid journalist|a taxi driver
+? Why did the managers drop their plan?|The letters showed what listeners valued.|The playlist was too expensive.|The presenter threatened to leave.
+? What did listeners value most?|the feeling of company|the newest songs|the news reports
+@B2|Who reads the small print
+Joining a gym used to require a signature and a photograph. Now some clubs ask for a fingerprint, a phone number and permission to track which machines you use. Most members agree without reading, because the alternative is to walk out. This is why critics argue that such consent means very little: a choice made at the reception desk, with a queue behind you, is hardly a free one. They suggest that clubs should collect only what they need to open the door, and ask separately for everything else.
+? Why do most members agree?|Refusing would mean not joining.|They have studied the terms.|They are paid to agree.
+? Why do critics doubt this consent?|It is not a really free choice.|It is never written down.|It costs extra money.
+? What do the critics propose?|ask separately for non-essential data|close gyms that use phones|collect more information
+@B2|A town that did not want crowds
+After a film was shot there, a quiet mountain town suddenly found itself on every travel list. Cafes doubled their prices and residents could no longer park outside their own homes. The council did not ban visitors. Instead it moved the main car park to the edge of town, limited the number of coaches and promoted walks that started in neighbouring villages. Some shop owners complained that they were losing trade. Others replied that a town nobody wants to live in will not stay attractive for long.
+? What caused the sudden popularity?|a film shot in the town|a new airport|a sports event
+? How did the council respond?|by managing how visitors arrived|by banning tourists|by building a bigger central car park
+? What is the argument of those who supported the council?|The town must remain liveable.|Shops should earn as much as possible.|Films should not be made there.
+@B2|Learning from a watchmaker
+The apprentice expected to repair watches in her first week. She spent it sharpening screwdrivers. Her teacher, a man of few words, would take each one, look at the tip under a glass and hand it back. Only later did she understand that a badly shaped tool damages a screw, and a damaged screw can ruin an afternoon. The lesson was not really about screwdrivers. It was about noticing small faults before they turn into large ones, a habit that is difficult to teach by talking.
+? What did she do in her first week?|sharpened screwdrivers|repaired old watches|served customers
+? Why does a badly shaped tool matter?|It can damage parts.|It is heavier.|It is more expensive.
+? What was the deeper lesson?|to notice small faults early|to talk less at work|to buy better watches
+@B2|The honest product label
+A company that makes backpacks began printing on each label what the bag was not good for. It is not waterproof, one tag admitted, and it is too small for a week of camping. The marketing team had predicted a fall in sales. Returns dropped instead, because fewer people bought the bag for the wrong purpose. It would be a mistake to conclude that customers love bad news. What they appear to appreciate is being able to trust the good news that comes with it.
+? What did the labels describe?|the limits of the product|the price history|the address of the factory
+? What happened after the change?|Fewer bags were returned.|Sales collapsed.|The bag became waterproof.
+? What is the writer's explanation?|Honesty makes the positive claims believable.|Customers enjoy bad news.|People did not read the labels.
+@B2|When the map is too good
+Drivers who follow spoken directions often arrive without any idea of the route they took. This is hardly surprising, since there was no need to build a picture of it. For a delivery in an unfamiliar district, that is a fair bargain. The cost appears when the signal disappears, or when someone wants to know their own city. Giving up the device altogether would be an overreaction. Looking at the whole route before setting off, and then trying to drive part of it from memory, keeps the skill alive at little cost.
+? Why do drivers often not remember the route?|They never needed to picture it.|The routes are too long.|The voice is too quiet.
+? When is following directions a fair bargain?|for a delivery in an unknown area|when learning your own city|when there is no signal
+? What does the writer recommend?|check the route first and recall part of it|stop using navigation entirely|always drive the same way

@@ -1,0 +1,16 @@
+@uncountable|Uncountable nouns: advice, news, money|Неисчисляемые: advice, news, money|Санауға келмейтін зат есімдер: advice, news, money
+E: Some nouns have no plural and no a/an: advice, information, news, money, homework, furniture, water. Use some or much, not a or many. The verb is singular: The news is good.
+R: У некоторых существительных нет множественного числа и нет a/an: advice, information, news, money, homework, furniture, water. Используй some или much, а не a и many. Глагол в единственном числе: The news is good. В русском "новости" и "деньги" во мн. числе, а в английском нет.
+K: Кейбір зат есімдердің көпше түрі де, a/an де жоқ: advice, information, news, money, homework, furniture, water. Some немесе much қолдан, a мен many емес. Етістік жекеше болады: The news is good. Қазақша "жаңалықтар" көпше, ал ағылшынша олай емес.
+x: I need some advice.|Мне нужен совет.|Маған кеңес керек.
+x: The news is good today.|Сегодня хорошие новости.|Бүгін жаңалық жақсы.
+x: How much money do you have?|Сколько у тебя денег?|Сенде қанша ақша бар?
+x: My homework is difficult.|Моё домашнее задание трудное.|Менің үй тапсырмам қиын.
+x: This information is very useful.|Эта информация очень полезна.|Бұл ақпарат өте пайдалы.
+q: Can you give me some ___?|advice|advices|an advice
+q: The news ___ very good today.|is|are|am
+q: I do not have much ___.|money|moneys|a money
+q: I have a lot of ___ today.|homework|homeworks|a homework
+q: She gave me useful ___.|information|informations|an information
+q: We need some new ___ for the flat.|furniture|furnitures|a furniture
+s: Tell about today: what homework, news or advice did you get?|Расскажи о сегодняшнем дне: какое домашнее задание, новости или совет ты получил?|Бүгінгі күн туралы айт: қандай үй тапсырмасы, жаңалық немесе кеңес алдың?

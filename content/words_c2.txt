@@ -1,0 +1,98 @@
+regulatory=connected with official rules=The firm needs regulatory approval.
+cognitive=connected with thinking and learning=Sleep supports cognitive skills.
+provincial=connected with a province, or narrow-minded=He dislikes provincial attitudes.
+merit=a good quality that deserves praise=The idea has some merit.
+rhetoric=persuasive but possibly empty speech=Actions matter more than rhetoric.
+prone=likely to suffer or do something=I am prone to colds.
+accountability=being responsible for actions=The team needs accountability.
+hypothesis=an idea to be tested=We tested the hypothesis.
+correlation=a connection between two things=There is a correlation between sleep and marks.
+commodity=a product traded in bulk=Oil is a key commodity.
+autonomous=able to act independently=Autonomous learners progress faster.
+proposition=a suggestion or statement=It is an attractive proposition.
+synthesis=combining ideas into a whole=The essay is a synthesis of views.
+notorious=famous for something bad=The road is notorious for crashes.
+wholly=completely=I am not wholly convinced.
+methodology=a system of methods=Explain your methodology.
+vicinity=the nearby area=Are there shops in the vicinity?
+phantom=something not real=He felt a phantom vibration.
+incumbent=the current holder of a post=The incumbent lost the vote.
+solitary=alone=He enjoys solitary walks.
+paramount=more important than anything=Safety is paramount.
+reconciliation=becoming friendly again=The talks led to reconciliation.
+proprietary=owned by one company=It uses proprietary software.
+malicious=intended to harm=Block malicious links.
+vocational=connected with job skills=She took a vocational course.
+rift=a serious disagreement=A rift grew between them.
+practitioner=a person who practises a profession=He is a medical practitioner.
+nostalgia=a warm longing for the past=The song filled me with nostalgia.
+proliferation=rapid increase=We see a proliferation of apps.
+equilibrium=a state of balance=Supply and demand reach equilibrium.
+authenticity=being genuine=Check the authenticity of the document.
+eminent=famous and respected=An eminent scientist spoke.
+induce=to cause=Stress can induce headaches.
+subsidy=money paid to lower costs=Farmers receive a subsidy.
+menace=a threat=Fake news is a menace.
+residue=what remains=Wipe off the residue.
+rebound=to recover after a fall=Prices may rebound.
+brink=the point just before=The firm was on the brink of failure.
+mediation=help to settle a dispute=They agreed to mediation.
+diligence=careful hard work=Her diligence paid off.
+reconcile=to make two things agree=It is hard to reconcile the figures.
+myriad=a very large number=There are a myriad of options.
+retrospective=looking back=This is a retrospective study.
+anthology=a collection of writings=I bought an anthology of stories.
+fabrication=an invented story=The claim was a fabrication.
+intrinsic=belonging naturally=Learning has intrinsic value.
+diminish=to become less=The pain will diminish.
+qualitative=about quality, not numbers=We did qualitative research.
+stringent=very strict=The rules are stringent.
+bogus=false=He used a bogus name.
+solitude=being alone and at peace=I value solitude.
+austerity=strict limits on spending=The country introduced austerity.
+emulate=to copy someone admired=Try to emulate good speakers.
+agile=quick and flexible=The team is agile.
+chronological=in order of time=List events in chronological order.
+pervasive=found everywhere=Screens are pervasive today.
+melancholy=a quiet sadness=The music has a melancholy tone.
+anonymity=being unnamed=The source asked for anonymity.
+hinder=to slow or stop progress=Fear can hinder learning.
+punitive=intended to punish=The court ordered punitive damages.
+opaque=not clear or not transparent=The process is opaque.
+palate=the sense of taste=The dish suits my palate.
+ostensibly=apparently but perhaps not really=He came ostensibly to help.
+hindsight=understanding after the event=With hindsight, I see my error.
+uncanny=strange and hard to explain, often impressively so=She has an uncanny memory.
+adept=very skilled=He is adept at languages.
+deterrent=something that discourages=Fines are a deterrent.
+philanthropy=giving to help society=He is known for his philanthropy.
+redundancy=losing a job, or unnecessary repetition=Cut redundancy in your writing.
+ethos=the character of a group=The school has a friendly ethos.
+disperse=to spread apart=The crowd began to disperse.
+denote=to mean or show=A red light denotes danger.
+recourse=the act of turning to something for help=Without a receipt, you have no recourse if the product fails.
+conduit=a channel for passing something=He acted as a conduit for news.
+encompass=to include a wide range=The course encompasses all skills.
+dissemination=spreading information=The dissemination of results was slow.
+knack=a natural skill=She has a knack for teaching.
+hamper=to make difficult=Rain hampered the work.
+lament=to express sorrow=He lamented the lost time.
+impeccable=perfect=Her manners are impeccable.
+jargon=special words of a field=Avoid jargon with beginners.
+meticulous=very careful about detail=He keeps meticulous notes.
+calamity=a disaster=The flood was a calamity.
+fruition=the point when a plan succeeds=The idea came to fruition.
+prolong=to make last longer=Do not prolong the meeting.
+fallacy=a false belief or argument=That is a common fallacy.
+aptitude=natural ability=He has an aptitude for numbers.
+unravel=to solve or come apart=Scientists unravel the mystery.
+indulgence=allowing yourself a pleasure=Chocolate is my indulgence.
+imposition=an unfair demand, or introducing a rule=I hope it is not an imposition.
+arduous=very difficult and tiring=It was an arduous journey.
+condone=to accept bad behaviour=We cannot condone cheating.
+embody=to represent clearly=She embodies the team spirit.
+grievance=a complaint=He filed a grievance.
+mediocrity=being only average=Do not settle for mediocrity.
+diligently=with care and effort=Study diligently.
+proverbial=well known from a saying=It was the proverbial last straw.
+treachery=betrayal of trust=The story ends in treachery.
