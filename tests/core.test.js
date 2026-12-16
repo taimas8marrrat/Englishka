@@ -78,3 +78,29 @@ test('time changes forecast and projection, word match', () => {
   assert.strictEqual(C.matchWords('I have been here', 'i have been here'), 1);
   assert.strictEqual(C.matchWords('I have been here', 'I been there'), 0.5);
 });
+
+test('IELTS bands: chance correction, ranges and plan', () => {
+  assert.equal(C.bandFromScore(30, 'B2'), 5);
+  assert.equal(C.bandFromScore(100, 'B2'), 7);
+  assert.equal(C.bandFromScore(100, 'A2'), 4);
+  assert.equal(C.overall({ listening: 6, reading: 6.5, writing: 5.5, speaking: 6 }), 6);
+  assert.equal(C.overall({ listening: 6, reading: 6, writing: 6.5, speaking: 6.5 }), 6.5);   // 6.25 rounds up
+});
+test('plan: more time means a sooner finish, a close date is flagged', () => {
+  const bands = { listening: 5, reading: 5, writing: 4.5, speaking: 5 };
+  const a = C.plan({ target: 6.5, date: null }, bands, { minutes: 60, perWeek: 5 }, '2026-12-16');
+  const b = C.plan({ target: 6.5, date: null }, bands, { minutes: 120, perWeek: 5 }, '2026-12-16');
+  assert.ok(b.weeksNeeded < a.weeksNeeded);
+  const c = C.plan({ target: 7.5, date: '2027-02-01' }, bands, { minutes: 30, perWeek: 3 }, '2026-12-16');
+  assert.equal(c.onTrack, false);
+  assert.equal(C.plan({ target: 4.5, date: null }, bands, { minutes: 30, perWeek: 3 }, '2026-12-16').done, true);
+});
+test('day tasks: weakest skill gets time, minutes add up', () => {
+  const bands = { listening: 6, reading: 6.5, writing: 4.5, speaking: 6 }, g = { target: 7, date: null };
+  for (const m of [15, 30, 45, 60, 90, 120, 180]) {
+    const tasks = C.dayTasks(m, g, bands, {}, 1, 5);
+    assert.equal(tasks.reduce((x, y) => x + y.minutes, 0), m, 'minutes ' + m);
+    assert.equal(new Set(tasks.map(x => x.id)).size, tasks.length);
+  }
+  assert.ok(C.dayTasks(60, g, bands, {}, 1, 5).some(x => x.id === 'writing'));
+});

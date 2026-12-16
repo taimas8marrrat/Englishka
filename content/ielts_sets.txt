@@ -7,11 +7,11 @@ Sleep is not a luxury. With a little planning and some support from schools and 
 ? True, False or Not Given? Teenagers naturally feel sleepy later in the evening than young children do.|True|False|Not Given
 ? True, False or Not Given? Sleeping until noon at the weekend is a good way for teenagers to catch up on lost sleep.|False|True|Not Given
 ? True, False or Not Given? Most teenagers in the world go to bed after midnight.|Not Given|True|False
-? Which is the best heading for paragraph 3?|A change to school hours|Why parents dislike sport|New buses for students|Teachers who fall asleep
-? What is the main idea of the passage?|Teenagers need more sleep than they get, and changes at school and at home can help|Teenagers are lazy and should go to bed earlier|Schools should stop teaching in the morning|Coffee is the main reason teenagers sleep badly
+? Which is the best heading for paragraph 3?|A later start to the school day|Teachers' views on late arrivals|Why bus timetables must change|Why parents dislike evening sport
+? What is the main idea of the passage?|Teenagers need more sleep, and schools and families can help|Teenagers are lazy, so they should simply go to bed much earlier|Schools should stop teaching lessons in the morning completely|Coffee is the main reason that teenagers sleep badly
 ? According to experts, how much sleep do teenagers need each night?|Eight to ten hours|Six to eight hours|Seven to nine hours|Ten to twelve hours
-? In the last paragraph, the phrase "Sleep is not a luxury" means that sleep is|something we really need|something that costs a lot|something only rich people have|something we can easily replace
-? According to the passage, screens are a problem for sleep because their bright light|makes the brain think it is still daytime|makes the eyes feel very hot|gives people too much to read|keeps the bedroom warm
+? According to paragraph 2, why do many teenagers sleep too little on school days?|School begins before their body is ready|They are given too much homework at night|Their parents make them go to bed late|They have to travel very far to school
+? According to the passage, screens are a problem for sleep because their bright light|tells the brain that it is still day|makes the eyes feel hot and very tired|gives people too much to read at night|keeps the bedroom warm all night long
 
 @R|B1|Farming on the Rooftops|Фермы на крышах|Шатырдағы фермалар
 In many large cities there is very little empty land, yet more and more people want fresh local food. One answer is urban farming: growing vegetables and herbs on rooftops, in old buildings and even in car parks. Some of these farms are small gardens run by neighbours, while others are businesses that sell to restaurants and shops.
@@ -22,10 +22,10 @@ Urban farming has limits, though. A rooftop cannot grow enough wheat or rice to 
 ? True, False or Not Given? Growing food in the city can reduce the fuel needed to transport it.|True|False|Not Given
 ? True, False or Not Given? Hydroponic vegetables are usually cheaper than ordinary vegetables.|False|True|Not Given
 ? True, False or Not Given? Rooftop farms make more profit than traditional farms.|Not Given|True|False
-? Which is the best heading for paragraph 2?|Benefits for food and for buildings|The danger of floods|Why food costs more|Farming without soil
-? What is the main idea of the passage?|Urban farming is useful in several ways, but it cannot replace traditional farming|Urban farming is a bad idea for large cities|Hydroponics is the only way to grow food in cities|Rooftop farms will soon feed whole cities
-? According to the passage, why are hydroponic vegetables usually expensive?|The equipment and electricity cost a lot|They need much more water|They take longer to grow|Customers must travel far to buy them
-? In the last paragraph, the word "replacement" means|something that takes the place of another thing|something that is added to another thing|something that is cheaper than another thing|something that is older than another thing
+? Which is the best heading for paragraph 2?|Benefits for food and for buildings|Why rooftop food costs more than other food|Growing plants without any soil|A danger of floods in city streets
+? What is the main idea of the passage?|Urban farming has real benefits but cannot replace ordinary farming|Urban farming is a poor idea for most large cities and should stop|Hydroponics is the only sensible way to grow food in cities today|Rooftop farms will soon be able to feed whole cities easily
+? According to the passage, why are hydroponic vegetables usually expensive?|The equipment and electricity cost a lot|They need much more water than normal crops|They take much longer to grow than normal|Customers must travel far to buy them
+? According to paragraph 5, why can rooftop farms not feed a whole city?|They cannot grow enough wheat or rice|They are not allowed on very busy streets|Their plants always taste worse than others|Most owners are too busy to look after them
 ? One volunteer said that she had spoken to her neighbours more in one summer of gardening than|in the previous ten years|in the previous two years|during all her school years|at any job she had
 
 @R|B1|The Story of the Pencil|История карандаша|Қарындаштың тарихы
@@ -37,10 +37,10 @@ Later improvements were smaller but useful. In the nineteenth century, factories
 ? True, False or Not Given? The first people to use graphite from Borrowdale used it to mark animals.|True|False|Not Given
 ? True, False or Not Given? Modern pencils contain a small piece of real lead.|False|True|Not Given
 ? True, False or Not Given? The French government paid Conté a large sum of money for his idea.|Not Given|True|False
-? Which is the best heading for paragraph 4?|A French way to make better pencils|The first erasers|Shepherds and their sheep|Why lead is dangerous
-? What is the main idea of the passage?|The pencil developed gradually from a natural mineral into the product we know today|The pencil was invented by one person in one year|Pencils are no longer useful in the modern world|France was the first country to make pencils
-? What problem led Conté to find a new way of making pencils?|It was hard for France to buy graphite from England|There was not enough wood in France|People wanted pencils that could be erased|Pencils broke when it rained
-? In paragraph 2, the word "fragile" means|easily broken|very expensive|extremely heavy|hard to find
+? Which is the best heading for paragraph 4?|A French way to make better pencils|Where the first erasers came from|Shepherds and the marks on their sheep|Why the word lead is a mistake
+? What is the main idea of the passage?|The pencil developed step by step from a natural mineral|The pencil was invented by a single clever person in one year|Pencils are no longer useful because screens have replaced them|France was the first country in the world to make pencils
+? What problem led Conté to find a new way of making pencils?|It was hard for France to buy graphite from England|There was not enough good wood to make pencils in France|People wanted pencils that could be erased more easily|Pencils broke too often when it rained in France
+? According to paragraph 2, why was early graphite hard to use?|It was dirty and broke easily|It was far too expensive to buy|It was too heavy for people to hold|It could not make clear marks on paper
 ? By changing the amount of clay, Conté could make pencils that were|harder or softer|cheaper or longer|darker or lighter in colour|thicker or thinner
 
 @R|B2|Learning a Language as an Adult|Изучение языка во взрослом возрасте|Ересек шақта тіл үйрену
@@ -50,13 +50,13 @@ What adults lack is not ability but time and circumstance. A child who learns a 
 Fortunately, there are practical ways to break through. Learners who set small daily goals, such as ten minutes of listening or one short conversation, tend to continue for longer than those who plan occasional marathon sessions. Technology has also made it easier than ever to find speaking partners in other countries, often at no cost. Perhaps most importantly, learners who treat mistakes as useful information rather than as embarrassment usually develop confidence more quickly, and confidence, in turn, leads to more practice. Many successful learners also vary their routines. They might read a news article one day, watch a film the next and write short messages to a friend at the weekend. This variety keeps study interesting and trains different skills at the same time.
 None of this means that learning a language later in life is effortless. Reaching a high level takes years of steady work, and an adult is unlikely to lose every trace of a foreign accent. But it is one thing to say that something is hard and quite another to say that it is impossible. The sooner we stop confusing the two, the more people will discover that the second language they always wanted is within their reach, and that it was never as far away as they were told. Teachers can help, too, by praising effort and communication rather than perfection.
 ? True, False or Not Given? The belief about childhood learning gives people who have not tried to learn a language an excuse.|True|False|Not Given
-? True, False or Not Given? Children always learn grammar more quickly than adults do.|False|True|Not Given
+? True, False or Not Given? In the first months of study, adults never progress faster than children.|False|True|Not Given
 ? True, False or Not Given? Adults who study with a private teacher learn faster than adults who study in a group.|Not Given|True|False
-? Which is the best heading for paragraph 3?|Lack of time and confidence, not talent, holds adults back|Why children are afraid of speaking|How to find speaking partners abroad|The natural limits of adult talent
-? What is the main idea of the passage?|Adults can learn languages successfully, and the belief that they cannot is exaggerated|Children learn languages in exactly the same way as adults|Only people with a special talent can learn a language|Accents are the most important part of speaking a language
-? In paragraph 3, the word "plateau" refers to|a period when progress stops|a place where people study|a method of memorising words|a type of language test
-? What is the writer's attitude to the idea that languages must be learnt in childhood?|Sceptical, although he accepts that it contains some truth|Fully supportive of it|Unsure and unwilling to give an opinion|Amused by people who believe it
-? According to paragraph 4, learners who set small daily goals tend to|continue studying for longer|learn grammar faster|spend less money|avoid making mistakes
+? Which is the best heading for paragraph 3?|Adults lack time and confidence, not talent|Why young children are often afraid of speaking|How to find free speaking partners abroad|The natural limits of adult learning talent
+? What is the main idea of the passage?|Adults can learn languages well, despite the popular belief|Children learn languages in exactly the same way as adults do|Only people with a special talent can learn a language well|Accents are the most important part of speaking a language
+? According to paragraph 3, why do many adult learners stop improving?|They repeat the same safe sentences|They forget most of the grammar they learn|They find the lessons far too difficult|They study too many hours every single day
+? What is the writer's attitude to the idea that languages must be learnt in childhood?|Doubtful, but accepting some truth in it|Fully supportive and keen to defend the idea|Unsure and unwilling to give any opinion|Amused by those who still believe the idea
+? According to paragraph 4, learners who set small daily goals tend to|continue studying for longer|learn grammar rules much faster|spend much less money on lessons|avoid making mistakes when speaking
 
 @R|B2|Why Cities Are Planting Trees|Почему города сажают деревья|Қалалар неге ағаш отырғызады
 Walk through almost any large city on a hot summer afternoon and you will notice something: streets lined with trees feel noticeably cooler than those without. Over the past two decades, many city governments have turned this everyday observation into policy, announcing ambitious plans to plant thousands, or even millions, of new trees. The enthusiasm is understandable, but it deserves a closer look.
@@ -67,11 +67,11 @@ None of this means that tree-planting is a mistake. Trees make streets more plea
 ? True, False or Not Given? Roads and buildings can make a city centre warmer than the countryside around it.|True|False|Not Given
 ? True, False or Not Given? A single tree is enough to remove most of the pollution from the air around a busy road.|False|True|Not Given
 ? True, False or Not Given? Planting trees is cheaper than installing air conditioning in public buildings.|Not Given|True|False
-? According to paragraph 3, why do many newly planted trees die?|They do not receive enough care after planting|They are planted during the winter|Their roots are cut by builders|They cost too much to plant
-? Which is the best heading for paragraph 4?|An uneven spread of green space|The high cost of planting in poor areas|Why parks are better than trees|How to make cities hotter
-? What is the main idea of the passage?|Tree-planting can help cities, but it works only if it is well planned and well maintained|Trees are the only solution to climate change in cities|Cities should stop planting trees because they cause problems|Tree-planting is popular only with politicians
-? In paragraph 2, the word "modest" is closest in meaning to|fairly small|very harmful|completely false|quite shy
-? What is the writer's attitude to city tree-planting schemes?|Positive, but concerned that success is measured in the wrong way|Strongly opposed to them|Indifferent to them|Completely certain that they will succeed
+? According to paragraph 3, why do many newly planted trees die?|They receive too little care once planted|They are planted in the cold winter months|Their roots are cut by builders and workers|They cost too much for councils to plant
+? Which is the best heading for paragraph 4?|An uneven spread of green space|The high cost of planting in poor areas|Why parks are better than trees|Why cities are getting hotter
+? What is the main idea of the passage?|Tree-planting helps cities only if it is planned and looked after well|Trees are the most effective way for cities to cope with climate change and heat|Cities should plant fewer trees because the problems outweigh the benefits|Tree-planting is a popular policy that has little effect on city temperatures
+? According to paragraph 3, what problem can mature trees cause?|Roots can lift pavements and damage pipes|They cool the air less than young trees do|They are much easier to move to new streets|They always grow best in dry climates
+? What is the writer's attitude to city tree-planting schemes?|Favourable, but worried about how success is judged|Opposed, since trees cause more problems than they solve|Indifferent, because trees make little real difference|Certain that every scheme will succeed in the end
 
 @R|B2|Competing for Our Attention|Борьба за наше внимание|Біздің назарымыз үшін бәсеке
 Most people who own a smartphone have experienced the same small scene: you pick it up to check the time, and twenty minutes later you are still scrolling. It is tempting to blame a lack of willpower, but a growing number of critics argue that the problem lies partly with the design of the apps themselves. Many popular services are built by teams whose job is to keep users on the screen for as long as possible. Some surveys suggest that people check their phones dozens of times a day, although the exact figure depends on how it is counted.
@@ -82,11 +82,11 @@ The sensible response, then, is neither panic nor complacency. We should be scep
 ? True, False or Not Given? Some apps are designed so that people spend as much time in them as possible.|True|False|Not Given
 ? True, False or Not Given? All researchers agree that a phone on the desk reduces concentration.|False|True|Not Given
 ? True, False or Not Given? Most people check their phone as soon as they wake up in the morning.|Not Given|True|False
-? Which is the best heading for paragraph 4?|Phones are useful when they are used wisely|Why phones should be banned|The danger of video calls|How relatives help us study
-? What is the main idea of the passage?|Phones are designed to hold our attention, but we can take back some control without rejecting the technology|Smartphones are destroying our ability to think|Apps are a waste of time and should be deleted|People who use phones have no willpower
-? In the last paragraph, the word "complacency" means|being too relaxed about a problem that deserves attention|being very angry about a problem|being unable to solve a problem|being afraid of new technology
-? What is the writer's attitude to the effects of smartphones?|Balanced, accepting both the risks and the benefits|Strongly negative|Entirely positive|Not interested in the subject
-? According to paragraph 3, after an interruption it can take several minutes|to return fully to the original task|to switch off the phone|to read all the messages|to forget what we were doing
+? Which is the best heading for paragraph 4?|Why phones are useful when used well|Why phones should be banned in schools|The hidden danger of video calls|How relatives help us to study
+? What is the main idea of the passage?|Phones hold our attention by design, but we can regain control|Smartphones are destroying our ability to think and concentrate|Apps are a waste of time and everyone should delete them|People who use phones have no willpower and cannot change
+? According to paragraph 2, why do companies give users little reason to put the phone down?|They measure success by time spent in apps|They want people to buy newer phones|They have no idea how people use their apps|They are afraid that new laws will be passed
+? What is the writer's attitude to the effects of smartphones?|Balanced, seeing both risks and benefits|Strongly negative, seeing mainly the dangers|Entirely positive, seeing mainly the benefits|Not interested in the subject at all
+? According to paragraph 3, after an interruption it can take several minutes|to get fully back to the task|to switch off the phone again|to read all the waiting messages|to forget what we were doing
 
 @L|A2|Booking a Swimming Class|Запись на плавание|Жүзуге жазылу
 Good morning, City Sports Centre. How can I help you? "Hello. I would like to join a swimming class for adults, please." "Of course. Can I have your first name?" "It is Aigerim." "And your surname?" "Sadykova. That is S-A-D-Y-K-O-V-A." "Thank you. We have beginner classes on Tuesday and Thursday evenings, and also on Saturday morning." "I work late on Tuesdays, so Thursday is better for me." "No problem. The Thursday class starts at half past six and finishes at seven thirty." "Great. How much is it?" "It was thirty dollars a month last year, but now it is twenty-five dollars a month." "That is fine." "You will also need a swimming hat. You can buy one at reception for four dollars." "OK, I will do that." "Can I have your phone number, please?" "Yes. It is 0 7 7 1, 5 5 6, 2 3 8 1." "Thank you, Aigerim. So that is Thursday at half past six, and you can start next week. See you then!" "Thank you very much. Goodbye."
@@ -103,9 +103,9 @@ Good morning, everyone, and welcome to Riverside Park. My name is Daniel, and I 
 ? What time does the park close on Sundays?|4 p.m.|6 p.m.|8 p.m.
 ? When does the first boat trip leave?|10 a.m.|8 a.m.|2 p.m.
 ? How much is a boat ticket for an adult?|$7|$12|Free
-? Which cafe is open today?|The one next to the playground|The one by the lake|The one at the main gate
-? Where does the guided walk start?|At the information desk|At the wooden pier|At the south gate
-? Where can visitors leave their bicycles?|At the bike park by the south gate|Near the lake|At the information desk
+? Which cafe is open today?|The one next to the playground|The one by the lake and the pier|The one at the main park gate
+? Where does the guided walk start?|At the information desk|At the wooden pier by the lake|At the south gate of the park
+? Where can visitors leave their bicycles?|At the bike park, south gate|In the car park near the lake|At the desk in the main hall
 
 @L|B1|Registering for an English Course|Запись на курс английского|Ағылшын тілі курсына тіркелу
 Good afternoon, Lakeside Language School. How can I help? "Hello, I would like to register for an English course, please." "Certainly. Can I take your name?" "Yes. My name is Marat Bekov." "Could you spell your surname for me?" "It is B-E-K-O-V." "Thank you. And what is your date of birth?" "The fourteenth of March, nineteen ninety-eight. Oh, sorry, that is wrong. I mean the fourth of March." "The fourth of March, nineteen ninety-eight. Got it. Have you taken our placement test?" "Yes, I did it last week. The result was intermediate." "Good. We have intermediate classes on Monday and Wednesday evenings, or on Saturday mornings." "I study at university during the day, so the evening class is better for me." "Fine. The next course starts on the second of February and lasts twelve weeks." "How much does it cost?" "The course fee is two hundred and forty dollars, but students receive a discount of thirty dollars, so you pay two hundred and ten. The textbook is another thirty-five dollars." "I see. And how do I pay?" "You can pay online or at the front desk." "I will pay at the front desk when I collect the book." "Perfect. And your mobile number?" "It is 0 7 0 1, 4 4 2, 9 0 6 5." "Thank you, Mr Bekov. We will see you in February."
@@ -123,27 +123,27 @@ Have you decided what to talk about in our presentation for the environment clas
 ? Which topic do the students choose?|Food waste|Plastic bottles|Water pollution
 ? When is the presentation?|Thursday at ten o'clock|Wednesday at ten o'clock|Thursday at twelve o'clock
 ? How long should the talk be, not counting questions?|12 minutes|15 minutes|3 minutes
-? Why will one student give the introduction?|It has already been written|It is the shortest part|The teacher asked for it
+? Why will one student give the introduction?|It has already been written|It is the shortest part of all|The teacher asked her to do it
 ? What is the maximum number of slides?|8|12|15
 ? Where and when will they practise?|In the library on Tuesday|In room twelve on Thursday|In the laboratory tomorrow
-? According to the speakers, what was the problem with some slides last year?|They had too many words|They had no pictures|They were too short
+? According to the speakers, what was the problem with some slides last year?|They had too many words|They had no pictures at all|They were too short
 
 @L|B1|A Tour of the Harbour Museum|Экскурсия по музею порта|Порт мұражайына экскурсия
 Welcome to the Harbour Museum. I am your guide today, and I will explain how the visit works. The museum has three floors. On the ground floor you will find the ticket desk, the cloakroom and the gift shop. Please leave large bags in the cloakroom. It is free of charge. The first floor is about ships and sailors, and the oldest object there is a wooden boat which is more than three hundred and fifty years old. There is also an activity room for children on this floor, where they can build model ships. The second floor shows life in the old port, with photographs from the early nineteen hundreds, and this is also where you will find the special exhibition about fishing. That exhibition closes at the end of June, so do not miss it. The cafe is on the top floor and has a wonderful view of the harbour. It closes at four, although the museum itself stays open until six. Please remember that you may take photographs, but you must not use a flash, because it can damage old paper and cloth. Our guided tours take forty-five minutes and start at eleven, one and three o'clock. Please stay with the group and ask me any question you like. Shall we begin?
 ? Where is the cloakroom?|On the ground floor|On the first floor|On the top floor
 ? How old is the oldest object in the museum?|More than 350 years old|More than 150 years old|More than 530 years old
-? What can children do in the activity room?|Build model ships|Paint pictures|Watch films
+? What can children do in the activity room?|Build model ships|Paint large pictures|Watch short films
 ? Where is the special exhibition about fishing?|On the second floor|On the first floor|On the ground floor
 ? When does the cafe close?|4 p.m.|6 p.m.|3 p.m.
 ? What is not allowed in the museum?|Using a flash|Taking photographs|Asking questions
 ? How long does a guided tour last?|45 minutes|One hour|35 minutes
 
-@L|B2|Booking a Conference Room|Бронирование конференц-зала|Конференц-залды брондау
+@L|B1|Booking a Conference Room|Бронирование конференц-зала|Конференц-залды брондау
 Good morning, Westfield Conference Centre. How may I help you? "Good morning. My name is Dana Whitcombe, and I would like to book a room for a one-day training event." "Certainly. Could you spell your surname?" "W-H-I-T-C-O-M-B-E." "Thank you. Which company are you calling from?" "Northgate Logistics. That is N-O-R-T-H-G-A-T-E." "And when would you like the room?" "Around the twelfth of November. Actually, that is a Sunday, is it not? Let us make it Monday the thirteenth." "Monday the thirteenth of November. How many people will attend?" "About forty. Hmm, two more managers have just confirmed, so forty-two." "For forty-two, I would suggest the Maple Room, which holds up to fifty. The Oak Room seats only thirty-five." "The Maple Room is fine." "Do you need any equipment?" "A projector, certainly. We will bring our own microphone, so we do not need that." "And catering?" "Lunch for everyone, and coffee in the morning and afternoon." "The room is four hundred and fifty pounds for the day, and lunch is twelve pounds per person." "That is more than we planned. Could you do the room for four hundred?" "I am afraid I cannot change the room price, but I can include the coffee free of charge." "That sounds fair." "We need a deposit of twenty percent within a week, and the rest is due on the day. You can cancel free of charge up to fourteen days before the event." "Good. Please go ahead and confirm the booking."
 ? How is the company name spelled?|N-O-R-T-H-G-A-T-E|N-O-R-T-H-G-A-I-T|N-O-R-T-H-K-A-T-E
 ? On which date will the event take place?|Monday 13 November|Sunday 12 November|Monday 12 November
 ? How many people will attend in the end?|42|40|35
-? Which room does the customer book?|The Maple Room|The Oak Room|A room for fifty people with a stage
+? Which room does the customer book?|The Maple Room|The Oak Room|The largest room in the centre
 ? Which equipment will the company need from the centre?|A projector|A microphone|A projector and a microphone
 ? What will the centre include free of charge?|Coffee|Lunch|The projector
 ? How much must be paid as a deposit?|20 percent|50 percent|14 percent
@@ -151,22 +151,22 @@ Good morning, Westfield Conference Centre. How may I help you? "Good morning. My
 
 @L|B2|Planning a Research Project|Планирование исследовательского проекта|Зерттеу жобасын жоспарлау
 So, we need to decide how to collect our data for the project on noise in the campus library. "I would go for a questionnaire. We could ask around a hundred students how disturbed they feel." "Hmm. The trouble with questionnaires is that people exaggerate. What about measuring the noise ourselves with a phone app?" "That would be objective, but it would not tell us how students feel, and Professor Alvarez said that the project should focus on opinions." "True. Then why not combine both? A short questionnaire and a week of measurements." "That is too much work for two people. The deadline is the twenty-eighth of April, and we also have exams." "All right, a questionnaire only, with perhaps ten minutes of measurements at the busiest time to support the results." "Fine. How many students? A hundred seems a lot." "Let us say eighty. Actually, no, she wants at least a hundred for the results to be reliable." "Right, a hundred, then. When should we hand out the forms?" "On weekdays around noon, when the library is busiest." "Agreed. I am a bit worried about the first question, though. Is the library too noisy? That is a leading question." "You are right. Let us ask, How would you describe the noise level, with a scale from one to five." "Much better. And the report, how long should it be?" "Two thousand words. I will write the introduction and you write the methods." "Fine. Should we show a draft to Professor Alvarez before the deadline?" "Yes, on the fifteenth of April, during her office hours."
-? Which method do the students finally decide to use?|A questionnaire with a few noise measurements|Interviews with library staff|Noise measurements for a whole week
-? Why do they reject using only a phone app?|The project should focus on opinions|It is too expensive|The app is not accurate enough
+? Which method do the students finally decide to use?|A questionnaire with a few noise measurements|Interviews with the library staff and managers|Noise measurements taken for a whole week
+? Why do they reject using only a phone app?|The project should focus on opinions|It is far too expensive for students|The app is not accurate enough indoors
 ? How many students will they ask in the end?|100|80|200
-? When will they hand out the forms?|On weekdays around noon|At weekends|In the evening
-? What is wrong with the question Is the library too noisy?|It is a leading question|It is too long|It is too difficult
-? How will the noise level question be asked?|On a scale from one to five|As a yes or no question|As a written comment
+? When will they hand out the forms?|On weekdays around noon|At weekends in the afternoon|In the evening before closing
+? What is wrong with the question Is the library too noisy?|It is a leading question|It is too long for the form|It is too hard
+? How will the noise level question be asked?|On a scale from one to five|As a yes or no question only|As a short comment
 ? How long should the report be?|2,000 words|1,000 words|5,000 words
 ? When will they show a draft to Professor Alvarez?|15 April|28 April|1 April
 
 @L|B2|Bees in the City|Пчёлы в городе|Қаладағы аралар
 Today I would like to talk about a surprising trend: keeping bees in cities. Over the last fifteen years, beekeeping on rooftops and in gardens has become popular in many capitals, and the main reason is simple. City bees often do better than their countryside cousins. Why is this? First, cities contain a wide variety of flowers. Gardens, parks and street trees bloom at different times, so there is food from early spring until autumn. In farmland, by contrast, bees may face miles of a single crop that flowers for only a few weeks. Second, cities generally use fewer agricultural pesticides, which are a major danger for bees. However, I do not want to give the impression that urban beekeeping is automatically good for nature. A typical hive holds around thirty thousand bees in summer, and each of them needs nectar and pollen. If too many hives are placed in the same neighbourhood, honeybees compete with wild bees, such as bumblebees, which may already struggle to find food. Some researchers therefore argue that planting more flowers is more useful than installing more hives. My own view is that anyone who wants to help bees should plant flowers first, and think about hives afterwards. Finally, a word about honey. Many people expect city honey to taste of one flower, but in fact it is usually a blend of many, so the flavour changes from street to street and from year to year. For next week, please read the first two chapters of the course book and prepare a short summary of the main ideas.
-? According to the lecturer, why do city bees often do well?|There is a wide variety of flowers through the year|There are no other insects in cities|Cities are warmer than farmland all year round|City beekeepers feed their bees sugar
-? What is the problem for bees in farmland?|One crop that flowers for only a few weeks|Too many hives|A lack of water|Too much shade
-? What is one danger for bees that cities generally have less of?|Agricultural pesticides|Cold winters|Wild bees|Traffic noise
+? According to the lecturer, why do city bees often do well?|Flowers bloom at different times of the year|There are no other insects competing in cities|Cities are warmer than farmland all year round|Beekeepers feed them sugar
+? What is the problem for bees in farmland?|One crop that flowers briefly|Too many hives placed in every field|A lack of clean water in summer|Too much shade from tall hedges
+? What is one danger for bees that cities generally have less of?|Agricultural pesticides|Cold winters with little food|Traffic noise from busy roads|Wild bees
 ? About how many bees does a typical hive hold in summer?|30,000|3,000|300,000
-? What may happen if too many hives are in one neighbourhood?|Honeybees compete with wild bees for food|The honey becomes bitter|The hives become too hot|Beekeepers lose their licences
+? What may happen if too many hives are in one neighbourhood?|Honeybees take food from wild bees|The honey becomes bitter and dark|The hives become too hot inside|Beekeepers lose their licences at once
 ? What do some researchers recommend?|Planting more flowers|Building bigger hives|Banning rooftop gardens|Importing foreign bees
 ? What does the lecturer say about city honey?|It is usually a blend of many flowers|It tastes of only one flower|It is always sweeter than country honey|It cannot be sold in shops
-? What must students do for next week?|Read two chapters and write a short summary|Visit a beekeeper|Plant flowers in the university garden|Write an essay of two thousand words
+? What must students do for next week?|Read two chapters and summarise them|Visit a beekeeper in the city centre|Plant flowers in the university garden|Write an essay of two thousand words

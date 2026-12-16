@@ -76,7 +76,7 @@ listen = []
 for l in lines('listen.txt'):
     p = l.split('|'); assert len(p) == 7 and len(set(p[3:])) == 4, l
     listen.append({'level': p[0], 'say': p[1], 'q': p[2], 'a': p[3], 'wrong': p[4:]})
-assert all(sum(x['level'] == l for x in listen) == 5 for l in LEVELS)
+assert all(sum(x['level'] == l for x in listen) == 6 for l in LEVELS)
 
 for x in lessons:
     x['formula'] = formulas[x['id']]
@@ -158,7 +158,7 @@ if (C / 'ielts.txt').exists():
     (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
 if (C / 'ielts_sets.txt').exists():
     sets = []
-    for l in lines('ielts_sets.txt'):
+    for l in merged('ielts_sets'):
         if l[0] == '@' and l[1] in 'RL' and l[2] == '|':
             p = l[1:].split('|'); sets.append({'id': f'I{len(sets)+1}', 'kind': p[0], 'level': p[1], 'title': tri(p[2:5]), 'body': '', 'questions': []})
         elif l.startswith('? '):
@@ -167,6 +167,14 @@ if (C / 'ielts_sets.txt').exists():
         else: sets[-1]['body'] = (sets[-1]['body'] + ' ' + l).strip()
     assert all(x['body'] and len(x['questions']) >= 5 for x in sets)
     (D / 'ielts_sets.json').write_text(json.dumps(sets, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts_sets', len(sets))
+
+# self-assessment criteria for Writing and Speaking: @skill|id|title en|ru|kk then b|band|desc en|ru|kk
+cr = {}
+if (C / 'ielts_criteria.txt').exists():
+    for l in lines('ielts_criteria.txt'):
+        if l[0] == '@': p = l[1:].split('|'); cr.setdefault(p[0], []).append({'id': p[1], 't': tri(p[2:5]), 'b': {}})
+        elif l.startswith('b|'): p = l.split('|'); cr[list(cr)[-1]][-1]['b'][p[1]] = tri(p[2:5])
+(D / 'criteria.json').write_text(json.dumps(cr, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('criteria', {k: len(v) for k, v in cr.items()})
 
 # list of available recordings (app/audio/<id>.mp3); the id comes from the same hash as js/speech.js clipId
 (D / 'audio.json').write_text(json.dumps(sorted(f.stem for f in (R / 'app' / 'audio').glob('*.mp3')) if (R / 'app' / 'audio').exists() else []))

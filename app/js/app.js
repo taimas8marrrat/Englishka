@@ -9,17 +9,22 @@
     words: svg('M4 7h13v13H4zM7 4h13v13M7.5 12h6M7.5 15.5h4'),
     speak: svg('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'),
     me: svg('M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6'),
+    flame: svg('M12 3c.5 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z'),
+    listening: svg('M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z'),
+    reading: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5'),
+    writing: svg('M4 20l1-4L16 5l3 3L8 19zM14 7l3 3'),
+    speaking: svg('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'),
     gear: svg('M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'),
     text: svg('M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7'),
     dialog: svg('M4 5h12v9H9l-4 3v-3H4zM18 9h2v9h-1v2l-3-2h-5v-2'),
     lesson: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5')
   };
 
-  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
+  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, goal: { target: 6.5, date: null, set: false }, bandLog: [], skillMin: {}, diagDone: false, mock: null, mocks: [], start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
   function valid(o) {
     const obj = x => x && typeof x === 'object' && !Array.isArray(x);
     return obj(o) && o.app === 'englishka' && o.v === 1 && obj(o.srs) && obj(o.lessons) && obj(o.finals) && obj(o.days)
-      && Array.isArray(o.mistakes) && Array.isArray(o.custom) && C.MINUTES.includes(o.minutes) && [3, 5, 7].includes(o.perWeek) && ['en-US', 'en-GB'].includes(o.accent) && Number.isFinite(o.talkBest) && Array.isArray(o.recog) && o.recog.every(Number.isFinite) && Array.isArray(o.reviews) && o.reviews.every(r => r && typeof r === 'object') && typeof o.showTr === 'boolean' && ['normal', 'calm', 'rude'].includes(o.tone) && typeof o.voice === 'string' && typeof o.moreListening === 'boolean' && Array.isArray(o.weak) && o.weak.every(w => typeof w === 'string') && (o.lastTest === null || (obj(o.lastTest) && obj(o.lastTest.scores) && Array.isArray(o.lastTest.missed) && o.lastTest.missed.every(obj)))
+      && Array.isArray(o.mistakes) && Array.isArray(o.custom) && C.MINUTES.includes(o.minutes) && Number.isInteger(o.perWeek) && o.perWeek >= 1 && o.perWeek <= 7 && ['en-US', 'en-GB'].includes(o.accent) && Number.isFinite(o.talkBest) && Array.isArray(o.recog) && o.recog.every(Number.isFinite) && Array.isArray(o.reviews) && o.reviews.every(r => r && typeof r === 'object') && typeof o.showTr === 'boolean' && ['normal', 'calm', 'rude'].includes(o.tone) && typeof o.voice === 'string' && typeof o.moreListening === 'boolean' && Array.isArray(o.weak) && o.weak.every(w => typeof w === 'string') && (o.lastTest === null || (obj(o.lastTest) && obj(o.lastTest.scores) && Array.isArray(o.lastTest.missed) && o.lastTest.missed.every(obj)))
       && obj(o.skill) && obj(o.topic) && obj(o.read) && Object.values(o.skill).every(Array.isArray) && Object.values(o.topic).every(Array.isArray)
       && Array.isArray(o.history) && o.history.every(obj) && Array.isArray(o.res) && o.res.every(obj) && Number.isFinite(o.xp) && typeof o.why === 'string'
       && obj(o.habits) && obj(o.tasks) && Array.isArray(o.writings) && o.writings.every(obj)
@@ -29,7 +34,7 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
@@ -46,7 +51,20 @@
   const today = () => C.dayStr();
   const dayRec = () => (S.days[today()] ||= { done: {}, newWords: 0 });
   const gain = n => { S.xp += n; gained += n; dayRec().xp = (dayRec().xp || 0) + n; };
-  const mark = id => { if (!dayRec().done[id]) gain(10); dayRec().done[id] = true; save(); };
+  const ALIAS = { listen: 'listening', speak: 'speaking', write: 'writing' };
+  const mark = id => { if (!dayRec().done[id]) gain(10); dayRec().done[id] = true; if (ALIAS[id]) dayRec().done[ALIAS[id]] = true; save(); };
+  /* IELTS goal: band estimates, minutes per skill and the plan of the day */
+  const bandInfo = () => C.bandsOf(S.bandLog, S.known || 'A1');
+  const bandNums = () => Object.fromEntries(C.IELTS_SKILLS.map(k => [k, bandInfo()[k].band]));
+  const logBand = (skill, band, src) => { S.bandLog = [...S.bandLog, { d: today(), skill, band, src }].slice(-80); save(); };
+  const logMin = (skill, m) => { const r = (S.skillMin[today()] ||= {}); r[skill] = (r[skill] || 0) + m; save(); };
+  const doneMin7 = () => { const o = {}; for (let i = 0; i < 7; i++) { const r = S.skillMin[C.addDays(today(), -i)] || {}; for (const k in r) o[k] = (o[k] || 0) + r[k]; } return o; };
+  const resetPlan = () => { if (S.start && S.days[today()]) delete S.days[today()].plan; save(); };
+  const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
+  const fmtMonth = d => { const x = new Date(d + 'T12:00:00'); return lang() === 'kk' ? `${x.getFullYear()} ${KK_MONTHS[x.getMonth()]}` : x.toLocaleDateString(lang() === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' }); };
+  const fill = (k, o) => Object.entries(o).reduce((a, [x, v]) => a.replace('{' + x + '}', v), t(k));
+  const stepName = id => (id === 'review' ? t('p_review') : id === 'lesson' ? t('p_lesson') : t('it_' + id));
+  let flow = null;   // set while a mock exam is running
   const btn = (action, label, arg = '', cls = '') => `<button type="button" class="btn ${cls}" data-action="${action}" data-arg="${esc(arg)}">${label}</button>`;
   const card = (html, cls = '') => `<section class="card ${cls}">${html}</section>`;
   const sayBtns = text => `<span class="say">${btn('say', t('play'), text, 'small')}${btn('slow', t('slow'), text, 'small ghost')}</span>`;
@@ -69,11 +87,12 @@
   const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>${hint(t('speedNote'))}`;
   const toggle = (k, label, note) => `<label class="switch"><input type="checkbox" data-toggle="${k}" ${S[k] ? 'checked' : ''}> ${t(label)}</label>${hint(t(note))}`;
   const tonePicker = () => `<h3>${t('tone')}</h3><div class="row">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
-  const daySteps = () => C.session(S.minutes, dayNumber(), S.moreListening);
+  const dayPlan = () => { const d = dayRec(); if (!d.plan) { d.plan = C.dayTasks(S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek); save(); } return d.plan; };
+  const daySteps = () => dayPlan();
   // with extra listening a longer plan needs two recordings, not one
   const listenNeed = () => (S.moreListening && S.minutes >= 45 ? 2 : 1);
   const heardOne = () => { const d = dayRec(); d.listened = (d.listened || 0) + 1; if (d.listened >= listenNeed()) mark('listen'); else save(); };
-  const dayComplete = () => { const d = S.days[today()]; return !!d && daySteps().every(s => d.done[s.id]); };
+  const dayComplete = () => { if (!S.start) return false; const d = dayRec(); return daySteps().every(s => d.done[s.id]); };
   const allWords = () => DB.words.concat(S.custom);
   // unfinished words of earlier studied levels stay in the queue after a level up; B1 is English only
   const newLevels = () => C.LEVELS.slice(Math.max(C.LEVELS.indexOf(S.from || S.level), high() ? 2 : 0), C.LEVELS.indexOf(S.level) + 1);
@@ -95,7 +114,7 @@
   const unlocked = l => C.LEVELS.indexOf(l) <= C.LEVELS.indexOf(S.level);
   let timer = null;
 
-  function go(name, extra = {}) { Speech.halt(); audioUrls.forEach(u => URL.revokeObjectURL(u)); audioUrls = []; clearInterval(timer); view = { name, ...extra }; render(); }
+  function go(name, extra = {}) { if (name === 'mock' && S.mock) flow = { kind: 'mock' }; else if (flow && !['skill', 'iset', 'quiz'].includes(name)) flow = null; Speech.halt(); audioUrls.forEach(u => URL.revokeObjectURL(u)); audioUrls = []; clearInterval(timer); view = { name, ...extra }; render(); }
   // animate and scroll up only when the screen really changes, not on every redraw
   function screenKey() { return [S.ui ? 1 : 0, S.start ? 1 : 0, S.known, view.name, view.id, view.name === 'quiz' && run ? run.i : ''].join('|'); }
   function showXp() {
@@ -125,8 +144,11 @@
     $app.insertAdjacentHTML('afterbegin', navigator.onLine ? '' : `<p class="offline" role="status">${t('offlineNow')}</p>`);
     if (!onboarding && view.name === 'lab') showRecordings();
     if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
-    $nav.innerHTML = ['today', 'library', 'words', 'speak', 'me'].map(n =>
-      `<button type="button" data-action="nav" data-arg="${n}" data-testid="nav-${n}" ${(view.name === 'settings' ? 'me' : view.name) === n ? 'aria-current="page"' : ''}>${ICONS[n]}<span>${t(n)}</span></button>`).join('');
+    const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
+    $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
+      const skill = n !== 'today';
+      return `<button type="button" data-action="${skill ? 'skill' : 'nav'}" data-arg="${n}" data-testid="nav-${n}" ${cur === n ? 'aria-current="page"' : ''}>${skill ? ICONS[n] : ICONS.today}<span>${skill ? t('it_' + n) : t('navPlan')}</span></button>`;
+    }).join('');
   }
 
   const STARTER = [
@@ -145,23 +167,35 @@
     if (view.name === 'quiz') return Views.quiz();
     if (view.name === 'result') return Views.result();
     if (view.name === 'listenIntro') return Views.listenIntro();
+    if (view.name === 'skill') return Views.skill();
+    if (view.name === 'goal') return goalHtml(false);
+    if (!S.goal.set) return goalHtml(true);
     if (!S.known) return `<h1>Englishka</h1><p class="lead">${t('welcome')}</p>${hint(t('testHint'))}
       <div class="stack">${btn('test', t('takeTest'), '', 'primary')}${btn('zero', t('beginner'))}</div>`;
-    const f = C.forecast(S.known, S.minutes, S.perWeek);
-    return `<h1>${t('yourLevel')}: ${S.level}</h1>
-      ${timePicker()}
-      ${card(`<p>${t('forecast')}</p><p class="big">${f.level}</p>${hint(t('forecastNote'))}`)}
+    if (!S.diagDone) return diagHub();
+    const bn = bandNums(), info = bandInfo();
+    return `<h1>${t('planTitle')}</h1>
+      ${card(`<div class="goalHead"><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div><div><small>${t('nowBand')}</small><b class="big">${C.overall(info)}</b></div></div>${planLine()}`, 'focus')}
+      ${card(C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('') + hint(t('estNote')))}
+      ${card(`<h3>${t('todayPlan')}</h3>${planText()}${hint(t('planNote'))}`)}
       ${btn('begin', t('start'), '', 'primary huge')}
-      ${btn('test', t('retake'), '', 'ghost')}${levelPicker()}`;
+      ${btn('nav', t('editGoal'), 'goal', 'ghost')}${btn('test', t('retake'), '', 'ghost')}${levelPicker()}`;
+  }
+  function diagHub() {
+    const log = k => S.bandLog.filter(x => x.skill === k && x.src === 'diag').slice(-1)[0];
+    const row = (k, action) => `<div class="mockrow"><span>${t('it_' + k)}</span><b>${log(k) ? log(k).band : '—'}</b>${btn(action, log(k) && (k === 'reading') ? t('diagMore') : t('diagTake'), k, 'small' + (log(k) ? ' ghost' : ' primary'))}</div>`;
+    return `<h1>${t('diagTitle')}</h1><p class="lead">${t('diagLead')}</p>
+      ${card(`<div class="mockrow"><span>${t('diagGrammar')}</span><b>${S.known === 'zero' ? '&lt;A1' : S.known}</b><span></span></div>${row('reading', 'diagGo')}${row('writing', 'diagGo')}${row('speaking', 'diagGo')}`)}
+      ${btn('diagDone', t('buildPlan'), '', 'primary huge')}`;
   }
   const minutesLabel = m => (m < 90 ? `${m} ${t('min')}` : `${m / 60} ${t('hour')}`);
   const planText = () => {
     const p = C.profile(S.minutes);
-    return `<p class="muted">${C.session(S.minutes, 1, S.moreListening).map(b => `${t('p_' + b.id)} ${b.minutes} ${t('min')}`).join(' · ')}</p>
+    return `<p class="muted">${C.dayTasks(S.minutes, S.goal, bandNums(), {}, 2, S.perWeek).map(b => `${stepName(b.id)} ${b.minutes} ${t('min')}`).join(' · ')}</p>
       <p class="muted">${t('newPerDay')}: ${p.words} + ${p.life} ${t('lifePhrases')}</p>`;
   };
   const timePicker = () => `<h2>${t('howMuch')}</h2><div class="row wrap">${C.MINUTES.map(m => btn('minutes', minutesLabel(m), m, S.minutes === m ? 'primary' : '')).join('')}</div>
-    <h3>${t('perWeek')}</h3><div class="row">${[3, 5, 7].map(n => btn('perWeek', String(n), n, S.perWeek === n ? 'primary' : '')).join('')}</div>${planText()}`;
+    <h3>${t('perWeek')}</h3><div class="row">${[3, 4, 5, 6, 7].map(n => btn('perWeek', String(n), n, S.perWeek === n ? 'primary' : '')).join('')}</div>${planText()}`;
 
   /* ---------- quiz engine (placement, lesson, level test, mistakes, dialog) ---------- */
   const choice = (q, a, wrong, extra = {}) => ({ type: 'choice', q, a, options: C.shuffle([a, ...wrong]), ...extra });
@@ -216,7 +250,7 @@
   function advance() {
     run.answered = null; run.i++;
     const prev = run.items[run.i - 1];
-    const need = { placement: 9, listening: 4 }[run.kind];
+    const need = { placement: 8, listening: 4 }[run.kind];
     if (need && run.items[run.i] && run.items[run.i].level !== prev.level && (run.scores[prev.level] || 0) < need) run.i = run.items.length;
     if (run.i < run.items.length) { render(); if (run.kind === 'listening') Speech.halt(); return; }
     const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.items.length));
@@ -239,7 +273,15 @@
     }
     if (run.kind === 'dialog') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     if (run.kind === 'lesson' && run.pct < 80) save();
-    if (run.kind === 'ielts') { if (pct >= 60) (S.read ||= {})[run.id] = true; if (run.tab === 'listening') heardOne(); }
+    if (run.kind === 'ielts') {
+      if (pct >= 60) (S.read ||= {})[run.id] = true;
+      const x = DB.ielts_sets.find(y => y.id === run.id);
+      if (x) {
+        const sk = x.kind === 'R' ? 'reading' : 'listening', band = C.bandFromScore(pct, x.level);
+        run.band = band; logBand(sk, band, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'set'); logMin(sk, x.kind === 'R' ? 20 : 15); if (S.start) mark(sk);
+        if (flow?.kind === 'mock' && S.mock) S.mock.bands[sk] = band;
+      }
+    }
     if (run.kind === 'text') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
     save(); render();
   }
@@ -256,6 +298,7 @@
     const count = {};
     missed.forEach(m => { if (m.lesson) count[m.lesson] = (count[m.lesson] || 0) + 1; });
     S.weak = Object.keys(count).sort((x, y) => count[y] - count[x] || C.LEVELS.indexOf(x.slice(0, 2)) - C.LEVELS.indexOf(y.slice(0, 2)));
+    if (heard !== null) logBand('listening', C.cefrBand(heard), 'diag');
     if (heard !== null) S.moreListening = C.LEVELS.indexOf(heard) < C.LEVELS.indexOf(r.known);
     S.lastTest = { scores: grammar.scores, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study };
     save();
@@ -284,7 +327,8 @@
       const L = run.kind === 'lesson' && DB.lessons.find(x => x.id === run.id);
       return `<h1>${t('score')}: ${run.pct}%</h1><div class="ring pop" style="--p:${run.pct}"><b>${run.pct}%</b></div><p class="center">${msg}</p><p class="center muted">${say(run.pct >= 80 ? 'passed' : 'retry')}</p>
         ${L ? card(`<p>${esc(tx(L.task))}</p>${btn('task', t('p_speak'), L.id, 'primary')}`) : ''}
-        ${run.kind === 'ielts' ? btn('nav', t('finish'), 'ielts') : btn('nav', t('finish'), ['dialog', 'text'].includes(run.kind) ? 'speak' : 'today')}`;
+        ${run.kind === 'ielts' && run.band ? card(`<h3>${t('bandFromSet')}</h3><p class="big">${run.band}</p>${hint(t('bandSetNote'))}`) : ''}
+        ${run.kind === 'ielts' ? btn('iret', t('finish'), '', 'primary') : btn('nav', t('finish'), ['dialog', 'text'].includes(run.kind) ? 'speak' : 'today')}`;
     }
     const it = run.items[run.i], a = run.answered;
     let body = '';
@@ -404,17 +448,21 @@
         <radialGradient id="hg${uid}" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="${fur}"/><stop offset="1" stop-color="${shade}"/></radialGradient></defs>
       ${aura}<ellipse cx="100" cy="152" rx="${44 * sc}" ry="5" fill="#6a3de8" opacity=".13"/>
       <g transform="translate(100 148) scale(${sc}) translate(-100 -148)"><g class="body">
-        <g class="tail"><path d="${tailD}" transform="translate(3 4)" fill="none" stroke="${edge}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${fur}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${spot}" stroke-width="15" stroke-dasharray="3 11" opacity=".75"/></g>
+        <g class="tail"><path d="${tailD}" transform="translate(3 4)" fill="none" stroke="${edge}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${fur}" stroke-width="15" stroke-linecap="round"/><path d="${tailD}" fill="none" stroke="${spot}" stroke-width="13" stroke-dasharray="3 10" opacity=".4"/><path d="${tailD}" transform="translate(-1 -3)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".65"/><path d="${tailD}" fill="none" stroke="${spot}" stroke-width="15" stroke-dasharray="3 11" opacity=".75"/></g>
         ${solid(`<rect x="62" y="120" width="17" height="28" rx="8.5" fill="${shade}" stroke="${edge}" stroke-width="1.5"/><rect x="120" y="122" width="17" height="26" rx="8.5" fill="${shade}" stroke="${edge}" stroke-width="1.5"/>`)}
-        ${solid(`<ellipse cx="98" cy="112" rx="52" ry="30" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`).replace(/fill="#f1f3fa"/, `fill="url(#bg${uid})"`)}${spots}
+        ${solid(`<ellipse cx="98" cy="112" rx="52" ry="30" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`).replace(/fill="#f1f3fa"/, `fill="url(#bg${uid})"`)}${spots}<ellipse cx="98" cy="128" rx="38" ry="9" fill="${shade}" opacity=".55"/><path d="M126 108q8 8 4 20M120 112q7 7 4 18" fill="none" stroke="${edge}" stroke-width="1.4" stroke-linecap="round" opacity=".7"/><circle cx="70" cy="132" r="3" fill="none" stroke="${spot}" stroke-width="1.6"/><circle cx="90" cy="135" r="2.6" fill="none" stroke="${spot}" stroke-width="1.6"/><circle cx="141" cy="133" r="3" fill="none" stroke="${spot}" stroke-width="1.6"/>
         <g class="paw">${solid(`<rect x="80" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${edge}" stroke-width="1.5"/><rect x="132" y="122" width="18" height="26" rx="9" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`)}
         <ellipse cx="89" cy="148" rx="11" ry="5" fill="${fur}" stroke="${edge}" stroke-width="1.5"/><ellipse cx="141" cy="148" rx="11" ry="5" fill="${fur}" stroke="${edge}" stroke-width="1.5"/></g>
         <g class="head">${ruff}
-          <g class="ear">${solid(`<circle cx="128" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="128" cy="59" r="4" fill="${spot}"/></g><g class="ear e2">${solid(`<circle cx="164" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="164" cy="59" r="4" fill="${spot}"/></g>
+          <g class="ear">${solid(`<circle cx="128" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="128" cy="59" r="4" fill="${spot}"/><circle cx="128" cy="57" r="2" fill="#f2b8c6"/></g><g class="ear e2">${solid(`<circle cx="164" cy="58" r="9" fill="${fur}" stroke="${spot}" stroke-width="2"/>`)}<circle cx="164" cy="59" r="4" fill="${spot}"/></g>
           ${solid(`<circle cx="146" cy="80" r="27" fill="${fur}" stroke="${edge}" stroke-width="1.5"/>`).replace(/fill="#f1f3fa"/, `fill="url(#hg${uid})"`)}
           <path d="M130 62l4 6M162 62l-4 6M146 56v8" stroke="${spot}" stroke-width="2.4" stroke-linecap="round"/>
           <g class="eyes">${eye(136)}${eye(156)}</g><path d="M142 85h10l-5 5z" fill="#d98fa0"/><path d="${mouth}" fill="none" stroke="#2c3350" stroke-width="2" stroke-linecap="round"/>
-          <path d="M128 88l-14-2M128 92l-14 3M164 88l14-2M164 92l14 3" stroke="${edge}" stroke-width="1.6" stroke-linecap="round"/>${gem}
+          <path d="M128 88l-14-2M128 92l-14 3M164 88l14-2M164 92l14 3" stroke="${edge}" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M121 82l-7 4 8 2M171 82l7 4-8 2M123 94l-6 5 8-1M169 94l6 5-8-1" fill="${fur}" stroke="${edge}" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M130 70q5-4 11-1M162 70q-5-4-11-1" fill="none" stroke="${spot}" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+          ${mood === 'happy' || mood === 'weak' ? '' : '<circle cx="137.8" cy="75" r="1.5" fill="#fff"/><circle cx="157.8" cy="75" r="1.5" fill="#fff"/>'}
+          <ellipse cx="146" cy="88" rx="9" ry="5" fill="${shade}" opacity=".35"/>${gem}
         </g>
       </g></g></svg>`;
   }
@@ -437,6 +485,26 @@
     if (sm) parts.push(`<h3>${t('plainTitle')}</h3><p>${esc(sm[idx3()] || sm[0])}</p>`);
     return parts.length ? card(parts.join(''), 'focus') : '';
   };
+  const topBar = () => `<div class="topbar"><button type="button" class="btn ghost iconbtn" data-action="nav" data-arg="library" aria-label="${esc(t('library'))}" data-testid="top-library">${ICONS.library}<span>${t('library')}</span></button>
+    <button type="button" class="btn ghost iconbtn" data-action="nav" data-arg="me" aria-label="${esc(t('me'))}" data-testid="top-streak">${ICONS.flame}<b>${C.streak(S.days, today())}</b></button>
+    <button type="button" class="btn ghost iconbtn" data-action="nav" data-arg="settings" aria-label="${esc(t('settings'))}" data-testid="top-settings">${ICONS.gear}</button></div>`;
+  const bandBar = (sk, info) => { const pct = x => Math.max(0, Math.min(100, (x - 2.5) / 6.5 * 100)); return `<div class="bandrow"><span>${t('it_' + sk)}</span><b>${info.band}${info.guess ? '~' : ''}</b><div class="bar"><i style="width:${pct(info.band)}%"></i><u style="left:${pct(S.goal.target)}%"></u></div></div>`; };
+  function planLine() {
+    const bn = bandNums(), pl = C.plan(S.goal, bn, S, today());
+    if (pl.done) return `<p>${t('goalReached')}</p>`;
+    const money = { h: pl.hours, w: pl.perWeek, date: fmtMonth(pl.finish) };
+    let out = `<p>${fill('finishAbout', money)}</p>`;
+    if (S.goal.date) {
+      out += pl.onTrack ? `<p class="feedback good">${fill('onTrackMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p>`
+        : `<p class="feedback bad">${fill('behindMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p><p>${pl.reachable ? fill('reachMsg', { band: pl.reachable }) : t('noReach')}</p>`;
+    }
+    return out;
+  }
+  // the next practice set for a skill: the level the current band calls for, not yet done
+  function nextSet(sk) {
+    const kind = sk === 'reading' ? 'R' : 'L', all = (DB.ielts_sets || []).filter(x => x.kind === kind), lv = C.levelForBand(bandNums()[sk]);
+    return all.find(x => x.level === lv && !S.read?.[x.id]) || all.find(x => !S.read?.[x.id]) || all.find(x => x.level === lv) || all[0];
+  }
   const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('resources'), 'res')}</div>`;
   const meter = (name, pct) => `<div class="meter"><span>${name}</span><b>${pct === null ? '—' : pct + '%'}</b><progress max="100" value="${pct || 0}"></progress></div>`;
 
@@ -588,6 +656,51 @@
   }
 
 
+  function isetStart(x, ret) {
+    startRun('ielts', x.questions.map(q => choice(q.q, q.a, q.wrong, { skill: x.kind === 'R' ? 'reading' : 'listening' })), { id: x.id, tab: x.kind === 'R' ? 'reading' : 'listening', lv: x.level, ret });
+  }
+  function rateForm(sk) {
+    const cr = DB.criteria?.[sk] || [];
+    if (!cr.length) return '';
+    if (view.rated) return card(`<h3>${t('yourBand')}</h3><p class="big">${view.rated}</p><p class="muted">${t('ratingSaved')}</p>${!S.start ? btn('nav', t('continueBtn'), 'today', 'primary') : flow ? btn('nav', t('continueBtn'), 'mock', 'primary') : ''}`, 'focus');
+    return `<form data-form="irate" class="card"><input type="hidden" name="sk" value="${sk}"><h3>${t('rateTitle')}</h3><p class="muted">${t('rateHint')}</p>
+      ${cr.map(c => `<label>${esc(tx(c.t))}<select name="${c.id}" required><option value="">—</option>${[4, 5, 6, 7, 8, 9].map(b => `<option value="${b}">${b === 4 ? t('below5') : b === 9 ? '9' : b}</option>`).join('')}</select></label>
+        <details class="hint"><summary><i>?</i>${t('whatBands')}</summary><div><ul>${[4, 5, 6, 7, 8, 9].map(b => (c.b[b] ? `<li><b>${b}</b> ${esc(tx(c.b[b]))}</li>` : '')).join('')}</ul></div></details>`).join('')}
+      <label>${t('aiBand')}<input name="ai" type="number" min="3" max="9" step="0.5" inputmode="decimal"></label><button class="btn primary">${t('rateSave')}</button></form>`;
+  }
+  function practice(sk, lv) {
+    const I = DB.ielts || {};
+    const chips = `<div class="chips">${['A2', 'B1', 'B2'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
+    if (sk === 'reading' || sk === 'listening') {
+      const kind = sk === 'reading' ? 'R' : 'L', sets = (DB.ielts_sets || []).filter(x => x.kind === kind && x.level === lv), nx = sets.find(x => !S.read?.[x.id]);
+      return `${chips}${nx ? btn('iset', `${t('nextSet')}: ${esc(tx(nx.title))}`, nx.id, 'primary huge') : ''}
+        <div class="stack">${sets.length ? sets.map(x => btn('iset', `<span class="num">${ICONS[sk]}</span><span class="grow">${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level} · ${x.questions.length}</small>`, x.id, 'item rich')).join('') : `<p class="muted">${t('noItems')}</p>`}</div>${hint(t('setsHint'))}`;
+    }
+    const parts = sk === 'speaking' ? ['sp1', 'sp2', 'sp3'] : ['w1', 'w2'];
+    const avail = parts.filter(p => (I[p]?.[lv] || []).length), part = avail.includes(view.part) ? view.part : avail[0];
+    const list = part ? I[part][lv] : [], item = list.length ? list[(view.i || 0) % list.length] : null;
+    if (!item) return `${chips}<p class="muted">${t('noItems')}</p>`;
+    if (sk === 'writing') view.ptext = tx(item);
+    const res = view.result;
+    return `${chips}<div class="chips">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
+      ${card(`<p class="question">${esc(tx(item))}</p><p class="muted">${t(sk === 'speaking' ? 'spRec' + part.slice(2) : 'wRec' + part.slice(1))}</p>
+        ${sk === 'speaking' ? `${btn('inext', t('nextPrompt'), '', 'primary')}${btn('nav', t('toLab'), 'lab')}`
+          : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
+      ${sk === 'writing' && res ? card(`<h3>${res.words} / ${res.minWords} ${t('wordsCount')}</h3><p>${t('linkersUsed')}: ${res.linkers.length ? esc(res.linkers.join(', ')) : '—'}</p>
+        ${res.issues.length ? `<ul>${res.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}
+      ${sk === 'speaking' || res ? rateForm(sk) : ''}`;
+  }
+  function goalHtml(onboarding) {
+    const g = S.goal, bn = bandNums();
+    return `${onboarding ? '' : btn('nav', t('back'), 'today', 'ghost')}<h1>${t('goalTitle')}</h1>
+      <h2>${t('goalTarget')}</h2><div class="chips">${C.TARGETS.map(n => btn('target', String(n), n, g.target === n ? 'primary small' : 'small')).join('')}</div>
+      <h2>${t('goalWhen')}</h2><div class="chips">${btn('noDate', t('noDate'), '', !g.date ? 'primary small' : 'small')}${[1, 2, 3, 6, 12].map(n => btn('inMonths', n === 12 ? `1 ${t('yr')}` : `${n} ${t('mon')}`, n, 'small')).join('')}</div>
+      ${!g.date ? `<p class="muted">${t('noDateNote')}</p>` : ''}<form data-form="goaldate" class="row"><label>${t('exactDate')}<input type="date" name="d" min="${C.addDays(today(), 1)}" value="${g.date || ''}"></label><button class="btn small">OK</button></form>
+      ${g.date ? `<p class="muted">${fmtMonth(g.date)}</p>` : ''}
+      ${timePicker()}${card(planLine(), 'focus')}
+      ${onboarding ? btn('goalDone', t('next'), '', 'primary huge') : ''}`;
+  }
+
   const Views = {
     listenIntro() {
       return `<h1>${t('listenPart')}</h1>${card(`<p>${t('listenIntro')}</p>${hint(t('listenMore'), t('more_info'))}`)}
@@ -599,9 +712,9 @@
       return `<h1>${t('testDone')}</h1>
         ${card(`<p>${t('confirmed')}</p><p class="big">${view.known === 'zero' ? t('belowA1') : view.known}</p><p>${t('courseStarts')}: <b>${view.study}</b></p>`, 'focus')}
         ${card(C.LEVELS.map(l => { const n = view.scores[l];
-          const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 9;
-          return `<div class="meter ${!reached ? 'off' : (n || 0) >= 9 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
-        ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 5`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
+          const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 8;
+          return `<div class="meter ${!reached ? 'off' : (n || 0) >= 8 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
+        ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 6`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
         ${weakBlock(view.missed)}
         ${!S.start ? btn('toPlan', t('next'), '', 'primary huge')
           : same ? btn('nav', t('finish'), 'today', 'primary huge')
@@ -617,7 +730,7 @@
         ${btn('nav', t('finish'), 'today', 'ghost')}`;
     },
     library() {
-      return `<div class="top"><h1>${t('library')}</h1>${princBtn('library')}</div>${hint(t('libraryHint'))}` + BLOCKS.map(([id, lv, focus]) => {
+      return `${btn('nav', t('back'), 'today', 'ghost')}<div class="top"><h1>${t('library')}</h1>${princBtn('library')}</div>${hint(t('libraryHint'))}<div class="hub">${btn('nav', t('words'), 'words')}${btn('nav', t('speak'), 'speak')}${btn('nav', t('me'), 'me')}${btn('nav', t('more'), 'more')}</div>` + BLOCKS.map(([id, lv, focus]) => {
         const ls = DB.lessons.filter(x => lv.includes(x.level)), done = ls.filter(x => S.lessons[x.id]?.passed).length;
         const tn = DB.texts.filter(x => lv.includes(x.level)).length, dn = DB.dialogs.filter(x => lv.includes(x.level)).length;
         return `<button type="button" class="shelf shelf-${id.toLowerCase()} ${focus ? 'focusShelf' : ''}" data-action="shelf" data-arg="${id}">
@@ -821,25 +934,49 @@
     },
     iset() {
       const x = (DB.ielts_sets || []).find(y => y.id === view.id);
-      if (!x) return btn('nav', t('back'), 'ielts', 'ghost');
+      if (!x) return btn('iback', t('back'), '', 'ghost');
       const R = x.kind === 'R', left = 2 - (view.plays || 0);
-      return `${btn('nav', t('back'), 'ielts', 'ghost')}<h1>${esc(tx(x.title))}</h1><p class="muted">${x.level} · ${x.questions.length}</p>
+      return `${btn('iback', t('back'), '', 'ghost')}<h1>${esc(tx(x.title))}</h1><p class="muted">${x.level} · ${x.questions.length}</p>
         ${R ? card(`<p class="en passage">${esc(x.body)}</p>`) : `<button type="button" class="btn primary huge" data-action="iplay" ${left <= 0 ? 'disabled' : ''}>${t('playScript')} · ${Math.max(0, left)} ${t('playsLeft')}</button>`}
         ${btn('isetQuiz', t('startSet'), x.id, 'primary huge')}`;
     },
     quiz: quizView,
     today() {
-      const d = dayRec(), dayNo = dayNumber(), steps = daySteps();
-      const at = steps.findIndex(s => !d.done[s.id]), step = steps[at];
-      const month = C.project(S.known, S.minutes, S.perWeek, 1), now = lifePct(), then = Math.min(100, Math.round(now + 100 * month.life / lifeItems().length));
-      return `${petCall()}<div class="top"><h1>${t('day')} ${dayNo} <small>/ 90</small></h1>${gearBtn()}</div><div class="row center-y"><span class="muted">${S.level} · ${C.streak(S.days, today())} ${t('streak')} · ${minutesLabel(S.minutes)}</span>${princBtn('today')}</div>
-        ${card(`<div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div><ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${d.done[s.id] ? '✓ ' : ''}${t('p_' + s.id)} <small>${s.minutes} ${t('min')}</small>${s.id === 'listen' && S.moreListening && !d.done[s.id] ? `<br><small>${t('boosted')}${listenNeed() > 1 ? ` · ${d.listened || 0}/${listenNeed()} ${t('recordings')}` : ''}</small>` : ''}${s.id === 'lesson' && !d.done[s.id] && weakLesson() ? `<br><small>${esc(tx(weakLesson().title))} · ${t('fromTest')}</small>` : ''}</li>`).join('')}</ol>
-          ${step ? `${btn('startStep', at === 0 ? t('startSession') : `${t('continueS')}: ${t('p_' + step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
-            : `<p class="feedback good">${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}`}`, 'focus')}
+      const d = dayRec(), steps = daySteps(), at = steps.findIndex(s => !d.done[s.id]), step = steps[at];
+      const info = bandInfo(), ov = C.overall(info), last = S.mocks[0];
+      const gd = S.goal.date ? ` · ${fmtMonth(S.goal.date)}` : '';
+      return `${petCall()}${topBar()}
+        ${card(`<div class="goalHead"><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div><div><small>${t('nowBand')}</small><b class="big">${ov}</b></div><div class="grow"><small>${t('day')} ${dayNumber()}${gd}</small></div></div>
+          ${planLine()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
+        ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
+        ${card(`<h3>${t('todayPlan')}</h3><div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div>
+          <ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${stepName(s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
+          ${step ? `${btn('planGo', `${at === 0 ? t('startSession') : t('continueS')}: ${stepName(step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
+            : `<p class="feedback good">${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}`}${hint(t('planNote'))}`, 'focus')}
+        ${card(`<h3>${t('mockTitle')}</h3>${last ? `<p>${t('mockLast')}: <b>${last.overall}</b> · ${last.d}</p>` : ''}${btn('nav', S.mock ? t('continueBtn') : t('mockStart'), 'mock', 'primary')}`)}
         ${petCard(false)}
-        ${card(`<p>${cheer()}</p>${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}<br>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : btn('nav', t('whyAsk'), 'awards', 'ghost small')}`)}
-        ${card(`<p>${t('r_life')}: <b>${now}%</b></p><p class="muted">${t('inMonth')}: ${then}%</p>${btn('nav', t('skills'), 'skills')}`)}
-        <div class="hub">${btn('nav', t('library'), 'library')}${btn('nav', t('more'), 'more')}</div>`;
+        ${card(`<p>${cheer()}</p>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : ''}${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}`)}`;
+    },
+    skill() {
+      const sk = view.skill, info = bandInfo()[sk], lv = view.lv || C.levelForBand(info.band);
+      const hist = S.bandLog.filter(x => x.skill === sk).slice(-5).reverse();
+      const head = !S.start ? btn('nav', t('back'), 'today', 'ghost') : flow ? btn('nav', t('back'), 'mock', 'ghost') : topBar();
+      return `${head}<h1>${t('it_' + sk)}</h1>
+        ${card(`<div class="goalHead"><div><small>${t('nowBand')}</small><b class="big">${info.band}${info.guess ? '~' : ''}</b></div><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div></div>${info.guess ? hint(t('estNote')) : ''}`)}
+        ${practice(sk, lv)}
+        ${hist.length ? card(`<h3>${t('bandHistory')}</h3><ul>${hist.map(x => `<li>${x.d} · <b>${x.band}</b> · ${t('src_' + x.src)}</li>`).join('')}</ul>`) : ''}`;
+    },
+    goal() {
+      return goalHtml(false);
+    },
+    mock() {
+      const m = S.mock, last = S.mocks[0];
+      if (!m) return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('mockTitle')}</h1>${card(`<p>${t('mockText')}</p>${btn('mockStart', t('mockStart'), '', 'primary huge')}`)}
+        ${S.mocks.length ? card(`<h3>${t('mockLast')}</h3>${S.mocks.slice(0, 5).map(x => `<p>${x.d} · ${t('mockOverall')} <b>${x.overall}</b> · ${C.IELTS_SKILLS.map(k => `${t('it_' + k)[0]} ${x.bands[k]}`).join(' · ')}</p>`).join('')}`) : ''}`;
+      const done = Object.keys(m.bands).length;
+      return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('mockTitle')}</h1>${hint(t('mockText'))}
+        ${card(C.IELTS_SKILLS.map(k => `<div class="mockrow"><span>${t('it_' + k)}</span><b>${m.bands[k] ?? t('mockTodo')}</b>${btn('mockGo', m.bands[k] ? t('mockRedo') : t('mockDo'), k, 'small' + (m.bands[k] ? ' ghost' : ' primary'))}</div>`).join(''))}
+        ${done >= 2 ? btn('mockFinish', t('mockFinish'), '', 'primary huge') : `<p class="muted">${t('mockNeed')}</p>`}`;
     },
     course() {
       return `<div class="top"><h1>${t('course')}</h1>${princBtn('course')}</div>${hint(t('coreNote'))}` + C.LEVELS.map(l => {
@@ -861,7 +998,7 @@
     words() {
       const q = queue();
       const learned = Object.entries(S.srs).filter(([k, c]) => !k.startsWith('f:') && c.box >= 3).length;
-      const head = `<div class="top"><h1>${t('words')}</h1>${princBtn('words')}</div>
+      const head = `${btn('nav', t('back'), 'library', 'ghost')}<div class="top"><h1>${t('words')}</h1>${princBtn('words')}</div>
         <div class="chips">${['mix', 'type', 'choose'].map(k => btn('wmode', t('wm_' + k), k, S.wmode === k ? 'primary small' : 'small')).join('')}</div>
         <p class="muted">${learned} ${t('learned')} · ${q.length}</p>`;
       const w = q[0];
@@ -876,7 +1013,7 @@
       const ds = DB.dialogs.filter(x => unlocked(x.level)).sort(nextFirst), readList = DB.texts.filter(x => unlocked(x.level)).sort(nextFirst);
       // a short list: the next recordings to do, the rest on request
       const short = list => (view.all ? list : list.slice(0, 5));
-      return `<div class="top"><h1>${t('speak')}</h1>${princBtn('speak')}</div>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
+      return `${btn('nav', t('back'), 'library', 'ghost')}<div class="top"><h1>${t('speak')}</h1>${princBtn('speak')}</div>${btn('nav', t('lab'), 'lab', 'primary huge')}${hint(t('speakHow'))}
         <h2>${t('texts')}</h2><div class="stack">${short(readList).map(textBtn).join('')}</div>
         <h2>${t('dialogs')}</h2><div class="stack">${short(ds).map(dialogBtn).join('')}</div>
         ${view.all ? '' : btn('showAll', `${t('showAll')} (${readList.length + ds.length})`, '', 'ghost')}
@@ -909,7 +1046,8 @@
       const f = C.forecast(S.known, S.minutes, S.perWeek);
       const learned = Object.entries(S.srs).filter(([k, c]) => !k.startsWith('f:') && c.box >= 3).length;
       const pr = problems();
-      return `<div class="top"><h1>${t('me')}</h1>${gearBtn()}</div>${petCard(true)}${playerBar()}${btn('nav', t('skills'), 'skills', 'primary huge')}
+      const info = bandInfo();
+      return `${btn('nav', t('back'), 'today', 'ghost')}<div class="top"><h1>${t('me')}</h1>${gearBtn()}</div>${petCard(true)}${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}`)}${playerBar()}${btn('nav', t('skills'), 'skills', 'primary huge')}
         ${card(`<h2>${t('current')}</h2>${C.SKILLS.map(k => meter(t('sk_' + k), C.accuracy(S.skill[k]))).join('')}
           ${hint(t('currentNote'))}<p>${t('learned')}: ${learned} · ${t('week')}: ${C.lastDays(S.days, today())}/7</p>`)}
         ${S.lastTest ? btn('reviewTest', t('reviewLast')) : ''}
@@ -918,7 +1056,8 @@
           <p>${C.streak(S.days, today())} ${t('streak')}</p><p>${t('forecast')}: <b>${f.level}</b></p>${hint(t('forecastNote'))}`)}`;
     },
     settings() {
-      return `${btn('nav', t('back'), 'me', 'ghost')}<h1>${t('settings')}</h1>
+      return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('settings')}</h1>
+        ${card(`<h2>${t('goalTitle')}: ${S.goal.target}</h2>${btn('nav', t('editGoal'), 'goal')}`)}
         ${card(`<h2>${t('secListen')}</h2>${charPicker()}${speedPicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>`)}
         ${voicePicker()}
         ${card(`<h2>${t('secAids')}</h2>${toggle('simple', 'simpleToggle', 'simpleNote')}${toggle('logic', 'logicToggle', 'logicNote')}${tonePicker()}`)}
@@ -944,8 +1083,41 @@
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
     test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] }))),
-    minutes: a => { S.minutes = Number(a); view.sim = null; save(); render(); },
-    perWeek: a => { S.perWeek = Number(a); save(); render(); },
+    minutes: a => { S.minutes = Number(a); view.sim = null; resetPlan(); render(); },
+    perWeek: a => { S.perWeek = Number(a); resetPlan(); render(); },
+    target: a => { S.goal.target = Number(a); resetPlan(); render(); },
+    noDate: () => { S.goal.date = null; resetPlan(); render(); },
+    inMonths: a => { const d = new Date(today() + 'T12:00:00'); d.setMonth(d.getMonth() + Number(a)); S.goal.date = C.dayStr(d); resetPlan(); render(); },
+    goalDone: () => { S.goal.set = true; save(); render(); },
+    skill: a => go('skill', { skill: a }),
+    planGo: a => {
+      if (a === 'review') return go('words');
+      if (a === 'lesson') { const L = nextLesson(); return L ? go('lesson', { id: L.id }) : go('library'); }
+      if (a === 'listening' || a === 'reading') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'today' } }); }
+      go('skill', { skill: a });
+    },
+    mockStart: () => { S.mock = { d: today(), bands: {} }; save(); go('mock'); },
+    mockGo: a => {
+      flow = { kind: 'mock' };
+      if (a === 'reading' || a === 'listening') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'mock' } }); }
+      go('skill', { skill: a, lv: C.levelForBand(bandNums()[a]) });
+    },
+    mockFinish: () => {
+      const m = S.mock, bn = bandNums(), bands = {};
+      C.IELTS_SKILLS.forEach(k => { bands[k] = m.bands[k] ?? bn[k]; });
+      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; resetPlan(); gain(30); go('mock');
+    },
+    diagGo: a => {
+      if (a === 'reading') {
+        const had = S.bandLog.filter(x => x.skill === 'reading' && x.src === 'diag').slice(-1)[0], lv = had ? C.levelForBand(had.band + (had.band >= 5 ? .5 : 0)) : 'B1';
+        const x = (DB.ielts_sets || []).find(y => y.kind === 'R' && y.level === lv && !S.read?.[y.id]) || (DB.ielts_sets || []).find(y => y.kind === 'R' && y.level === lv);
+        if (x) return isetStart(x, { name: 'today' });
+      }
+      go('skill', { skill: a, lv: 'B1' });
+    },
+    diagDone: () => { S.diagDone = true; save(); render(); },
+    iback: () => { const r = view.ret || { name: 'ielts' }; go(r.name, r); },
+    iret: () => { const r = run?.ret || { name: 'ielts' }; run = null; go(flow?.kind === 'mock' ? 'mock' : r.name, flow?.kind === 'mock' ? {} : r); },
     shelf: a => go('shelf', { id: a }),
     pack: a => go('pack', { id: a }),
     startStep: a => go(...[stepTarget(a)].map(([n, id]) => [n, id ? { id } : {}])[0]),
@@ -1037,13 +1209,13 @@
     speed: a => { S.speed = a; save(); render(); actions.voiceTest(); },
     guide: a => go('guide', { id: a }),
     itab: a => { view.tab = a; view.i = 0; view.part = null; view.result = null; view.text = ''; render(); },
-    ilevel: a => { view.lv = a; view.i = 0; view.part = null; render(); },
-    ipart: a => { view.part = a; view.i = 0; view.result = null; render(); },
-    inext: () => { view.i = (view.i || 0) + 1; view.result = null; view.text = ''; render(); },
-    iset: a => go('iset', { id: a, back: view.name, tab: view.tab, lv: view.lv }),
+    ilevel: a => { view.lv = a; view.i = 0; view.part = null; view.rated = null; view.result = null; render(); },
+    ipart: a => { view.part = a; view.i = 0; view.result = null; view.rated = null; render(); },
+    inext: () => { view.i = (view.i || 0) + 1; view.result = null; view.rated = null; view.text = ''; render(); },
+    iset: a => go('iset', { id: a, ret: view.ret || { name: view.name, skill: view.skill, tab: view.tab, lv: view.lv } }),
     iplay: () => { const x = DB.ielts_sets.find(y => y.id === view.id); if ((view.plays || 0) >= 2) return; if (Speech.say(x.body, rate() * .95)) { view.plays = (view.plays || 0) + 1; render(); } else alert(t('noVoice')); },
-    isetQuiz: a => { const x = DB.ielts_sets.find(y => y.id === a); startRun('ielts', x.questions.map(q => choice(q.q, q.a, q.wrong, { skill: x.kind === 'R' ? 'reading' : 'listening' })), { id: a, tab: x.kind === 'R' ? 'reading' : 'listening', lv: x.level }); },
-    petPoke: (a, el) => { const p = el && el.closest ? el.closest('.pet') : document.querySelector('.pet'); if (!p) return; p.classList.remove('poke'); void p.offsetWidth; p.classList.add('poke'); },
+    isetQuiz: a => { isetStart(DB.ielts_sets.find(y => y.id === a), view.ret); },
+    petPoke: (a, el) => { const p = el && el.closest ? el.closest('.pet') : document.querySelector('.pet'); if (!p || p.classList.contains('poke') || window._petBusy) return; window._petBusy = true; p.classList.add('poke'); setTimeout(() => { p.classList.remove('poke'); window._petBusy = false; }, 800); },
     petLater: () => { S.petSeen = today(); save(); render(); },
     principle: a => go('principle', { mod: a, from: view.name }),
     wmode: a => { S.wmode = a; save(); view = { name: 'words' }; render(); },
@@ -1102,10 +1274,23 @@
     word: f => { const w = queue()[0]; const v = f.v.value.trim(); if (!v) return; view.shown = true; view.ok = C.normalize(v) === C.normalize(w.w); render(); },
     add: f => { const w = f.w.value.trim(), m = f.m.value.trim(); if (!w || !m) return; S.custom.push({ id: 'my:' + Date.now(), level: 'my', w, meaning: m }); save(); render(); },
     self: f => { ['c1', 'c2', 'c3'].forEach(k => C.record(S, 'speaking', null, f[k].checked)); mark('speak'); go('today'); },
+    irate: f => {
+      const sk = f.sk.value, cr = DB.criteria?.[sk] || [];
+      if (!cr.length) return;
+      let b = cr.reduce((a, c) => a + Number(f[c.id].value), 0) / cr.length;
+      const ai = parseFloat(String(f.ai.value).replace(',', '.'));
+      if (ai >= 2 && ai <= 9) b = (b + ai * 1.5) / 2.5; else b -= .5;   // self-ratings run high
+      if (sk === 'writing' && view.result && view.result.words < view.result.minWords * .8) b -= .5;
+      b = C.clampBand(b);
+      logBand(sk, b, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'self'); logMin(sk, sk === 'writing' ? 25 : 15); if (S.start) { mark(sk); gain(15); }
+      if (flow?.kind === 'mock' && S.mock) S.mock.bands[sk] = b;
+      view.rated = b; save(); render();
+    },
+    goaldate: f => { const d = f.d.value; if (!d || d <= today()) return; S.goal.date = d; resetPlan(); render(); },
     iwriting: f => {
       const text = f.text.value.trim(); if (!text) return;
       const lv = view.lv || ieltsLevel(), prompt = view.ptext || '';
-      view.text = text; view.result = C.checkWriting(text, lv);
+      view.text = text; view.rated = null; view.result = C.checkWriting(text, lv);
       if (view.result.words >= view.result.minWords) {
         const i = S.writings.findIndex(w => w.date === today() && w.prompt === prompt);
         if (i >= 0) S.writings.splice(i, 1); else gain(15);
@@ -1142,6 +1327,17 @@
   };
 
   document.addEventListener('click', e => { const el = e.target.closest('[data-action]'); if (el) actions[el.dataset.action]?.(el.dataset.arg, el); });
+  // press and drag on the leopard: it turns a little (limited angle) and the layers shift for depth
+  let tilt = null;
+  const tiltSet = (el, e) => {
+    const r = el.getBoundingClientRect(), x = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2))), y = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
+    el.style.setProperty('--ry', (x * 14).toFixed(1) + 'deg'); el.style.setProperty('--rx', (-y * 9).toFixed(1) + 'deg');
+    el.style.setProperty('--tx', (x * 7).toFixed(1)); el.style.setProperty('--ty', (y * 5).toFixed(1));
+  };
+  document.addEventListener('pointerdown', e => { const el = e.target.closest?.('.pet'); if (el) { tilt = el; el.classList.add('drag'); tiltSet(el, e); } });
+  document.addEventListener('pointermove', e => { if (tilt) tiltSet(tilt, e); });
+  const tiltEnd = () => { if (!tilt) return; tilt.classList.remove('drag'); ['--ry', '--rx', '--tx', '--ty'].forEach(k => tilt.style.removeProperty(k)); tilt = null; };
+  document.addEventListener('pointerup', tiltEnd); document.addEventListener('pointercancel', tiltEnd);
   document.addEventListener('submit', e => { e.preventDefault(); forms[e.target.dataset.form]?.(e.target.elements); });
   document.addEventListener('change', async e => {
     if (e.target.dataset.pick === 'voice') { S.voice = e.target.value; S.char = 'own'; Speech.prefer(S.voice, S.accent); Speech.setStyle('own'); save(); actions.voiceTest(); return; }
@@ -1158,8 +1354,8 @@
   window.addEventListener('online', () => { if (DB.test && view.name !== 'quiz') render(); });
   window.addEventListener('offline', () => { if (DB.test && view.name !== 'quiz') render(); });
 
-  Promise.all(['simple', 'why', 'guide', 'ielts', 'ielts_sets', 'audio'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
-    .then(() => { Speech.setClips(Array.isArray(DB.audio) ? DB.audio : []); if (!Array.isArray(DB.guide)) DB.guide = []; if (!Array.isArray(DB.ielts_sets)) DB.ielts_sets = []; if (!DB.ielts || !DB.ielts.sp1) DB.ielts = null; })
+  Promise.all(['simple', 'why', 'guide', 'ielts', 'ielts_sets', 'audio', 'criteria'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
+    .then(() => { Speech.setClips(Array.isArray(DB.audio) ? DB.audio : []); if (!Array.isArray(DB.guide)) DB.guide = []; if (!Array.isArray(DB.ielts_sets)) DB.ielts_sets = []; if (!DB.ielts || !DB.ielts.sp1) DB.ielts = null; if (!DB.criteria || Array.isArray(DB.criteria)) DB.criteria = {}; })
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
   if ('serviceWorker' in navigator) {

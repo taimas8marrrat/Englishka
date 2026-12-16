@@ -198,3 +198,27 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 .guideItem summary { gap: var(--s3); } .guideItem p { padding-top: var(--s2); }
 .btn.item.rich small { display: block; font-weight: 400; color: inherit; opacity: .75; }
 .btn.item.rich.primary .grow b { color: var(--on-accent); }
+
+/* IELTS plan, top bar, bands */
+.topbar { display: flex; align-items: center; gap: var(--s2); justify-content: space-between; }
+.topbar .iconbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s3); border-radius: 99px; }
+.topbar .iconbtn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.topbar .iconbtn:nth-child(2) { color: var(--accent-deep); font-weight: 700; }
+.goalHead { display: flex; gap: var(--s5); align-items: flex-end; flex-wrap: wrap; }
+.goalHead small { display: block; color: var(--muted); }
+.goalHead .big { display: block; font-size: 2rem; line-height: 1.1; }
+.bandrow { display: grid; grid-template-columns: 6.5rem 3rem 1fr; align-items: center; gap: var(--s2); }
+.bandrow b { text-align: right; }
+.bandrow .bar { position: relative; height: 10px; border-radius: 99px; background: var(--accent-soft); overflow: visible; }
+.bandrow .bar i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--accent); }
+.bandrow .bar u { position: absolute; top: -4px; bottom: -4px; width: 3px; border-radius: 2px; background: var(--accent-deep); text-decoration: none; }
+.mockrow { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: var(--s3); }
+
+/* leopard: limited tilt and depth */
+.pet { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pet-svg { transform: perspective(700px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+.pet.drag .pet-svg { transition: transform .06s linear; }
+.pet-svg .head { translate: calc(var(--tx, 0) * 1px) calc(var(--ty, 0) * .6px); transition: translate .4s cubic-bezier(.2, .8, .2, 1); }
+.pet-svg .body { translate: calc(var(--tx, 0) * .3px) 0; }
+.pet-svg .tail { translate: calc(var(--tx, 0) * -.9px) calc(var(--ty, 0) * .3px); }
+.pet.drag .pet-svg .head, .pet.drag .pet-svg .tail { transition: none; }

@@ -85,3 +85,19 @@ Settings has a grid of voice characters: clear woman, deep man, Santa Claus (Ded
 4. Test at 320, 360, 393, 402 px width and with the 21 px font; run both test suites.
 5. Push to GitHub; confirm that the new version appears on the live link (the version shows in Settings).
 6. Report to the owner in Russian in a few lines.
+
+## Update 16 Dec: IELTS-first structure (owner decisions)
+
+The product is now built around an IELTS goal chosen by the user (target band 4.5 to 9, optional deadline or no deadline, minutes per day, days per week). The plan is recalculated after every result: weaker and harder skills get more time (80/20), and the app says honestly whether the goal is reachable in time.
+
+Navigation: bottom bar = Plan | Listening | Reading | Writing | Speaking. Top bar on the Plan screen = Library (left), streak (centre, opens Progress), Settings (right). Library holds the course, words, texts and dialogues, tests, resources and all older tools.
+
+New screens to design (all already work in code, restyle freely, keep the data and actions):
+- Goal screen (first run and later edit): target chips, deadline chips plus exact date, minutes and days, live summary card.
+- Diagnostic hub (first run): grammar and listening done, then Reading, Writing, Speaking checks, then the Plan reveal.
+- Plan screen: goal card (target, current overall band, on-track message), four band bars with target markers (~ means estimate), today's tasks with ring, Mock IELTS card, leopard.
+- Skill screens (one per skill): current band and target, level chips A2/B1/B2, next set or prompt, self-rating form (criteria selects, optional band from an AI check), history of bands.
+- Mock IELTS: four rows (Listening, Reading, Writing, Speaking), each Do/Redo with its band, Finish shows overall band; history of mocks.
+Honesty rules that must stay visible: band numbers from practice sets are estimates (a set proves a band only inside its level range), writing and speaking bands are self-ratings (lowered by 0.5) unless the user adds a band from an AI check; the app never claims an official score.
+
+Leopard (updated): flat vector with edge thickness, more detail (tail rings, cheek tufts, inner ears, highlights, leg rosettes), small idle animations, and a limited 3D tilt (max about 14 degrees) with layer parallax while the user presses and drags. A tap makes one jump; further taps during the jump are ignored. The designer may redraw it with richer detail, keep the same layers: body, head, tail, ears, eyes, paws.

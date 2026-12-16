@@ -13,14 +13,20 @@ try:
             start(){ setTimeout(()=>{ this.onstart(); const t=(document.getElementById('target')||{}).textContent||'hello';
               const r=[{transcript:t}]; r.isFinal=true; this.onresult({resultIndex:0,results:[r]}); this.onend(); },50) }
             stop(){} abort(){} };""")
-        home = lambda n: (act('nav','today'), None if n=='today' else (act('nav', n) if n in ('library','words','speak','me','more','skills','settings') else ((act('nav','more'), act('nav', n)) if n=='course' else (act('nav','library'), act('nav', n)))))
+        def home(n):
+            act('nav','today')
+            if n=='today': return
+            if n in ('library','me','settings'): act('nav', n)
+            elif n=='skills': act('nav','me'); act('nav','skills')
+            elif n=='course': act('nav','library'); act('nav','more'); act('nav','course')
+            else: act('nav','library'); act('nav', n)
         course = lambda: home('course')
-        pg.goto('http://localhost:8765/'); act('lang','ru'); act('test')
+        pg.goto('http://localhost:8765/'); act('lang','ru'); act('goalDone'); act('test')
         for _ in range(12): act('skip')
         act('listenSkip')
-        assert 'A1' in pg.inner_text('#app'); act('toPlan'); act('begin'); pg.screenshot(path='/tmp/today.png')
+        assert 'A1' in pg.inner_text('#app'); act('toPlan'); act('diagDone'); act('begin'); pg.screenshot(path='/tmp/today.png')
         pg.evaluate('navigator.serviceWorker.ready'); time.sleep(1)
-        ctx.set_offline(True); srv.terminate(); srv.wait(); pg.reload(); pg.wait_for_selector('[data-testid="nav-library"]')
+        ctx.set_offline(True); srv.terminate(); srv.wait(); pg.reload(); pg.wait_for_selector('[data-testid="nav-today"]')
         course(); act('lesson','A1-be'); pg.screenshot(path='/tmp/lesson.png'); act('quizLesson')
         lessons = pg.evaluate("fetch('data/lessons.json').then(r=>r.json())"); L = lessons[0]
         answers = {q['q']:q['a'] for q in L['quiz']}
@@ -38,16 +44,16 @@ try:
             act('advance')
         assert '82%' in pg.inner_text('h1'), pg.inner_text('h1')
         act('nav','today'); assert pg.locator('.is-done').count()==1
-        act('nav','words')
+        home('words')
         if pg.locator('[data-action="wpick"]').count(): act('wpick','0')
         else: pg.fill('.wstage input[name=v]','x'); pg.locator('.wstage form .btn').click()
         pg.screenshot(path='/tmp/word.png'); pg.locator('[data-action="grade"]').first.click()
-        act('nav','speak'); act('showAll'); act('text','T1'); act('textQuiz')
+        home('speak'); act('showAll'); act('text','T1'); act('textQuiz')
         for _ in range(3): act('pick','0'); act('advance')
-        act('nav','speak'); act('showAll'); act('dialog','D1'); act('dialogQuiz'); act('pick','0'); act('advance'); act('nav','speak'); act('task','A1-be'); act('rec'); time.sleep(1); act('rec'); pg.wait_for_selector('audio')
+        home('speak'); act('showAll'); act('dialog','D1'); act('dialogQuiz'); act('pick','0'); act('advance'); home('speak'); act('task','A1-be'); act('rec'); time.sleep(1); act('rec'); pg.wait_for_selector('audio')
         # speaking studio: saved recordings, recognition, offline notice
         assert pg.locator('.offline').count()==1
-        act('nav','speak'); act('nav','lab'); pg.wait_for_selector('#recList audio')
+        home('speak'); act('nav','lab'); pg.wait_for_selector('#recList audio')
         act('rec'); time.sleep(11); act('rec'); pg.wait_for_function("document.querySelectorAll('#recList audio').length==2")
         assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).days[Core.dayStr()].done.speak")
         act('recoPhrase'); pg.wait_for_function("document.getElementById('heard').textContent.includes('10 / 10')")
@@ -71,13 +77,13 @@ try:
         pg.wait_for_selector('[data-testid="nav-today"]')
         # time setting changes the plan
         count = lambda: (home('today'), pg.locator('.steps li').count())[1]
-        home('settings'); act('minutes','15'); assert count()==3
+        home('settings'); act('minutes','15'); assert count()==2
         home('settings'); act('minutes','180'); assert count()==6
         home('settings'); act('minutes','60'); assert count()==4; pg.screenshot(path='/tmp/today.png', full_page=True)
-        act('startStep'); assert pg.locator('h1').count()==1
+        act('planGo','review'); assert pg.locator('h1').count()==1
         # old saves measured in hours are kept
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);delete s.minutes;s.hours=2;localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
-        pg.wait_for_selector('[data-testid="nav-today"]'); assert '2 ' in pg.inner_text('#app .muted')
+        pg.wait_for_selector('[data-testid="nav-today"]'); home('settings'); assert pg.locator('[data-action="minutes"][data-arg="120"].primary').count()==1
         home('library'); pg.screenshot(path='/tmp/library.png', full_page=True); act('shelf','A'); assert pg.locator('[data-action="lesson"]').count()==17
         home('library'); act('pack','shop'); assert pg.locator('[data-action="say"]').count()==30; pg.screenshot(path='/tmp/pack.png')
         home('skills'); act('sim','120'); act('months','3'); assert 'IELTS' in pg.inner_text('#app'); pg.screenshot(path='/tmp/skills.png', full_page=True)
@@ -86,14 +92,16 @@ try:
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';s.known='A2';localStorage['englishka-v1']=JSON.stringify(s)})()")
         pg.reload(); pg.wait_for_selector('[data-testid="nav-today"]')
         import re
-        for n in ('today','library','words','speak','me'):
-            act('nav',n); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), (n, txt[:300])
+        for n in ('today','library','words','speak','me','mock','goal'):
+            (act('nav','today'), act('nav','mock') if n=='mock' else act('nav','goal')) if n in ('mock','goal') else home(n); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), (n, txt[:300])
+        for sk in ('listening','reading','writing','speaking'):
+            act('skill',sk); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), (sk, txt[:300])
         act('nav','today'); act('nav','settings'); txt = pg.inner_text('body'); assert not re.search('[А-Яа-яӘәҚқ]', re.sub('Русский|Қазақша','',txt)), txt[:300]
         # every lesson and text opens, then pass the A1 level test and move to A2
         ids = [l['id'] for l in lessons]
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='C2';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
         for i in ids: course(); act('lesson', i); assert pg.locator('[data-action="quizLesson"]').count()==1, i
-        for n in range(1,37): act('nav','speak'); act('showAll'); act('text', f'T{n}'); assert pg.inner_text('h1')
+        for n in range(1,37): home('speak'); act('showAll'); act('text', f'T{n}'); assert pg.inner_text('h1')
         pg.evaluate("""ids=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='A1';s.from='A1';s.known='zero';s.ui='ru';
           ids.filter(i=>i.startsWith('A1')).forEach(i=>s.lessons[i]={score:100,passed:true});localStorage['englishka-v1']=JSON.stringify(s)}""", ids)
         pg.reload(); course(); act('final','A1')
@@ -146,7 +154,7 @@ try:
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='A2';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
         pg.screenshot(path='/tmp/tests.png', full_page=True)
         home('core'); pg.locator('summary').first.click(); pg.screenshot(path='/tmp/core.png')
-        act('nav','me'); pg.screenshot(path='/tmp/me.png', full_page=True)
+        home('me'); pg.screenshot(path='/tmp/me.png', full_page=True)
         act('nav','today'); pg.screenshot(path='/tmp/today.png')
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
         for n in ('core','tests','res'):

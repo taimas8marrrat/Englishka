@@ -51,8 +51,8 @@
     return { box, due: ok ? addDays(today, INTERVALS[box]) : today };
   }
 
-  // scores: {A1: correct, A2: correct, B1: correct}, 12 questions each, pass = 9
-  function placement(scores, need = 9) {
+  // scores: {A1: correct, A2: correct, B1: correct}, 12 questions each, pass = 8
+  function placement(scores, need = 8) {
     let known = 'zero';
     for (const l of LEVELS) { if ((scores[l] || 0) >= need) known = l; else break; }
     const study = known === 'zero' ? 'A1' : LEVELS[Math.min(LEVELS.indexOf(known) + 1, LEVELS.length - 1)];
@@ -170,6 +170,89 @@
     catch (e) { return null; }
   }
 
-  const api = { isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+
+  /* ---------- IELTS goal, band estimates and the adaptive plan ---------- */
+  const IELTS_SKILLS = ['listening', 'reading', 'writing', 'speaking'];
+  const TARGETS = [4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
+  const roundHalf = x => Math.round(x * 2) / 2;
+  const clampBand = x => Math.min(9, Math.max(2.5, roundHalf(x)));
+  // a score on a set of a given level only proves a band inside that level's range (approximate)
+  const SET_RANGE = { A2: [3, 4], B1: [4, 5.5], B2: [5, 7], C1: [6.5, 8.5] };
+  // blind guessing gives about 30 percent, so the scale starts there
+  const bandFromScore = (pct, level) => { const r = SET_RANGE[level] || SET_RANGE.B1; return clampBand(r[0] + (r[1] - r[0]) * Math.min(1, Math.max(0, (pct - 30) / 70))); };
+  const CEFR_BAND = { zero: 2.5, A1: 3, A2: 3.5, B1: 4.5, B2: 6, C1: 7.5, C2: 8.5 };
+  const cefrBand = known => CEFR_BAND[known] ?? 3;
+  // recent evidence counts more; exams and diagnostics count more than single practice sets
+  function estimateBand(log, skill, known) {
+    const rows = (log || []).filter(x => x.skill === skill).slice(-8);
+    if (!rows.length) return { band: clampBand(cefrBand(known) - (skill === 'writing' || skill === 'speaking' ? .5 : 0)), guess: true };
+    let w = 0, sum = 0;
+    rows.forEach((x, i) => { const k = (1 + i * .5) * (x.src === 'mock' || x.src === 'diag' ? 1.5 : 1); w += k; sum += k * x.band; });
+    return { band: clampBand(sum / w), guess: false };
+  }
+  function bandsOf(log, known) {
+    const out = {}; IELTS_SKILLS.forEach(k => { out[k] = estimateBand(log, k, known); }); return out;
+  }
+  const overall = bands => roundHalf(IELTS_SKILLS.reduce((a, k) => a + (bands[k].band ?? bands[k]), 0) / 4);
+  const SKILL_HARD = { listening: 1, reading: .9, writing: 1.25, speaking: 1.1 };
+  const halfBandHours = b => 16 * (1 + .3 * Math.max(0, b - 5));
+  function hoursFor(from, to, skill) {
+    let h = 0; for (let b = from; b < to - 1e-9; b += .5) h += halfBandHours(b) * SKILL_HARD[skill]; return h;
+  }
+  const daysBetween = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5);
+  // goal: {target, date|null}; bands: {skill: number}; study: {minutes, perWeek}
+  function plan(goal, bands, study, today) {
+    const need = {}; let total = 0;
+    IELTS_SKILLS.forEach(k => { need[k] = hoursFor(bands[k], goal.target, k); total += need[k]; });
+    total *= 1.35;   // grammar and vocabulary take about a third of every study day
+    const perWeek = study.minutes / 60 * study.perWeek;
+    const weeksNeeded = total / perWeek;
+    const out = { need, hours: Math.round(total), perWeek: Math.round(perWeek * 10) / 10, weeksNeeded: Math.ceil(weeksNeeded), done: total < .5 };
+    out.finish = addDays(today, Math.ceil(weeksNeeded * 7));
+    if (goal.date) {
+      const days = Math.max(1, daysBetween(today, goal.date)), weeks = days / 7;
+      out.daysLeft = days; out.needPerWeek = Math.round(total / weeks * 10) / 10;
+      out.onTrack = weeksNeeded <= weeks + .01;
+      // the highest target the current effort reaches by the date
+      let best = null;
+      for (const tg of TARGETS) { let h = 0; IELTS_SKILLS.forEach(k => { h += hoursFor(bands[k], tg, k); }); if (h * 1.35 / perWeek <= weeks) best = tg; }
+      out.reachable = best;
+    } else out.onTrack = true;
+    return out;
+  }
+  // share of the study time per skill: the weakest and the hardest skills get more, nobody gets less than 12 percent
+  function shares(goal, bands) {
+    const raw = {}; let sum = 0;
+    IELTS_SKILLS.forEach(k => { raw[k] = Math.max(0, goal.target - bands[k]) * SKILL_HARD[k] + .35; sum += raw[k]; });
+    const out = {}; let fixed = 0, free = 0;
+    IELTS_SKILLS.forEach(k => { out[k] = raw[k] / sum; });
+    for (let n = 0; n < 4; n++) {
+      fixed = 0; free = 0;
+      IELTS_SKILLS.forEach(k => { if (out[k] < .12) { out[k] = .12; fixed += .12; } else free += out[k]; });
+      IELTS_SKILLS.forEach(k => { if (out[k] > .12) out[k] = out[k] / free * (1 - fixed); });
+    }
+    return out;
+  }
+  const round5 = x => Math.max(5, Math.round(x / 5) * 5);
+  // one study day: words and a lesson first (the foundation), then the skills with the biggest deficit this week
+  // doneMin: minutes already spent per skill in the last 7 days
+  function dayTasks(minutes, goal, bands, doneMin = {}, dayNo = 1, perWeek = 7) {
+    const sh = shares(goal, bands), week = {};
+    const tasks = [{ id: 'review', skill: 'words', minutes: minutes <= 15 ? 5 : minutes >= 60 ? 10 : 5 }];
+    if (minutes >= 45 || (minutes >= 30 && dayNo % 2 === 0)) tasks.push({ id: 'lesson', skill: 'grammar', minutes: minutes >= 90 ? 15 : 10 });
+    let left = minutes - tasks.reduce((a, x) => a + x.minutes, 0);
+    const order = IELTS_SKILLS.slice().sort((a, b) => (sh[b] - (doneMin[b] || 0) / (minutes * perWeek)) - (sh[a] - (doneMin[a] || 0) / (minutes * perWeek)));
+    const pick = order.slice(0, Math.max(1, Math.min(4, Math.round(left / 20))));
+    const tot = pick.reduce((a, k) => a + sh[k], 0);
+    pick.forEach((k, i) => {
+      const m = i === pick.length - 1 ? left : Math.min(left, Math.max(10, round5(left * sh[k] / tot)));
+      if (m > 0) { tasks.push({ id: k, skill: k, minutes: m }); left -= m; }
+    });
+    return tasks;
+  }
+  // which practice level a band calls for
+  const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : 'B2');
+
+  const api = { IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, levelForBand, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);
