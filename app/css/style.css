@@ -243,6 +243,7 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 .topbar .iconbtn { flex: none; } .topbar .iconbtn:first-child { flex: 0 1 auto; min-width: 48px; }
 .topbar .iconbtn:first-child span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 <<<<<<< HEAD
+<<<<<<< HEAD
 /* secondary buttons under the main one line up at full width (the Back button at the top stays small) */
 main > .btn.ghost:not(:first-child):not(.small) { display: flex; width: 100%; }
 =======
@@ -250,3 +251,9 @@ main > .btn.ghost:not(:first-child):not(.small) { display: flex; width: 100%; }
 .mockclock.over { color: var(--bad); }
 fieldset.errs { border: 0; padding: 0; margin: var(--s3) 0; } fieldset.errs legend { font-weight: 700; padding: 0; }
 >>>>>>> 0ce665e (Mock timer per part, error log by task type, Part 3 after Part 2, placement result to send)
+=======
+
+
+.plabel { display: inline-block; min-width: 1.4em; color: var(--accent, inherit); }
+.question .gap { border-bottom: 2px solid currentColor; letter-spacing: .1em; }
+>>>>>>> fe600fa (IELTS item types: matching headings and completion (build format, UI, en/ru/kk, tests))

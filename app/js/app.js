@@ -246,7 +246,7 @@
     const it = run.items[run.i];
     if (run.answered) return;
     run.answeredCount = (run.answeredCount || 0) + 1;
-    const ok = value !== null && C.normalize(value) === C.normalize(it.a);
+    const ok = value !== null && [it.a, ...(it.alts || [])].some(v => C.normalize(value) === C.normalize(v));
     run.answered = { ok, value };
     if (it.no && ['placement', 'listening'].includes(run.kind)) (run.marks ||= {})[it.no] = value === null ? '-' : ok ? 1 : 0;
     if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson, why: it.why });
@@ -348,8 +348,11 @@
     }
     const it = run.items[run.i], a = run.answered;
     let body = '';
-    if (it.type === 'choice') body = `${run.kind === 'listening' ? `<button type="button" class="btn primary huge" data-action="playListen" ${(it.plays || 0) >= 2 ? 'disabled' : ''}>${t('play')} · ${2 - (it.plays || 0)}</button>` : ''}<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
-      btn('pick', esc(o), i, a ? (o === it.a ? 'good' : o === a.value ? 'bad' : '') : '')).join('')}
+    const set = run.kind === 'ielts' && DB.ielts_sets.find(y => y.id === run.id);
+    if (set && set.kind === 'R') body = `<details class="trans"${it.head ? ' open' : ''}><summary>${t('readPassage')}</summary>${passageHtml(set)}</details>`;
+    if (it.head) body += `<p class="muted">${t('headRule')}</p>`;
+    if (it.type === 'choice') body += `${run.kind === 'listening' ? `<button type="button" class="btn primary huge" data-action="playListen" ${(it.plays || 0) >= 2 ? 'disabled' : ''}>${t('play')} · ${2 - (it.plays || 0)}</button>` : ''}<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
+      btn('pick', (it.head ? `${ROMAN[i]}. ` : '') + esc(o), i, a ? (o === it.a ? 'good' : o === a.value ? 'bad' : '') : '')).join('')}
       ${['placement', 'listening'].includes(run.kind) ? btn('skip', t('dontKnow'), '', 'ghost') : ''}</div>${run.kind === 'listening' ? btn('listenSkip', t('listenSkip'), '', 'ghost small') : ''}`;
     if (it.type === 'build') body = `<p>${t('build')}</p><p class="muted">${esc(it.hint)}</p>
       <div class="answerline">${it.picked.map((p, n) => btn('unpick', esc(it.bank[p]), n, 'small')).join('')}</div>
@@ -357,6 +360,9 @@
       ${a ? '' : btn('checkBuild', t('check'), '', 'primary')}`;
     if (it.type === 'dictation') body = `<p>${t('dictation')}</p>${sayBtns(it.a)}
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
+      ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>`;
+    if (it.type === 'gap') body += `<p class="muted">${t('gapRule')}</p><p class="question">${esc(it.q).replace('____', '<span class="gap">______</span>')}</p>
+      <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('gapRule')}" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>`;
     if (it.type === 'translate') body = `<p>${t('translate')}</p><p class="question">${esc(it.hint)}</p>
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
@@ -684,9 +690,15 @@
   }
 
 
+  // item types: multiple choice, matching headings (fixed list, one paragraph each), completion (typed, word limit)
+  const LETTER = n => String.fromCharCode(64 + n), ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
   function isetStart(x, ret) {
-    startRun('ielts', x.questions.map(q => choice(q.q, q.a, q.wrong, { skill: x.kind === 'R' ? 'reading' : 'listening' })), { id: x.id, tab: x.kind === 'R' ? 'reading' : 'listening', lv: x.level, ret });
+    const skill = x.kind === 'R' ? 'reading' : 'listening';
+    const item = q => q.t === 'head' ? { type: 'choice', head: true, q: `${t('paragraph')} ${LETTER(q.p)}`, a: q.a, options: x.heads, skill }
+      : q.t === 'gap' ? { type: 'gap', q: q.q, a: q.a, alts: q.alts || [], skill } : choice(q.q, q.a, q.wrong, { skill });
+    startRun('ielts', x.questions.map(item), { id: x.id, tab: skill, lv: x.level, ret });
   }
+<<<<<<< HEAD
   // the placement result as plain text: the tester sends it to the author, who checks the pass rule (docs/audits/placement_sim.py)
   function resultText(r, who) {
     const items = (src, marks) => C.LEVELS.map(l => [l, C.itemString(marks || {}, src, l)]).filter(([, x]) => x && /[01-]/.test(x)).map(([l, x]) => `  ${l} ${x}`);
@@ -729,6 +741,10 @@
     delete S.mock.clock;
   }
   function rateForm(sk, part) {
+=======
+  const passageHtml = x => x.paras ? x.paras.map((p, i) => `<p class="en passage"><b class="plabel">${LETTER(i + 1)}</b> ${esc(p)}</p>`).join('') : `<p class="en passage">${esc(x.body)}</p>`;
+  function rateForm(sk) {
+>>>>>>> fe600fa (IELTS item types: matching headings and completion (build format, UI, en/ru/kk, tests))
     const cr = DB.criteria?.[sk] || [];
     if (!cr.length) return '';
     if (view.rated) return card(`<h3>${t('yourBand')}</h3><p class="big">${view.rated}</p><p class="muted">${t('ratingSaved')}</p>${!S.start ? btn('nav', t('continueBtn'), 'today', 'primary') : flow ? btn('nav', t('continueBtn'), 'mock', 'primary') : ''}`, 'focus');
@@ -1019,7 +1035,7 @@
       if (!x) return btn('iback', t('back'), '', 'ghost');
       const R = x.kind === 'R', left = 2 - (view.plays || 0);
       return `${btn('iback', t('back'), '', 'ghost')}<h1>${esc(tx(x.title))}</h1><p class="muted">${x.level} · ${x.questions.length}</p>
-        ${R ? card(`<p class="en passage">${esc(x.body)}</p>`) : `<button type="button" class="btn primary huge" data-action="iplay" ${left <= 0 ? 'disabled' : ''}>${t('playScript')} · ${Math.max(0, left)} ${t('playsLeft')}</button>`}
+        ${R ? card(passageHtml(x)) : `<button type="button" class="btn primary huge" data-action="iplay" ${left <= 0 ? 'disabled' : ''}>${t('playScript')} · ${Math.max(0, left)} ${t('playsLeft')}</button>`}
         ${btn('isetQuiz', t('startSet'), x.id, 'primary huge')}`;
     },
     quiz: quizView,

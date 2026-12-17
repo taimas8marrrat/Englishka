@@ -251,6 +251,8 @@ window.I18N = (() => {
     selfCheck:['Self-check list','Список самопроверки','Өзін-өзі тексеру тізімі'], examTips:['Exam tips','Советы к экзамену','Емтихан кеңестері'],
     setsHint:['Read or listen, then answer. Reading: aim for about a minute per question. Listening: two plays.','Читай или слушай, затем отвечай. Чтение: примерно минута на вопрос. Аудирование: два прослушивания.','Оқы немесе тыңда, содан соң жауап бер. Оқылым: сұраққа шамамен бір минут. Тыңдалым: екі рет.'],
     startSet:['Start questions','Начать вопросы','Сұрақтарды бастау'], playScript:['Listen','Слушать','Тыңдау'], playsLeft:['left','осталось','рет қалды'], readPassage:['Passage','Текст','Мәтін'],
+    paragraph:['Paragraph','Абзац','Абзац'], headRule:['Choose the best heading for this paragraph. Each heading fits one paragraph only.','Выбери лучший заголовок для этого абзаца. Каждый заголовок подходит только одному абзацу.','Осы абзацқа ең сәйкес тақырыпты таңда. Әр тақырып тек бір абзацқа сай келеді.'],
+    gapRule:['Write NO MORE THAN TWO WORDS AND/OR A NUMBER from the text.','Впиши НЕ БОЛЕЕ ДВУХ СЛОВ И/ИЛИ ЧИСЛО из текста.','Мәтіннен ЕКІ СӨЗДЕН АСПАЙТЫН сөз және/немесе САН жаз.'],
     min20:['min','мин','мин'], wordsGoal:['words','слов','сөз'],
     rule:['Rule','Правило','Ереже'], examples:['Examples','Примеры','Мысалдар'], showTr:['Show translation','Показать перевод','Аударманы көрсету'],
     exercises:['Exercises','Упражнения','Жаттығулар'], build:['Put the words in order','Составь предложение','Сөйлем құрастыр'],

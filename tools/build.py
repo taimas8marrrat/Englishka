@@ -166,17 +166,54 @@ if (C / 'ielts.txt').exists():
             cards = ie['sp3l'].setdefault(lv, [[] for _ in ie['sp2'][lv]])
             cards[n - 1].append(tri(p[3:6]))
     (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
+# Item types inside a set (after the passage lines):
+#   ? question|right|wrong|wrong[|wrong]       multiple choice (also True/False/Not Given)
+#   H: heading|heading|...                     heading list for the set (reading only, more headings than paragraphs)
+#   P: 2|heading                               matching headings: paragraph 2 takes this heading from the H: list
+#   G: sentence with ____|answer|other answer  completion: at most two words and/or a number, found word for word in the text
+# Old files keep their numbered ids (I1..I52), so saved progress keeps its meaning. Sets in ielts_sets_add_*.txt get ids
+# from level, kind and title, so new files never shift anyone's ids.
+WORD_LIMIT = 2
+def set_id(x, extra):
+    if not extra: return f'I{x}'
+    return 'X-' + extra['kind'] + extra['level'] + '-' + re.sub(r'[^a-z0-9]+', '-', extra['title']['en'].lower()).strip('-')
+def gap_ok(ans, body):
+    words = [w for w in ans.split() if not re.fullmatch(r'[\d.,:$£%/-]+', w)]
+    norm = lambda t: ' ' + re.sub(r'[^a-z0-9$£%.:/ -]+', ' ', t.lower().replace('-', ' ')).replace('. ', ' ').replace(', ', ' ') + ' '
+    return len(words) <= WORD_LIMIT and len(ans.split()) <= WORD_LIMIT + 1 and norm(ans).strip() in norm(body).replace('  ', ' ')
 if (C / 'ielts_sets.txt').exists():
     sets = []
-    for l in merged('ielts_sets') + [l for f in ('ielts_sets_c1.txt', 'ielts_sets_c1l.txt') if (C / f).exists() for l in lines(f)]:
+    old_files = ['ielts_sets.txt', 'ielts_sets_more.txt', 'ielts_sets_c1.txt', 'ielts_sets_c1l.txt']
+    src = [(l, False) for f in old_files if (C / f).exists() for l in lines(f)]
+    src += [(l, True) for f in sorted(C.glob('ielts_sets_add_*.txt')) for l in lines(f.name)]
+    for l, new in src:
         if l[0] == '@' and l[1] in 'RL' and l[2] == '|':
-            p = l[1:].split('|'); sets.append({'id': f'I{len(sets)+1}', 'kind': p[0], 'level': p[1], 'title': tri(p[2:5]), 'body': '', 'questions': []})
+            p = l[1:].split('|'); x = {'kind': p[0], 'level': p[1], 'title': tri(p[2:5]), 'body': '', 'paras': [], 'questions': []}
+            x['id'] = set_id(len(sets) + 1, x if new else None); sets.append(x)
         elif l.startswith('? '):
             p = l[2:].split('|'); assert len(p) in (3, 4, 5) and len(set(p[1:])) == len(p) - 1, l
             sets[-1]['questions'].append({'q': p[0], 'a': p[1], 'wrong': p[2:]})
-        else: sets[-1]['body'] = (sets[-1]['body'] + ' ' + l).strip()
+        elif l.startswith('H: '):
+            h = l[3:].split('|'); assert len(h) == len(set(h)) >= 4, l; sets[-1]['heads'] = h
+        elif l.startswith('P: '):
+            n, h = l[3:].split('|'); x = sets[-1]
+            assert x['kind'] == 'R' and h in x.get('heads', []) and 1 <= int(n) <= len(x['paras']), (x['title']['en'], l)
+            x['questions'].append({'t': 'head', 'p': int(n), 'a': h})
+        elif l.startswith('G: '):
+            p = l[3:].split('|'); assert len(p) >= 2 and p[0].count('____') == 1, l
+            assert gap_ok(p[1], sets[-1]['body']), ('answer must be <= 2 words/number and appear in the text', l)
+            sets[-1]['questions'].append({'t': 'gap', 'q': p[0], 'a': p[1], 'alts': p[2:]})
+        else: sets[-1]['body'] = (sets[-1]['body'] + ' ' + l).strip(); sets[-1]['paras'].append(l)
+    for x in sets:
+        heads = [q for q in x['questions'] if q.get('t') == 'head']
+        assert len({q['p'] for q in heads}) == len(heads) and len({q['a'] for q in heads}) == len(heads), ('heading used twice', x['title']['en'])
+        assert not heads or len(x['heads']) >= len(heads) + 2, ('need at least two extra headings', x['title']['en'])
+        if x['kind'] == 'L' or len(x['paras']) < 2: x.pop('paras')
+        if not heads: x.pop('heads', None)
     assert all(x['body'] and len(x['questions']) >= 5 for x in sets)
-    (D / 'ielts_sets.json').write_text(json.dumps(sets, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts_sets', len(sets))
+    assert len({x['id'] for x in sets}) == len(sets), 'two sets share an id'
+    (D / 'ielts_sets.json').write_text(json.dumps(sets, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('ielts_sets', len(sets), {t: sum(q.get('t', 'mc') == t for x in sets for q in x['questions']) for t in ('mc', 'head', 'gap')})
 
 # self-assessment criteria for Writing and Speaking: @skill|id|title en|ru|kk then b|band|desc en|ru|kk
 cr = {}
