@@ -1,0 +1,10 @@
+Englishka audio clips (app/audio/*.mp3)
+
+Generated offline on CPU with a text-to-speech model. No real person's voice was recorded or cloned.
+
+Model:   Kokoro-82M v1.0 (hexgrad), ONNX build from github.com/thewh1teagle/kokoro-onnx (release model-files-v1.0)
+Licence: Apache License 2.0 (model weights and voices). Generated audio may be redistributed inside the app.
+Voices:  bf_emma (British English, female) for most clips; bm_george (British English, male) for clips listed in george.txt. Speed 0.9, lang en-gb
+Phonemes: espeak-ng (GPL-3.0), used only as a tool during generation; not shipped with the app.
+Format:  mono, 24 kHz, mp3 48 kbps, silence trimmed with 100 ms padding, loudness normalised to -16 LUFS.
+Script:  tools/tts_generate.py
