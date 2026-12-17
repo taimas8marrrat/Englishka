@@ -181,7 +181,6 @@ try:
         home('awards'); pg.fill('textarea[name=why]', 'Remote job <b>x</b>'); pg.locator('form .btn').click()
         assert 'Remote job <b>x</b>' in pg.inner_text('#app'); pg.screenshot(path='/tmp/today.png', full_page=True)
         home('awards'); pg.screenshot(path='/tmp/awards.png', full_page=True)
-<<<<<<< HEAD
         # mock part with the exam timer, Part 3 linked to the Part 2 card, mistakes logged by task type
         act('nav','today'); act('nav','mock')
         if pg.locator('[data-action="mockStart"]').count(): act('mockTimer'); act('mockStart')
@@ -196,7 +195,6 @@ try:
         pg.screenshot(path='/tmp/mockpart.png', full_page=True)
         act('nav','mock'); pg.screenshot(path='/tmp/mock.png', full_page=True)
         act('skill','speaking'); assert pg.locator('h3', has_text='repeating mistakes').count()==1
-=======
         # IELTS item types: matching headings and completion; a perfect run scores 100%
         sets = pg.evaluate("fetch('data/ielts_sets.json').then(r=>r.json())")
         x = next(y for y in sets if y['kind']=='R' and y['level']=='B1' and any(q.get('t')=='head' for q in y['questions']))
@@ -209,7 +207,6 @@ try:
                 act('pick', str((x['heads'] if q.get('t')=='head' else [o for o in [q['a']]+q['wrong']]).index(q['a'])) if q.get('t')=='head' else None) if q.get('t')=='head' else pg.locator('[data-action="pick"]').filter(has_text=q['a']).first.click()
             assert pg.locator('.feedback.good').count()==1, q; act('advance')
         assert '100%' in pg.inner_text('h1'), pg.inner_text('h1'); pg.screenshot(path='/tmp/iset.png'); act('iret')
->>>>>>> fe600fa (IELTS item types: matching headings and completion (build format, UI, en/ru/kk, tests))
         pg.set_viewport_size({'width':320,'height':700})
         for n in ('today','library','more','skills','teacher','share','core','tests','res','cards','writing','talk','challenges','awards'):
             home(n)

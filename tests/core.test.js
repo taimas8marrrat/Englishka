@@ -143,7 +143,6 @@ test('estimateBand: per-level windows, censored ends and two sets for the upper 
   assert.equal(C.estimateBand([{ skill: 'writing', band: 6, src: 'self' }], 'writing', 'B1').band, 6);
 });
 
-<<<<<<< HEAD
 test('error log by question type, part timing, placement item string', () => {
   const log = [{ part: 'w2', tags: ['position', 'gram'] }, { part: 'w1', tags: ['overview'] }, { part: 'w2', tags: ['gram'] }, { part: 'w2', tags: [] }];
   const st = C.errorStats(log, 'w2');
@@ -163,7 +162,8 @@ test('every Speaking Part 2 card has linked Part 3 questions', () => {
     assert.equal(I.sp3l[lv].length, cards.length, lv);
     I.sp3l[lv].forEach((qs, i) => { assert.ok(qs.length >= 2, lv + ' ' + (i + 1)); qs.forEach(q => assert.ok(q.en.endsWith('?') && q.ru && q.kk)); });
   }
-=======
+});
+
 test('IELTS sets: headings and completion items are well formed', () => {
   const sets = data('ielts_sets'), ids = new Set(sets.map(x => x.id));
   assert.strictEqual(ids.size, sets.length);
@@ -178,5 +178,4 @@ test('IELTS sets: headings and completion items are well formed', () => {
     } else assert.ok(q.wrong.length >= 2 && !q.wrong.includes(q.a), x.id);
   }
   for (const lv of ['A2', 'B1', 'B2', 'C1']) for (const k of 'RL') assert.ok(sets.filter(x => x.level === lv && x.kind === k).length >= 7, lv + k);
->>>>>>> fe600fa (IELTS item types: matching headings and completion (build format, UI, en/ru/kk, tests))
 });

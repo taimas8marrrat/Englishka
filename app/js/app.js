@@ -698,7 +698,6 @@
       : q.t === 'gap' ? { type: 'gap', q: q.q, a: q.a, alts: q.alts || [], skill } : choice(q.q, q.a, q.wrong, { skill });
     startRun('ielts', x.questions.map(item), { id: x.id, tab: skill, lv: x.level, ret });
   }
-<<<<<<< HEAD
   // the placement result as plain text: the tester sends it to the author, who checks the pass rule (docs/audits/placement_sim.py)
   function resultText(r, who) {
     const items = (src, marks) => C.LEVELS.map(l => [l, C.itemString(marks || {}, src, l)]).filter(([, x]) => x && /[01-]/.test(x)).map(([l, x]) => `  ${l} ${x}`);
@@ -740,11 +739,8 @@
     (S.mock.over ||= {})[sk] = Date.now() - ck.at > C.partMinutes(sk, view.part) * 60000;
     delete S.mock.clock;
   }
-  function rateForm(sk, part) {
-=======
   const passageHtml = x => x.paras ? x.paras.map((p, i) => `<p class="en passage"><b class="plabel">${LETTER(i + 1)}</b> ${esc(p)}</p>`).join('') : `<p class="en passage">${esc(x.body)}</p>`;
-  function rateForm(sk) {
->>>>>>> fe600fa (IELTS item types: matching headings and completion (build format, UI, en/ru/kk, tests))
+  function rateForm(sk, part) {
     const cr = DB.criteria?.[sk] || [];
     if (!cr.length) return '';
     if (view.rated) return card(`<h3>${t('yourBand')}</h3><p class="big">${view.rated}</p><p class="muted">${t('ratingSaved')}</p>${!S.start ? btn('nav', t('continueBtn'), 'today', 'primary') : flow ? btn('nav', t('continueBtn'), 'mock', 'primary') : ''}`, 'focus');

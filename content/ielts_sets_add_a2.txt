@@ -1,0 +1,80 @@
+@R|A2|Camels: Ships of the Desert|Верблюды — корабли пустыни|Түйелер — шөл кемелері
+Camels are large animals that live in dry places, such as the deserts of Africa, Asia and the Middle East. There are two main kinds. The dromedary has one hump on its back, and the Bactrian camel has two humps. People have lived and worked with camels for thousands of years.
+Many people think that a camel keeps water in its hump, but this is not true. The hump is full of fat. When there is not much food, the camel's body can use this fat for energy. Camels can also go for many days without drinking, and then they drink a lot of water very quickly.
+A camel's body is good for life in the sand. It has long eyelashes, which keep sand out of its eyes, and it can close its nose in a sandstorm. Its feet are wide and flat, so it does not sink into the soft sand.
+Camels are very useful to people. They carry heavy bags across the desert, and many families drink their milk. Some people make warm clothes from camel hair. Today, in some countries, there are even camel races, and thousands of people come to watch them.
+? True, False or Not Given? A Bactrian camel has two humps.|True|False|Not Given
+? What is inside a camel's hump?|Fat|Water|Milk|Sand
+? Why are a camel's feet wide and flat?|So it does not sink into the sand|So it can run faster than a horse|So it can swim across rivers|So its body stays cool
+H: An animal of dry places|Fat, not water|A body made for the sand|A helpful animal|Camels in danger|The fastest animal in the desert
+P: 1|An animal of dry places
+P: 2|Fat, not water
+P: 3|A body made for the sand
+P: 4|A helpful animal
+G: A camel can close its ____ during a sandstorm.|nose
+G: Some people make warm clothes from camel ____.|hair
+
+@R|A2|A Street Party in Greenhill|Уличный праздник в Гринхилле|Гринхиллдегі көше мерекесі
+Last summer, the people on Elm Road in the small town of Greenhill had their first street party. The idea came from Rosa Mendes, a teacher who lives at number twelve. She wanted her neighbours to know each other better, because many of them only said hello in the morning.
+Planning the party took two months. First, Rosa wrote a letter to every house on the street. Then she asked the town council for permission to close the road for one day. The council said yes, and some neighbours offered to help with tables, chairs and music.
+On the day of the party, the weather was sunny and warm. Families put long tables in the middle of the road and brought food from home. There was soup, salad, cakes and bread. Children drew pictures on the ground with chalk, and an old man from number five played the guitar.
+After the party, life on Elm Road changed. Neighbours now stop and talk in the street, and they help each other with shopping and gardening. Rosa says they want to have another party next June, and this time two other streets want to join.
+? True, False or Not Given? Rosa Mendes teaches at a school in Greenhill.|Not Given|True|False
+? Why did Rosa want a street party?|So that her neighbours could know each other better|To collect money for her school|Because it was her birthday|To celebrate the opening of a new road
+? What will happen next June?|There will be another party with two more streets|The road will be closed for a whole week|Rosa will move to a different street|The council will build a park on Elm Road
+H: One teacher's idea|Two months of preparation|A happy day in the road|A friendlier street|Problems with the weather|How much the party cost
+P: 1|One teacher's idea
+P: 2|Two months of preparation
+P: 3|A happy day in the road
+P: 4|A friendlier street
+G: Rosa asked the town ____ if they could close the road.|council
+G: Children drew pictures on the ground with ____.|chalk
+
+@R|A2|My First Summer Job|Моя первая летняя работа|Менің алғашқы жазғы жұмысым
+When I was sixteen, I wanted to earn some money for a new laptop. My aunt knew a farmer called Mr Okafor, who needed workers for the strawberry season. So, in July, I started my first job on his farm, about ten kilometres from my home.
+The work was harder than I expected. I got up at five o'clock every morning and cycled to the farm. We picked strawberries from six until one, and we put them into small boxes. It was hot, and my back hurt at the end of the day.
+But there were good things too. The other pickers were students like me, and we soon became friends. At lunchtime we sat under a big tree and told jokes. Mr Okafor was kind, and on Fridays he gave everyone a free box of strawberries to take home.
+After six weeks, I had enough money for the laptop. I also learned some important things. I learned to arrive on time, to work in a team and to keep going when I was tired. Now, when I eat strawberries, I always remember that summer.
+? Why did the writer want a job?|To buy a laptop|To pay for a holiday|To help Mr Okafor's family|To buy a new bicycle
+? True, False or Not Given? The writer travelled to the farm by bus.|False|True|Not Given
+? What did Mr Okafor give the workers on Fridays?|A free box of strawberries|Some extra money|A free lunch|A day off
+H: Why I needed a job|A difficult routine|New friends and a kind boss|What the job taught me|Looking for a better job|A day off at the beach
+P: 1|Why I needed a job
+P: 2|A difficult routine
+P: 3|New friends and a kind boss
+P: 4|What the job taught me
+G: The farm was about ____ kilometres from the writer's home.|ten|10
+G: At lunchtime, the pickers sat under a big ____.|tree
+
+@L|A2|Booking a Cooking Class|Запись на кулинарный курс|Аспаздық сабағына жазылу
+Good morning, Green Lemon Cooking School. How can I help you? "Hello. I would like to book a place on a cooking class, please." "Of course. We have Italian food on Tuesdays and Thai food on Thursdays." "Thai food, please. I already know some Italian dishes." "Lovely. The Thursday class starts at half past six and finishes at nine." "Great. How much is it?" "It is forty-five pounds for one evening, or one hundred and sixty pounds for four weeks." "I will pay for four weeks, please." "Fine. Can I have your name?" "Yes, it is Clara Whitby. That is W-H-I-T-B-Y." "Thank you, Clara. And a phone number?" "It is 0 7 9 5 3, 2 2 1 4 8 6." "Thank you. The first class is next Thursday." "Do I need to bring anything?" "Just an apron. We give you all the food and the knives." "And where is the school?" "We are at 18 Mill Lane, next to the post office. There is a bus stop just outside." "Perfect. Thank you very much." "You are welcome. See you on Thursday."
+? What kind of food will Clara learn to cook?|Thai|Italian|Indian
+? What time does the class start?|6.30|6.00|9.00
+? How much will Clara pay?|160 pounds|45 pounds|180 pounds
+? Where is the cooking school?|Next to the post office|Next to the bank|Opposite the bus station
+G: Surname: ____|Whitby
+G: Day of the class: ____|Thursday
+G: Students must bring an ____.|apron
+G: Address: ____ Mill Lane|18
+
+@L|A2|Registering with a Dentist|Запись к стоматологу|Тіс дәрігеріне тіркелу
+Hello, Parkside Dental Clinic. This is Maya speaking. "Hello. I have just moved to the area, and I would like to register with a dentist." "No problem. Can I take your full name?" "It is Tomasz Novak. The surname is N-O-V-A-K." "Thank you. And your date of birth?" "The third of March, two thousand and one." "What is your address?" "Flat 4, 27 Cherry Street." "And a phone number?" "It is 0 7 8 1 2, 6 6 0 3 9 5." "Lovely. Would you like a check-up? We have Monday at ten in the morning or Wednesday at a quarter past four." "I work in the mornings, so Wednesday, please." "Fine. Wednesday at four fifteen with Dr Patel. A check-up costs twenty-five pounds." "Do I pay today?" "No, you pay after the visit, by card or cash. Please come ten minutes early to fill in a form, and bring a list of any medicines you take." "OK. Thank you very much." "You are welcome, Mr Novak. Goodbye."
+? What is Tomasz's date of birth?|3 March 2001|13 March 2001|3 May 2001
+? When is his appointment?|Wednesday at 4.15|Monday at 10.00|Wednesday at 4.50
+? Why can he not come on Monday?|He works in the mornings|He has an English class|The clinic is closed on Mondays
+? When does he pay for the check-up?|After the visit|Today on the phone|Before the visit starts
+G: Surname: ____|Novak
+G: Address: Flat 4, 27 ____ Street|Cherry
+G: Dentist: Dr ____|Patel
+G: Cost of a check-up: ____ pounds|twenty-five|25
+
+@L|A2|Welcome to the Westbrook Book Fair|Добро пожаловать на книжную ярмарку Вестбрук|Вестбрук кітап жәрмеңкесіне қош келдіңіздер
+Good morning, everyone, and welcome to the Westbrook Book Fair. My name is Helen, and I am one of the organisers. Before you start, here is some useful information. The fair is open from ten o'clock until six o'clock today and tomorrow. Most of the stalls are here in the main hall, but the children's books are upstairs, in the Blue Room. At eleven o'clock, the writer Sam Ortega will read from his new adventure story in the Garden Tent, and after that he will sign books. Please note that the cooking demonstration is not at two o'clock, as it says in the programme. It will now start at three. If you are hungry, the cafe is next to the main entrance, and it sells sandwiches, soup and hot drinks. All the books at the fair are second-hand, and most of them cost between one and five pounds. Some sellers only take cash, so there is a cash machine near the toilets. Finally, if you lose a child or a bag, please come to the information desk by the front door. Enjoy the fair!
+? Where are the children's books?|Upstairs in the Blue Room|In the main hall|In the Garden Tent
+? What will Sam Ortega do after his reading?|Sign books|Give a cooking demonstration|Sell second-hand books
+? What time does the cooking demonstration start now?|3 o'clock|2 o'clock|11 o'clock
+? Where is the cash machine?|Near the toilets|Next to the cafe|By the information desk
+G: The fair closes at ____ o'clock.|six|6
+G: The reading will take place in the Garden ____.|Tent
+G: The cafe sells sandwiches, soup and hot ____.|drinks
+G: Most books cost between one and ____ pounds.|five|5

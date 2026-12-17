@@ -1,0 +1,122 @@
+@R|B2|The Rise of Repair Cafés|Расцвет кафе по ремонту вещей|Жөндеу кафелерінің өркендеуі
+On the first Saturday of every month, a church hall in a small town fills with broken objects. People arrive carrying toasters that no longer heat, lamps that flicker, jackets with torn pockets and bicycles with squeaking brakes. Waiting for them at long tables are volunteers with screwdrivers, sewing machines and a great deal of patience. This is a repair café, a free event where people bring damaged items and fix them together with someone who knows how. Similar gatherings now take place in libraries, community centres and even pubs in many countries.
+The idea grew out of a simple frustration. Many modern products are designed in a way that makes repair difficult. Cases are glued rather than screwed together, spare parts are hard to find, and instructions are rarely provided. As a result, it often seems cheaper and easier to throw an object away and buy a new one. Repair cafés challenge this habit by showing that a large number of supposedly dead appliances can be brought back to life with a little knowledge and a few basic tools.
+The benefits are partly environmental. Every kettle or radio that is repaired is one less item sent to a landfill site, and one less new product that has to be manufactured, packaged and transported. Electronic waste is a particular concern, because it often contains materials that are harmful if they are not disposed of properly. Organisers usually keep a record of what is mended at each event, and many are surprised by how quickly the total grows over a year.
+However, volunteers are keen to point out that the cafés are about more than saving resources. Visitors are not supposed to hand over their item and wait. Instead, they sit beside the volunteer and are encouraged to take part, holding the torch, removing screws or learning which part has failed. The aim is to build confidence, so that people feel able to attempt simple repairs at home. A retired electrician who volunteers at one café said that the best moment is not when a machine starts working again, but when its owner realises that they could have done it themselves.
+There is also a strong social side. Repair cafés attract a wide range of people, from students to pensioners, and conversations happen naturally while people wait or work. Tea and cake are often served, and some visitors return month after month even when they have nothing to fix. For people living alone, the events can offer a rare chance to spend an afternoon in company and to feel useful.
+Not every repair succeeds, of course. Some items are simply too old, or the necessary part is no longer made. Critics also argue that volunteer events cannot solve the wider problem, which lies in how products are designed and sold. In several places, campaigners are now asking manufacturers to make spare parts and repair guides available for longer. Even so, the cafés have helped to change the conversation. By turning repair into an ordinary, shared activity, they remind people that a broken object is not always the end of the story.
+? True, False or Not Given? Repair cafés are held only in church halls.|False|True|Not Given
+? True, False or Not Given? Most repair café volunteers have professional training as engineers.|Not Given|True|False
+? According to paragraph 2, why do people often throw broken objects away?|Repairing them seems harder and more expensive than replacing them|Shops refuse to accept old products for recycling|New products are now cheaper than they used to be|Broken objects are dangerous to keep at home
+? What is the writer's view of repair cafés?|They are valuable, even though they cannot solve the whole problem alone|They are a pleasant hobby but have no real effect on waste|They should replace the services offered by manufacturers|They are mainly useful for people who live alone
+H: An answer to products that are hard to fix|Less waste and fewer new goods|Teaching owners to help themselves|A place to meet other people|Limits and the bigger picture|A monthly event for broken things|Why manufacturers glue their products|How volunteers are trained|The cost of running a café
+P: 1|A monthly event for broken things
+P: 2|An answer to products that are hard to fix
+P: 3|Less waste and fewer new goods
+P: 4|Teaching owners to help themselves
+P: 5|A place to meet other people
+P: 6|Limits and the bigger picture
+G: Electronic waste can contain materials that are ____ if not disposed of properly.|harmful
+G: Visitors may help by holding the ____ or removing screws.|torch
+G: Campaigners want manufacturers to provide spare parts and ____ for longer.|repair guides
+
+@R|B2|Citizen Science: When Volunteers Do Research|Гражданская наука: когда исследования ведут добровольцы|Азаматтық ғылым: зерттеуді еріктілер жүргізгенде
+Not long ago, the word scientist brought to mind a person in a white coat working in a laboratory. Today, a growing amount of research depends on people who have no scientific qualifications at all. Schoolchildren count birds in their gardens, hikers photograph wild flowers, and office workers spend their lunch breaks sorting images of distant galaxies on their computers. This kind of participation is known as citizen science, and it has become an important part of how knowledge is gathered.
+The main reason for its growth is scale. Many questions in science require enormous amounts of data collected over wide areas or long periods. A small team of professionals might be able to survey a single forest, but they cannot watch every pond in a country or check millions of photographs. Thousands of volunteers, each contributing a small amount of time, can achieve what would otherwise be impossible or far too expensive. Some long-running bird counts, for example, rely on observations sent in by members of the public every year, allowing researchers to see how populations change across decades.
+Technology has made this kind of cooperation much easier. Smartphones contain cameras, clocks and location tools, so an observation can be recorded with the exact time and place in a few seconds. Online platforms allow volunteers to upload their results directly, and some apps even suggest what species a photograph might show. As a result, projects that once depended on paper forms sent by post can now receive information almost instantly. Digital records are also easier to store, search and share with other scientists.
+Naturally, some researchers worry about accuracy. Volunteers may misidentify a species, count the same animal twice or forget to record important details. Well-designed projects deal with these problems in several ways. They provide clear instructions and short training activities, ask several people to examine the same item, and use experts to check unusual reports. When large numbers of observations are combined, individual mistakes tend to have less influence on the overall pattern.
+The volunteers themselves also gain from taking part. Many say that they notice nature more carefully after joining a project, and teachers report that students become more interested in science when they know their work is being used by real researchers. Others value the sense of contributing to something larger than themselves, or simply enjoy the chance to spend more time outdoors. Some projects have led to genuine discoveries made by amateurs, which has helped to break down the idea that science belongs only to experts.
+There are still challenges. Participants tend to come from certain groups, often people with free time and easy access to the internet, so some places and communities are poorly represented in the data. Some organisers are now working with local groups to reach people who have not taken part before. Volunteers can also lose interest if they never hear what happened to their contributions. The most successful projects therefore keep in regular contact, sharing results and explaining how the information has been used. Citizen science works best, it seems, when it is treated as a real partnership rather than as a source of free labour.
+? True, False or Not Given? Citizen science projects can collect data over areas too large for professional teams.|True|False|Not Given
+? True, False or Not Given? Most citizen science projects are paid for by national governments.|Not Given|True|False
+? According to paragraph 4, how do good projects reduce mistakes?|By asking several people to check the same item|By only accepting volunteers with science degrees|By paying volunteers for each correct observation|By limiting the number of people who can join
+? What does the writer suggest about citizen science in the final paragraph?|It succeeds when volunteers are treated as genuine partners|It should be replaced by professional research in the future|It is mainly useful for keeping students busy at school|It works best when volunteers are not told the results
+H: Ordinary people taking part in research|Collecting more than experts could alone|Phones and websites speed things up|Dealing with the risk of errors|Rewards for those who join in|Who is missing and keeping people involved|Famous discoveries made by children|Why laboratory science is in decline|The high cost of modern equipment
+P: 1|Ordinary people taking part in research
+P: 2|Collecting more than experts could alone
+P: 3|Phones and websites speed things up
+P: 4|Dealing with the risk of errors
+P: 5|Rewards for those who join in
+P: 6|Who is missing and keeping people involved
+G: In the past, projects depended on paper forms sent by ____.|post
+G: Some apps suggest what ____ a photograph might show.|species
+G: Volunteers can lose ____ if they never hear what happened to their work.|interest
+
+@R|B2|The Unexpected Value of Boredom|Неожиданная польза скуки|Зерігудің күтпеген пайдасы
+Boredom has a poor reputation. It is usually described as something to escape as quickly as possible, and modern life offers countless ways of doing so. A few minutes of waiting at a bus stop or in a queue can now be filled instantly with messages, videos and games. Yet a number of psychologists have begun to ask whether we lose something important when we never allow ourselves to feel bored. Boredom, they suggest, may not be the enemy it appears to be.
+To understand why, it helps to consider what boredom actually is. It is not simply having nothing to do. People can feel bored while busy, for example during a dull meeting, and they can feel perfectly content while doing nothing at all, such as when relaxing on a beach. Researchers generally describe boredom as an uncomfortable feeling that our current activity is not meaningful or satisfying, combined with a wish to do something else. This explains why two people can do exactly the same task and feel quite differently about it.
+Seen this way, boredom may serve a useful purpose. Like hunger, which tells us that the body needs food, boredom could be a signal that we need a change. It pushes us to look for new goals, to try different activities or to think about our situation in a fresh way. A person who never experiences the signal, or who always silences it immediately, may miss the chance to make that change. Without it, we might happily continue doing the same unrewarding things for far too long.
+Some studies have also linked boredom with creativity. In a typical experiment, one group of participants is asked to complete a very repetitive task, such as copying numbers from a list, while another group goes straight to the next activity. Both groups are then asked to think of as many uses as possible for an everyday object. In several studies of this kind, the people who had been bored produced more ideas, perhaps because their minds had started to wander in search of stimulation. Researchers are careful to point out, however, that these results come from small laboratory tasks and may not apply to every situation.
+This does not mean that boredom is always good. When it continues for long periods, especially at work or school, it has been associated with lower performance and with unhealthy habits, such as eating when not hungry. Some people deal with it by seeking excitement, while others simply switch off. The point is not to seek boredom for its own sake, but to recognise that brief periods of it can be harmless and occasionally productive. What matters is how we respond to the feeling.
+For this reason, some educators and parents are rethinking their approach. Instead of filling every free moment for children with organised activities, they leave some time unplanned. Adults can try something similar by occasionally leaving their phones in a pocket while they wait, or by taking a walk without headphones. The first few minutes may feel uncomfortable, but many people report that their thoughts gradually become clearer and more interesting. In a world designed to keep us constantly entertained, a little boredom may be worth protecting.
+? True, False or Not Given? According to the writer, people can feel bored even when they are busy.|True|False|Not Given
+? True, False or Not Given? Children feel bored more often than adults do.|Not Given|True|False
+? In the experiment described in paragraph 4, what did the bored participants do better?|They thought of more uses for an object|They copied numbers more quickly|They remembered more items from a list|They finished the next task in less time
+? What is the writer's overall opinion of boredom?|Short periods of it can be useful, depending on how we respond|It should be avoided because it always lowers performance|It is mainly a problem caused by modern technology|It is good for children but harmful for adults
+H: A feeling we always try to escape|What being bored really means|A signal that we need a change|A possible link with new ideas|When boredom becomes a problem|Making room for unplanned time|Why meetings are so dull|The dangers of using phones in queues|How hunger affects our mood
+P: 1|A feeling we always try to escape
+P: 2|What being bored really means
+P: 3|A signal that we need a change
+P: 4|A possible link with new ideas
+P: 5|When boredom becomes a problem
+P: 6|Making room for unplanned time
+G: The writer compares boredom to ____, which tells the body it needs food.|hunger
+G: Long periods of boredom have been linked to eating when not ____.|hungry
+G: Adults could try taking a walk without ____.|headphones
+
+@L|B2|Briefing for Trail Repair Volunteers|Инструктаж для волонтёров по ремонту троп|Соқпақ жөндеу еріктілеріне нұсқау
+Good morning, everyone, and thank you for coming out so early. My name is Teodora Brask, and I'm the volunteer coordinator here at Larchmont Hills Nature Reserve. Before we head up the hill, I'd like to go through a few practical points.
+Today we're working on the Kestrel Path, which was badly damaged by the storms last month. Our main job is to clear fallen branches and to repair the drainage channels, because water running down the path is what causes most of the erosion. Later in the afternoon, a smaller group will help rebuild a set of wooden steps near the viewpoint.
+Safety first. Everyone must wear the gloves and the orange vests that you collected at the gate, and please keep your boots on at all times, even during breaks. The tools are in the green trailer. When you carry a spade or a pick, keep the metal end pointing down. If anyone feels unwell, tell your team leader straight away. There's a first aid kit in each trailer and another at the visitor centre.
+We'll stop for lunch at half past twelve at the picnic area by the old barn. Hot soup will be provided, but bring your own sandwiches. Please take all rubbish home with you, as there are no bins on the reserve.
+Finally, transport. The minibus back to the station leaves from the car park at four fifteen. If you miss it, the next public bus isn't until six, so please be on time. Right, let's get started.
+? Why does the speaker say the drainage channels need repairing?|Running water causes most of the damage to the path|The channels were blocked by visitors' rubbish|The reserve is planning to plant new trees there|The channels are needed for the viewpoint steps
+? What should volunteers do with their boots?|Keep them on at all times|Take them off during lunch|Leave them in the trailer|Clean them at the visitor centre
+? What will be provided at lunch?|Hot soup|Sandwiches|Fruit and cake|Cold drinks only
+? Why should volunteers take rubbish home?|There are no bins on the reserve|The bins are being repaired|Rubbish attracts animals to the barn|The coordinator wants to recycle it
+G: Volunteer coordinator: Teodora ____|Brask
+G: Today's work location: the ____ Path|Kestrel
+G: Tools are kept in the green ____.|trailer
+G: Lunch place: the picnic area by the old ____|barn
+G: Minibus to the station leaves at ____.|four fifteen|4.15|4:15
+
+@L|B2|Discussing a River Survey Report|Обсуждение отчёта об исследовании реки|Өзенді зерттеу есебін талқылау
+Tutor: So, Maya and Jonas, you've both finished collecting data for your river survey. How did it go?
+Maya: Mostly well. We took samples from four points along the Elden River, starting near the source and finishing just below the town of Corrby.
+Jonas: The big surprise was the water temperature. We expected it to rise steadily as the river got wider, but the warmest point was actually the second one, near the paper mill.
+Tutor: Interesting. Did you check whether the mill releases warm water?
+Maya: Not yet. I'd like to contact the mill directly, but Jonas thinks we should look for published records first.
+Jonas: Exactly. If we just phone them, we might only get a general answer. The regional environment office keeps discharge reports, and they're available online.
+Tutor: I'd agree with Jonas there. Start with the documents, and then contact the mill if anything is unclear. What about the insect samples?
+Maya: That was harder. We found plenty of mayfly larvae at the first two points, but almost none at point four, below the town.
+Tutor: That's quite a common pattern. How are you going to present it?
+Jonas: I suggested a table, but Maya prefers a bar chart.
+Tutor: For a comparison across four sites, a chart will be clearer for the reader. Keep the full numbers in an appendix. And remember, the deadline is the fourteenth of March, so leave yourselves time to proofread.
+Maya: We will. Should we also mention the weather problems?
+Tutor: Yes, briefly. Heavy rain on your third visit could have affected the results, so put that in the section on limitations.
+? What surprised the students about the water temperature?|The second point was the warmest|It did not change at all along the river|It was lowest below the town|It fell steadily as the river widened
+? What does the tutor advise the students to do first about the mill?|Read the published discharge reports|Phone the mill immediately|Visit the mill with a thermometer|Ignore the mill in the report
+? How does the tutor suggest presenting the insect results?|As a bar chart with full numbers in an appendix|As a table in the main text|As a written description only|As a map of the four sites
+? Where should the students mention the heavy rain?|In the section on limitations|In the introduction|In the appendix|In the conclusion
+G: River studied: the ____ River|Elden
+G: Final sampling point: just below the town of ____|Corrby
+G: Discharge reports are kept by the regional ____ office.|environment
+G: Insects counted: ____ larvae|mayfly
+G: Report deadline: the ____ of March|fourteenth|14th|14
+
+@L|B2|How Desert Plants Survive|Как выживают пустынные растения|Шөл өсімдіктері қалай аман қалады
+Good afternoon. In today's lecture I want to look at how plants manage to survive in deserts, where rain may fall only a few times a year and daytime temperatures can be extremely high. Broadly speaking, desert plants use three strategies: storing water, reducing water loss and avoiding the dry season altogether.
+Let's begin with storage. Many cacti and other succulents keep water in thick, fleshy stems or leaves. Some cacti have folds, a bit like the pleats of an accordion, which allow the stem to expand after rain and shrink again as the water is used.
+The second strategy is reducing loss. Plants lose water through tiny pores called stomata, which they need to open in order to take in carbon dioxide. Many desert plants solve this problem by opening their stomata at night, when the air is cooler and less water evaporates. The spines of cacti help too. They are actually modified leaves, and they provide a little shade and trap a thin layer of still air around the plant.
+Roots are also important. Some species send a single root very deep to reach underground water, while others spread a wide network of shallow roots just below the surface, so they can absorb rain quickly before it evaporates.
+Finally, there are plants that avoid drought rather than resist it. Their seeds can lie in the soil for years. After heavy rain, they germinate, flower and produce new seeds within a few weeks, which is why some deserts suddenly turn colourful after a storm.
+Next week we'll look at desert animals.
+? How many main strategies does the lecturer describe?|Three|Two|Four|Five
+? Why do many desert plants open their stomata at night?|Less water evaporates in the cooler air|They need darkness to take in water|Insects cannot damage them at night|Their roots work only after dark
+? What does the lecturer say about the spines of cacti?|They are modified leaves|They store most of the plant's water|They help the plant absorb rain|They are used to attract insects
+? What is the topic of next week's lecture?|Desert animals|Desert soils|Rainforest plants|Desert weather
+G: Some cacti have folds like the pleats of an ____.|accordion
+G: Plants lose water through tiny pores called ____.|stomata
+G: Spines trap a thin layer of still ____ around the plant.|air
+G: Some plants spread a wide network of ____ roots.|shallow
+G: Seeds can lie in the ____ for years.|soil
