@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b52f0"/><stop offset="1" stop-color="#5630cc"/></linearGradient>
+    <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4b2a"/><stop offset="1" stop-color="#5e2f18"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e6b54a"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+    <clipPath id="flag"><path d="M318 84h56v202l-28-22-28 22z"/></clipPath>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/><g transform="translate(-8 0)">
+  <!-- book: back thickness, pages, cover -->
+  <rect x="140" y="118" width="246" height="300" rx="22" fill="#3d1d0e"/>
+  <rect x="146" y="112" width="232" height="292" rx="14" fill="#f6ecd2"/>
+  <path d="M150 392h226M150 380h226M150 368h226" stroke="#dccaa0" stroke-width="3"/>
+  <rect x="126" y="96" width="242" height="290" rx="20" fill="url(#cov)"/>
+  <rect x="126" y="96" width="30" height="290" rx="14" fill="#4a2312"/>
+  <path d="M164 96v290" stroke="#e6b54a" stroke-width="5"/>
+  <!-- gold frame and corners -->
+  <rect x="184" y="130" width="160" height="222" rx="10" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <rect x="198" y="144" width="132" height="194" rx="6" fill="none" stroke="#e6b54a" stroke-width="2.5" opacity=".8"/>
+  <path d="M368 366v-6a14 14 0 0 1 0 0v26h-34l0 0zM336 386l32-32v18a14 14 0 0 1-14 14z" fill="url(#gold)"/><path d="M146 118l-20 0 0 0M126 116a20 20 0 0 1 20-20h12l-32 32z" fill="url(#gold)"/>
+  <circle cx="264" cy="242" r="34" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M274 226h-20v32h20M254 242h16" fill="none" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- ribbon bookmark with the UK flag -->
+  <g clip-path="url(#flag)">
+    <rect x="300" y="78" width="90" height="222" fill="#012169"/>
+    <path d="M300 78l90 222M390 78l-90 222" stroke="#fff" stroke-width="18"/>
+    <path d="M300 78l90 222M390 78l-90 222" stroke="#c8102e" stroke-width="6"/>
+    <path d="M346 78v222M300 190h90" stroke="#fff" stroke-width="22"/>
+    <path d="M346 78v222M300 190h90" stroke="#c8102e" stroke-width="12"/>
+  </g>
+  <path d="M318 84h56v202l-28-22-28 22z" fill="none" stroke="#00000033" stroke-width="2"/>
+  
+</g></svg>
