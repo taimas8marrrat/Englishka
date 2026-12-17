@@ -1,0 +1,50 @@
+# Speaking Part 3 questions that follow a Part 2 topic, as in the exam.
+# Format: L|level|n|question en|ru|kk   (n = number of the SP2 card of that level in ielts.txt, counted from 1)
+L|A2|1|Do people in your country spend a lot of time with their families?|Люди в твоей стране проводят много времени с семьёй?|Сенің еліңде адамдар отбасымен көп уақыт өткізе ме?
+L|A2|1|Is it good when grandparents live with the family? Why?|Хорошо ли, когда бабушка и дедушка живут вместе с семьёй? Почему?|Ата-әже отбасымен бірге тұрғаны жақсы ма? Неге?
+L|A2|2|Do young people in your country like to stay at home? Why?|Молодёжь в твоей стране любит сидеть дома? Почему?|Сенің еліңдегі жастар үйде отырғанды ұнатады ма? Неге?
+L|A2|2|What makes a home comfortable?|Что делает дом уютным?|Үйді не жайлы етеді?
+L|A2|3|Do people in your country often eat in cafes and restaurants?|Люди в твоей стране часто едят в кафе и ресторанах?|Сенің еліңде адамдар кафе мен мейрамханада жиі тамақтана ма?
+L|A2|3|Is home food better than fast food? Why?|Домашняя еда лучше фастфуда? Почему?|Үй тамағы фастфудтан жақсы ма? Неге?
+L|A2|4|Where do young people go with friends in your city?|Куда молодёжь ходит с друзьями в твоём городе?|Сенің қалаңда жастар достарымен қайда барады?
+L|A2|4|Is it better to have many friends or a few good friends?|Что лучше: много друзей или несколько хороших друзей?|Қайсысы жақсы: көп дос па, әлде бірнеше жақсы дос па?
+L|A2|5|When do people in your country give presents?|Когда люди в твоей стране дарят подарки?|Сенің еліңде адамдар сыйлықты қашан береді?
+L|A2|5|Is it better to give money or a present? Why?|Что лучше подарить: деньги или подарок? Почему?|Қайсысын сыйлаған жақсы: ақша ма, әлде сыйлық па? Неге?
+L|A2|6|What makes a good teacher?|Какой учитель хороший?|Жақсы мұғалім қандай болады?
+L|A2|6|Do children learn better at school or at home? Why?|Где дети учатся лучше: в школе или дома? Почему?|Балалар қай жерде жақсы оқиды: мектепте ме, үйде ме? Неге?
+L|B1|1|Why do people like travelling to other countries?|Почему людям нравится ездить в другие страны?|Адамдарға басқа елдерге саяхаттау неге ұнайды?
+L|B1|1|Is it better to travel alone or with a group? Why?|Что лучше: путешествовать одному или с группой? Почему?|Қайсысы жақсы: жалғыз саяхаттау ма, әлде топпен бе? Неге?
+L|B1|2|What things do people buy that they do not really need?|Какие вещи люди покупают, хотя они им на самом деле не нужны?|Адамдар шын мәнінде қажет емес қандай заттарды сатып алады?
+L|B1|2|How has technology changed the things people own?|Как технологии изменили вещи, которые есть у людей?|Технология адамдардың заттарын қалай өзгертті?
+L|B1|3|Why do some people like helping others?|Почему некоторым людям нравится помогать другим?|Неліктен кейбір адамдар басқаларға көмектескенді ұнатады?
+L|B1|3|Should schools teach children to help people in their community?|Должны ли школы учить детей помогать людям вокруг?|Мектептер балаларды айналасындағы адамдарға көмектесуге үйретуі керек пе?
+L|B1|4|Is it better to learn a skill from a teacher or from the internet?|Что лучше: учиться навыку у учителя или по интернету?|Дағдыны мұғалімнен үйренген жақсы ма, әлде интернеттен бе?
+L|B1|4|What skills will young people need in the future?|Какие навыки понадобятся молодым людям в будущем?|Болашақта жастарға қандай дағдылар қажет болады?
+L|B1|5|Why are people so busy nowadays?|Почему люди сейчас так заняты?|Неліктен қазір адамдар соншалықты бос емес?
+L|B1|5|What can people do to deal with stress at work or at school?|Что люди могут делать, чтобы справляться со стрессом на работе или в школе?|Адамдар жұмыста немесе мектепте стресспен күресу үшін не істей алады?
+L|B1|6|How have celebrations in your country changed in recent years?|Как изменились праздники в твоей стране за последние годы?|Соңғы жылдары еліңдегі мерекелер қалай өзгерді?
+L|B1|6|Do festivals help people keep their traditions? How?|Помогают ли праздники людям сохранять традиции? Как?|Мерекелер адамдарға дәстүрлерін сақтауға көмектесе ме? Қалай?
+L|B2|1|Why do some people find it hard to make decisions on their own?|Почему некоторым людям трудно принимать решения самостоятельно?|Неліктен кейбір адамдарға өз бетінше шешім қабылдау қиын?
+L|B2|1|Should young people follow their parents' advice about their careers?|Должны ли молодые люди следовать советам родителей насчёт карьеры?|Жастар мансап жөнінде ата-анасының кеңесін тыңдауы керек пе?
+L|B2|2|Do films influence people more than books do?|Влияют ли фильмы на людей сильнее, чем книги?|Фильмдер адамдарға кітаптардан күштірек әсер ете ме?
+L|B2|2|Should governments control what is shown in films and on television?|Должно ли государство контролировать то, что показывают в кино и по телевизору?|Мемлекет кино мен теледидарда не көрсетілетінін бақылауы керек пе?
+L|B2|3|What are the advantages and disadvantages of rapid change in cities?|Каковы плюсы и минусы быстрых перемен в городах?|Қалалардағы жылдам өзгерістердің артықшылықтары мен кемшіліктері қандай?
+L|B2|3|Who should decide how a city develops: the government or the people who live there?|Кто должен решать, как развивается город: власти или его жители?|Қаланың қалай дамитынын кім шешуі керек: билік пе, әлде тұрғындар ма?
+L|B2|4|Is it possible to learn something well in a short time?|Можно ли хорошо чему-то научиться за короткое время?|Қысқа уақытта бір нәрсені жақсы үйренуге бола ма?
+L|B2|4|How has the internet changed the way people learn new things?|Как интернет изменил то, как люди учатся новому?|Интернет адамдардың жаңа нәрсені үйрену тәсілін қалай өзгертті?
+L|B2|5|Do young people listen to older people's advice less than in the past?|Слушает ли молодёжь советы старших меньше, чем раньше?|Жастар үлкендердің кеңесін бұрынғыдан азырақ тыңдай ма?
+L|B2|5|Is advice from friends more useful than advice from experts?|Полезнее ли советы друзей, чем советы специалистов?|Достардың кеңесі мамандардың кеңесінен пайдалырақ па?
+L|B2|6|Is it more important to achieve things for yourself or for other people?|Что важнее: добиваться чего-то для себя или для других?|Қайсысы маңыздырақ: өзің үшін жетістікке жету ме, әлде басқалар үшін бе?
+L|B2|6|Does society put too much pressure on young people to succeed?|Не слишком ли сильно общество давит на молодёжь, требуя успеха?|Қоғам жастарға табысқа жет деп тым қатты қысым жасай ма?
+L|C1|1|Why do people find it so difficult to admit that they were wrong?|Почему людям так трудно признать, что они были неправы?|Неліктен адамдарға өз қателігін мойындау соншалықты қиын?
+L|C1|1|To what extent should public figures be criticised for changing their opinions?|В какой мере публичных людей стоит критиковать за смену взглядов?|Қоғам қайраткерлерін көзқарасын өзгерткені үшін қаншалықты сынау керек?
+L|C1|2|How far can the design of public spaces affect the way people behave?|Насколько дизайн общественных пространств может влиять на поведение людей?|Қоғамдық кеңістіктердің дизайны адамдардың мінез-құлқына қаншалықты әсер ете алады?
+L|C1|2|Should cities invest in parks and squares when there is a shortage of housing?|Стоит ли городам вкладываться в парки и площади, когда не хватает жилья?|Тұрғын үй жетіспегенде қалалар саябақтар мен алаңдарға қаржы салуы керек пе?
+L|C1|3|Is it possible to separate a person's achievements from their personal conduct?|Можно ли отделять достижения человека от его личного поведения?|Адамның жетістіктерін оның жеке мінез-құлқынан бөліп қарауға бола ма?
+L|C1|3|Why do societies tend to turn successful people into role models?|Почему общество склонно делать из успешных людей образцы для подражания?|Неліктен қоғам табысты адамдарды үлгі тұтуға бейім?
+L|C1|4|Should schools keep teaching skills that technology has made less necessary, such as handwriting?|Должны ли школы и дальше учить навыкам, которые технологии сделали менее нужными, например письму от руки?|Мектептер технология қажеттілігін азайтқан дағдыларды, мысалы, қолмен жазуды үйретуді жалғастыруы керек пе?
+L|C1|4|What does a society lose when traditional skills disappear?|Что теряет общество, когда исчезают традиционные навыки?|Дәстүрлі дағдылар жойылғанда қоғам не жоғалтады?
+L|C1|5|Do diverse teams produce better results, or do they mainly create conflict?|Дают ли разнородные команды лучшие результаты или в основном порождают конфликты?|Әртүрлі адамдардан құралған командалар жақсырақ нәтиже бере ме, әлде көбіне қақтығыс тудыра ма?
+L|C1|5|How should a manager deal with people who have very different working styles?|Как руководителю работать с людьми с очень разным стилем работы?|Басшы жұмыс стилі мүлде әртүрлі адамдармен қалай жұмыс істеуі керек?
+L|C1|6|How does travel change the way people see their own country?|Как путешествия меняют взгляд людей на свою страну?|Саяхат адамдардың өз еліне деген көзқарасын қалай өзгертеді?
+L|C1|6|Can tourism damage the very places that people travel to see?|Может ли туризм вредить тем самым местам, ради которых люди путешествуют?|Туризм адамдар көруге баратын жерлердің өзіне зиян келтіре ала ма?

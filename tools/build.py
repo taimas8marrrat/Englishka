@@ -155,6 +155,16 @@ if (C / 'ielts.txt').exists():
         p = l.split('|'); k = p[0].lower()
         if k in ('sp1', 'sp2', 'sp3', 'w1', 'w2', 'cl'): ie[k].setdefault(p[1], []).append(tri(p[2:5]))
         elif k == 'tip': ie['tip'].setdefault(p[1], {}).setdefault(p[2], []).append(tri(p[3:6]))
+    # Part 3 questions linked to a Part 2 card: sp3l[level][n-1] = [question, ...]
+    if (C / 'ielts_sp3link.txt').exists():
+        ie['sp3l'] = {}
+        for l in lines('ielts_sp3link.txt'):
+            p = l.split('|')
+            if p[0] != 'L': continue
+            lv, n = p[1], int(p[2])
+            assert 1 <= n <= len(ie['sp2'].get(lv, [])), f'ielts_sp3link: no SP2 card {lv} {n}'
+            cards = ie['sp3l'].setdefault(lv, [[] for _ in ie['sp2'][lv]])
+            cards[n - 1].append(tri(p[3:6]))
     (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
 if (C / 'ielts_sets.txt').exists():
     sets = []
