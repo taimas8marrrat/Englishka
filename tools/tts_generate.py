@@ -1,11 +1,13 @@
 """Generate app/audio/<id>.mp3 from audio_todo CSV with Kokoro-82M (sherpa-onnx, CPU).
-Usage: python3 gen.py <csv> <outdir> [limit]"""
+Usage: [VOICES=map.json] python3 tools/tts_generate.py audio_todo/P1.csv app/audio   (skips existing clips; map.json = {id: voice})
 import csv, sys, os, subprocess, tempfile, re
 import numpy as np, soundfile as sf
 
 from kokoro_onnx import Kokoro
 DEFAULT = 'bf_emma'
 SPEED = float(os.environ.get('SPEED', '0.9'))
+import json
+VMAP = json.load(open(os.environ['VOICES'])) if os.environ.get('VOICES') else {}
 def tts(): return Kokoro(os.environ.get('TTS_DIR', 'tts') + '/kokoro-v1.0.onnx', os.environ.get('TTS_DIR', 'tts') + '/voices-v1.0.bin')
 
 def trim(x, sr, thr=0.02, pad=0.1):
@@ -23,8 +25,8 @@ def main():
     for i, (cid, text, where) in enumerate(rows):
         dst = f'{out}/{cid}.mp3'
         if os.path.exists(dst): continue
-        voice = DEFAULT
-        try: samples, sr = t.create(text, voice=voice, speed=SPEED, lang='en-gb')
+        voice = VMAP.get(cid, DEFAULT)
+        try: samples, sr = t.create(text, voice=voice, speed=SPEED, lang='en-us' if voice[0] == 'a' else 'en-gb')
         except Exception as e: failed.append(cid); continue
         x = trim(np.asarray(samples, dtype=np.float32), sr)
         if x is None or len(x) < sr * 0.3: failed.append(cid); continue
