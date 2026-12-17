@@ -20,7 +20,7 @@
     lesson: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5')
   };
 
-  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, goal: { target: 6.5, date: null, set: false }, bandLog: [], skillMin: {}, diagDone: false, mock: null, mocks: [], start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [] });
+  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, goal: { target: 6.5, date: null, set: false }, bandLog: [], skillMin: {}, diagDone: false, mock: null, mocks: [], start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [], errlog: [], mockTimer: false, tester: {} });
   function valid(o) {
     const obj = x => x && typeof x === 'object' && !Array.isArray(x);
     return obj(o) && o.app === 'englishka' && o.v === 1 && obj(o.srs) && obj(o.lessons) && obj(o.finals) && obj(o.days)
@@ -34,7 +34,7 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
@@ -150,6 +150,7 @@
     showXp();
     const inQuiz = view.name === 'quiz' && run && run.i < run.items.length;
     if (finished && view.name !== 'day' && !inQuiz) $app.insertAdjacentHTML('afterbegin', `<div class="card focus"><p>${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}</div>`);
+    if (flow?.kind === 'mock' && S.mock?.clock && ['skill', 'iset', 'quiz'].includes(view.name)) { $app.insertAdjacentHTML('afterbegin', '<p class="mockclock" id="mockClock" role="timer"></p>'); tickClock(); }
     $app.insertAdjacentHTML('afterbegin', navigator.onLine ? '' : `<p class="offline" role="status">${t('offlineNow')}</p>`);
     if (!onboarding && view.name === 'lab') showRecordings();
     if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
@@ -247,6 +248,7 @@
     run.answeredCount = (run.answeredCount || 0) + 1;
     const ok = value !== null && C.normalize(value) === C.normalize(it.a);
     run.answered = { ok, value };
+    if (it.no && ['placement', 'listening'].includes(run.kind)) (run.marks ||= {})[it.no] = value === null ? '-' : ok ? 1 : 0;
     if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson, why: it.why });
     if (ok) { run.ok++; if (it.level) run.scores[it.level] = (run.scores[it.level] || 0) + 1; }
     C.record(S, it.skill, it.topic, ok); if (ok && !['placement', 'listening'].includes(run.kind)) gain(2); save();
@@ -269,8 +271,8 @@
     const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.items.length));
     run.pct = pct;
     if (['lesson', 'final', 'weekly', 'vocab'].includes(run.kind)) S.history = [...S.history, { date: today(), type: run.kind, id: run.id || '', pct }].slice(-60);
-    if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, missed: run.missed || [], pct } }; return render(); }
-    if (run.kind === 'listening') return finishTest(run.grammar, { scores: run.scores, missed: run.missed || [] });
+    if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, missed: run.missed || [], pct, marks: run.marks || {}, t0: run.t0 } }; return render(); }
+    if (run.kind === 'listening') return finishTest(run.grammar, { scores: run.scores, missed: run.missed || [], marks: run.marks || {} });
     if (run.kind === 'lesson') {
       const old = S.lessons[run.id] || {};
       S.lessons[run.id] = { score: Math.max(pct, old.score || 0), passed: old.passed || pct >= 80 };
@@ -292,7 +294,7 @@
       if (x) {
         const sk = x.kind === 'R' ? 'reading' : 'listening', band = C.bandFromScore(pct, x.level);
         run.band = band; logBand(sk, band, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'set', x.level); logMin(sk, x.kind === 'R' ? 20 : 15); if (S.start) mark(sk);
-        if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = band; mark('mock'); }
+        if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = band; stopClock(sk); mark('mock'); }
       }
     }
     if (run.kind === 'text') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
@@ -313,7 +315,8 @@
     S.weak = Object.keys(count).sort((x, y) => count[y] - count[x] || C.LEVELS.indexOf(x.slice(0, 2)) - C.LEVELS.indexOf(y.slice(0, 2)));
     if (heard !== null) logBand('listening', C.cefrBand(heard), 'diag');
     if (heard !== null) S.moreListening = C.LEVELS.indexOf(heard) < C.LEVELS.indexOf(r.known);
-    S.lastTest = { scores: grammar.scores, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study };
+    S.lastTest = { scores: grammar.scores, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study,
+      d: today(), min: grammar.t0 ? Math.max(1, Math.round((Date.now() - grammar.t0) / 60000)) : null, marks: { g: grammar.marks || {}, l: listening?.marks || null } };
     save();
     view = { name: 'result', ...S.lastTest };
     render();
@@ -580,7 +583,7 @@
   function startTimer(seconds) {
     clearInterval(timer);
     let left = seconds;
-    const show = () => { const el = document.getElementById('clock'); if (el) el.textContent = left > 0 ? clock(left) : t('timeUp'); };
+    const show = () => { const el = document.getElementById('clock'); if (el) el.textContent = left > 0 ? clock(left) : t('mockUp'); };
     show();
     timer = setInterval(() => { left--; show(); if (left <= 0) { clearInterval(timer); if (seconds >= 60) { mark('speak'); } } }, 1000);
   }
@@ -684,14 +687,57 @@
   function isetStart(x, ret) {
     startRun('ielts', x.questions.map(q => choice(q.q, q.a, q.wrong, { skill: x.kind === 'R' ? 'reading' : 'listening' })), { id: x.id, tab: x.kind === 'R' ? 'reading' : 'listening', lv: x.level, ret });
   }
-  function rateForm(sk) {
+  // the placement result as plain text: the tester sends it to the author, who checks the pass rule (docs/audits/placement_sim.py)
+  function resultText(r, who) {
+    const items = (src, marks) => C.LEVELS.map(l => [l, C.itemString(marks || {}, src, l)]).filter(([, x]) => x && /[01-]/.test(x)).map(([l, x]) => `  ${l} ${x}`);
+    const sc = (scores, of) => C.LEVELS.filter((l, i) => !i || (scores[C.LEVELS[i - 1]] || 0) >= (of === 12 ? 8 : 4)).map(l => `${l} ${scores[l] || 0}/${of}`).join(', ');
+    return ['Englishka placement test', `Date: ${r.d || today()}${r.min ? ` · ${r.min} min` : ''} · UI: ${lang()}`,
+      `Tester: ${who.name || '-'} · own level: ${who.level || '?'} · IELTS: ${who.ielts || '-'}`,
+      `Grammar: ${sc(r.scores, 12)} -> known ${r.known}, course ${r.study}`, ...items(DB.test, r.marks?.g),
+      r.listening ? `Listening: ${sc(r.listening.scores, 6)} -> ${r.heard}` : 'Listening: skipped', ...(r.listening ? items(DB.listen, r.marks?.l) : []),
+      ...(who.note ? [`Note: ${who.note}`] : []), 'Key: 1 right, 0 wrong, - "don\'t know", . not reached'].join('\n');
+  }
+  function sendBlock() {
+    const w = S.tester || {};
+    return card(`<h3>${t('sendTitle')}</h3><p class="muted">${t('sendHint')}</p><form data-form="tester">
+      <label>${t('tName')}<input name="name" maxlength="40" value="${esc(w.name || '')}"></label>
+      <label>${t('tLevel')}<select name="level"><option value="">${t('tUnknown')}</option>${C.LEVELS.map(l => `<option ${w.level === l ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label>${t('tIelts')}<input name="ielts" type="number" min="1" max="9" step="0.5" inputmode="decimal" value="${esc(w.ielts || '')}"></label>
+      <label>${t('tNote')}<input name="note" maxlength="200" value="${esc(w.note || '')}"></label>
+      <button class="btn primary">${t('sendBtn')}</button></form><div id="sent"></div>`);
+  }
+  // writing and speaking: repeating mistakes per question type, from the learner's own ticks
+  function errCard(sk) {
+    const parts = sk === 'writing' ? ['w1', 'w2'] : sk === 'speaking' ? ['sp1', 'sp2', 'sp3'] : [];
+    const rows = parts.map(p => { const st = C.errorStats(S.errlog, p);
+      return st.top.length ? `<p><b>${t(p[0] === 'w' ? 'wt' + p.slice(1) : p)}</b> · ${t('errAttempts')}: ${st.attempts}</p><ul>${st.top.slice(0, 3).map(x => `<li>${t('er_' + x.code)} · ${x.n}/${st.attempts}</li>`).join('')}</ul>` : ''; }).join('');
+    return rows ? card(`<h3>${t('errLog')}</h3>${rows}${hint(t('errLogHint'))}`) : '';
+  }
+  // optional exam time for the running mock part
+  function tickClock() {
+    const el = document.getElementById('mockClock'), ck = S.mock?.clock;
+    if (!el || !ck) return;
+    const left = Math.round(C.partMinutes(ck.sk, view.part) * 60 - (Date.now() - ck.at) / 1000);
+    el.classList.toggle('over', left <= 0);
+    el.textContent = left > 0 ? `${t('timeLeft')} ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : t('mockUp');
+  }
+  // a mock part is saved: note whether it took longer than the exam allows
+  function stopClock(sk) {
+    const ck = S.mock?.clock;
+    if (!ck || ck.sk !== sk) return;
+    (S.mock.over ||= {})[sk] = Date.now() - ck.at > C.partMinutes(sk, view.part) * 60000;
+    delete S.mock.clock;
+  }
+  function rateForm(sk, part) {
     const cr = DB.criteria?.[sk] || [];
     if (!cr.length) return '';
     if (view.rated) return card(`<h3>${t('yourBand')}</h3><p class="big">${view.rated}</p><p class="muted">${t('ratingSaved')}</p>${!S.start ? btn('nav', t('continueBtn'), 'today', 'primary') : flow ? btn('nav', t('continueBtn'), 'mock', 'primary') : ''}`, 'focus');
     return `<form data-form="irate" class="card"><input type="hidden" name="sk" value="${sk}"><h3>${t('rateTitle')}</h3><p class="muted">${t('rateHint')}</p>
       ${cr.map(c => `<label>${esc(tx(c.t))}<select name="${c.id}" required><option value="">—</option>${[4, 5, 6, 7, 8, 9].map(b => `<option value="${b}">${b === 4 ? t('below5') : b === 9 ? '9' : b}</option>`).join('')}</select></label>
         <details class="hint"><summary><i>?</i>${t('whatBands')}</summary><div><ul>${[4, 5, 6, 7, 8, 9].map(b => (c.b[b] ? `<li><b>${b}</b> ${esc(tx(c.b[b]))}</li>` : '')).join('')}</ul></div></details>`).join('')}
-      <label>${t('aiBand')}<input name="ai" type="number" min="3" max="9" step="0.5" inputmode="decimal"></label><button class="btn primary">${t('rateSave')}</button></form>`;
+      <label>${t('aiBand')}<input name="ai" type="number" min="3" max="9" step="0.5" inputmode="decimal"></label>
+      ${C.ERROR_TYPES[part] ? `<fieldset class="errs"><legend>${t('errTitle')}</legend><p class="muted">${t('errHint')}</p>${C.ERROR_TYPES[part].map(c => `<label class="tick"><input type="checkbox" name="er_${c}"> ${t('er_' + c)}</label>`).join('')}<input type="hidden" name="part" value="${part}"></fieldset>` : ''}
+      <button class="btn primary">${t('rateSave')}</button></form>`;
   }
   function practice(sk, lv) {
     const I = DB.ielts || {};
@@ -717,7 +763,13 @@
           : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
       ${sk === 'writing' && res ? card(`<h3>${res.words} / ${res.minWords} ${t('wordsCount')}</h3><p>${t('linkersUsed')}: ${res.linkers.length ? esc(res.linkers.join(', ')) : '—'}</p>
         ${res.issues.length ? `<ul>${res.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}
-      ${sk === 'speaking' || res ? rateForm(sk) : ''}`;
+      ${part === 'sp2' ? linked(lv, (view.i || 0) % list.length) : ''}
+      ${sk === 'speaking' || res ? rateForm(sk, part) : ''}`;
+  }
+  // Part 3 questions that follow the Part 2 topic, as in the exam
+  function linked(lv, idx) {
+    const qs = DB.ielts?.sp3l?.[lv]?.[idx] || [];
+    return qs.length ? card(`<h3>${t('p3linked')}</h3><ul>${qs.map(q => `<li class="question">${esc(tx(q))}</li>`).join('')}</ul>${hint(t('p3linkHint'))}`) : '';
   }
   function goalHtml(onboarding) {
     const g = S.goal, bn = bandNums();
@@ -744,6 +796,7 @@
           const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 8;
           return `<div class="meter ${!reached ? 'off' : (n || 0) >= 8 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
         ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 6`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
+        ${sendBlock()}
         ${weakBlock(view.missed)}
         ${!S.start ? btn('toPlan', t('next'), '', 'primary huge')
           : same ? btn('nav', t('finish'), 'today', 'primary huge')
@@ -906,7 +959,7 @@
         ${card(`<h3>${t('weekly')}</h3><p>${t('weeklyHint')}</p>${btn('weekly', t('start'), '', 'primary')}`)}
         ${card(`<h3>${t('vocabTest')}</h3><p>${t('vocabHint')}</p>${btn('vocab', t('start'), '', 'primary')}`)}
         ${card(`<h3>${t('levelTest')} ${S.level}</h3><p>${t('levelHint')}</p>${ready ? btn('final', t('start'), S.level, 'primary') : ''}`)}
-        ${card(`<h3>${t('takeTest')}</h3><p>${t('retakeHint')}</p>${btn('test', t('start'))}`)}
+        ${card(`<h3>${t('takeTest')}</h3><p>${t('retakeHint')}</p>${btn('test', t('start'))}${S.lastTest ? btn('lastResult', t('lastResult'), '', 'ghost') : ''}`)}
         <h2>${t('history')}</h2>${last.length ? card(`<ul>${last.map(h => `<li>${esc(h.date)} · ${name(h)} · <b>${Number(h.pct) || 0}%</b></li>`).join('')}</ul>`) : `<p class="muted">${t('noData')}</p>`}`;
     },
     res() {
@@ -993,6 +1046,7 @@
       return `${head}<h1>${t('it_' + sk)}</h1>
         ${card(`<div class="goalHead"><div><small>${t('nowBand')}</small><b class="big">${info.band}${info.guess ? '~' : ''}</b></div><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div></div>${info.guess ? hint(t('estNote')) : ''}`)}
         ${practice(sk, lv)}
+        ${errCard(sk)}
         ${hist.length ? card(`<h3>${t('bandHistory')}</h3><ul>${hist.map(x => `<li>${x.d} · <b>${x.band}</b> · ${t('src_' + x.src)}</li>`).join('')}</ul>`) : ''}`;
     },
     goal() {
@@ -1000,12 +1054,13 @@
     },
     mock() {
       const m = S.mock, last = S.mocks[0];
-      if (!m) return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('mockTitle')}</h1>${card(`<p>${t('mockText')}</p>${btn('mockStart', t('mockStart'), '', 'primary huge')}`)}
+      const tm = card(`${btn('mockTimer', S.mockTimer ? t('timerOn') : t('timerOff'), '', 'small' + (S.mockTimer ? ' primary' : ''))}<p class="muted">${t('timerHint')}</p>`);
+      if (!m) return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('mockTitle')}</h1>${card(`<p>${t('mockText')}</p>${btn('mockStart', t('mockStart'), '', 'primary huge')}`)}${tm}
         ${S.mocks.length ? card(`<h3>${t('mockLast')}</h3>${S.mocks.slice(0, 5).map(x => `<p>${x.d} · ${t('mockOverall')} <b>${x.overall}</b> · ${C.IELTS_SKILLS.map(k => `${t('it_' + k)[0]} ${x.bands[k]}`).join(' · ')}</p>`).join('')}`) : ''}`;
       const done = Object.keys(m.bands).length;
       return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('mockTitle')}</h1>${hint(t('mockText'))}
-        ${card(C.IELTS_SKILLS.map(k => `<div class="mockrow"><span>${t('it_' + k)}</span><b>${m.bands[k] ?? t('mockTodo')}</b>${btn('mockGo', m.bands[k] ? t('mockRedo') : t('mockDo'), k, 'small' + (m.bands[k] ? ' ghost' : ' primary'))}</div>`).join(''))}
-        ${done >= 2 ? btn('mockFinish', t('mockFinish'), '', 'primary huge') : `<p class="muted">${t('mockNeed')}</p>`}`;
+        ${card(C.IELTS_SKILLS.map(k => `<div class="mockrow"><span>${t('it_' + k)}</span><b>${m.bands[k] ?? t('mockTodo')}${m.over?.[k] ? ` <small class="bad">${t('overTime')}</small>` : ''}</b>${btn('mockGo', m.bands[k] ? t('mockRedo') : t('mockDo'), k, 'small' + (m.bands[k] ? ' ghost' : ' primary'))}</div>`).join(''))}
+        ${done >= 2 ? btn('mockFinish', t('mockFinish'), '', 'primary huge') : `<p class="muted">${t('mockNeed')}</p>`}${tm}`;
     },
     course() {
       return `<div class="top"><h1>${t('course')}</h1>${princBtn('course')}</div>${hint(t('coreNote'))}` + C.LEVELS.map(l => {
@@ -1111,7 +1166,7 @@
     nav: a => go(a),
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
-    test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] }))),
+    test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] })), { t0: Date.now() }),
     minutes: a => { S.minutes = Number(a); view.sim = null; resetPlan(); render(); },
     perWeek: a => { S.perWeek = Number(a); resetPlan(); render(); },
     target: a => { S.goal.target = Number(a); resetPlan(); render(); },
@@ -1130,16 +1185,19 @@
       if (a === 'listening' || a === 'reading') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'today' } }); }
       go('skill', { skill: a });
     },
+    mockTimer: () => { S.mockTimer = !S.mockTimer; if (!S.mockTimer && S.mock) delete S.mock.clock; save(); render(); },
+    lastResult: () => { if (S.lastTest) go('result', { ...S.lastTest }); },
     mockStart: () => { S.mock = { d: today(), bands: {} }; save(); go('mock'); },
     mockGo: a => {
       flow = { kind: 'mock' };
+      if (S.mockTimer && S.mock) { S.mock.clock = { sk: a, at: Date.now() }; save(); }
       if (a === 'reading' || a === 'listening') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'mock' } }); }
       go('skill', { skill: a, lv: C.practiceLevel(bandNums()[a], S.goal.target) });
     },
     mockFinish: () => {
       const m = S.mock, bn = bandNums(), bands = {};
       C.IELTS_SKILLS.forEach(k => { bands[k] = m.bands[k] ?? bn[k]; });
-      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; resetPlan(); gain(30); go('mock');
+      S.mocks = [{ d: m.d, bands, overall: C.overall(bands), ...(m.over ? { over: m.over } : {}) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; resetPlan(); gain(30); go('mock');
     },
     diagGo: a => {
       if (a === 'reading') {
@@ -1161,7 +1219,7 @@
     recoPhrase: a => listen(a),
     recoFree: () => listen(null),
     toPlan: () => go('today'),
-    listenStart: () => startRun('listening', DB.listen.map((q, i) => choice(q.q, q.a, q.wrong, { level: q.level, say: q.say, skill: 'listening', why: DB.why?.L?.[i + 1] })), { grammar: view.grammar }),
+    listenStart: () => startRun('listening', DB.listen.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, say: q.say, skill: 'listening', why: DB.why?.L?.[i + 1] })), { grammar: view.grammar }),
     listenSkip: () => { Speech.halt(); finishTest(view.name === 'quiz' ? run.grammar : view.grammar, null); },
     playListen: playListening,
     tone: a => { S.tone = a; save(); render(); },
@@ -1308,16 +1366,25 @@
     word: f => { const w = queue()[0]; const v = f.v.value.trim(); if (!v) return; view.shown = true; view.ok = C.normalize(v) === C.normalize(w.w); render(); },
     add: f => { const w = f.w.value.trim(), m = f.m.value.trim(); if (!w || !m) return; S.custom.push({ id: 'my:' + Date.now(), level: 'my', w, meaning: m }); save(); render(); },
     self: f => { ['c1', 'c2', 'c3'].forEach(k => C.record(S, 'speaking', null, f[k].checked)); mark('speak'); go('today'); },
+    tester: async f => {
+      S.tester = { name: f.name.value.trim(), level: f.level.value, ielts: f.ielts.value.trim(), note: f.note.value.trim() }; save();
+      const text = resultText(view, S.tester), box = document.getElementById('sent');
+      if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+      try { await navigator.clipboard.writeText(text); box.textContent = t('copied'); }
+      catch (e) { box.innerHTML = `<textarea rows="10" readonly>${esc(text)}</textarea>`; }
+    },
     irate: f => {
       const sk = f.sk.value, cr = DB.criteria?.[sk] || [];
       if (!cr.length) return;
+      const part = f.part?.value;
+      if (C.ERROR_TYPES[part]) S.errlog = [...S.errlog, { d: today(), sk, part, tags: C.ERROR_TYPES[part].filter(c => f['er_' + c]?.checked) }].slice(-150);
       let b = cr.reduce((a, c) => a + Number(f[c.id].value), 0) / cr.length;
       const ai = parseFloat(String(f.ai.value).replace(',', '.'));
       if (ai >= 2 && ai <= 9) b = (b + ai * 1.5) / 2.5; else b -= .5;   // self-ratings run high
       if (sk === 'writing' && view.result && view.result.words < view.result.minWords * .8) b -= .5;
       b = C.clampBand(b);
       logBand(sk, b, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'self'); logMin(sk, sk === 'writing' ? 25 : 15); if (S.start) { mark(sk); gain(15); }
-      if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = b; mark('mock'); }
+      if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = b; stopClock(sk); mark('mock'); }
       view.rated = b; save(); render();
     },
     goaldate: f => { const d = f.d.value; if (!d || d <= today()) return; S.goal.date = d; resetPlan(); render(); },
@@ -1388,6 +1455,7 @@
   window.addEventListener('online', () => { if (DB.test && view.name !== 'quiz') render(); });
   window.addEventListener('offline', () => { if (DB.test && view.name !== 'quiz') render(); });
 
+  setInterval(tickClock, 1000);
   Promise.all(['simple', 'why', 'guide', 'ielts', 'ielts_sets', 'audio', 'criteria'].map(n => fetch(`data/${n}.json`).then(r => r.ok ? r.json() : {}).then(j => DB[n] = j).catch(() => DB[n] = {})).concat(['lessons', 'words', 'dialogs', 'texts', 'test', 'listen'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(n); return r.json(); }).then(j => DB[n] = j))))
     .then(() => { Speech.setClips(Array.isArray(DB.audio) ? DB.audio : []); if (!Array.isArray(DB.guide)) DB.guide = []; if (!Array.isArray(DB.ielts_sets)) DB.ielts_sets = []; if (!DB.ielts || !DB.ielts.sp1) DB.ielts = null; if (!DB.criteria || Array.isArray(DB.criteria)) DB.criteria = {}; })
     .then(render)

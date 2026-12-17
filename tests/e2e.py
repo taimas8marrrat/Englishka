@@ -125,6 +125,12 @@ try:
         for _ in range(12): act('skip')
         act('listenSkip')
         assert pg.locator('.miss').count()==12; pg.locator('summary', has_text='(12)').click(); pg.screenshot(path='/tmp/result.png', full_page=True)
+        # the placement result can be sent back as text: per-level scores and one mark per item
+        pg.evaluate("Object.defineProperty(navigator,'share',{value:undefined,configurable:true}); navigator.clipboard.writeText=t=>{window._clip=t;return Promise.resolve()}")
+        pg.fill('form[data-form=tester] input[name=name]','Dana'); pg.select_option('form[data-form=tester] select[name=level]','B1'); pg.locator('form[data-form=tester] .btn').click()
+        pg.wait_for_function("window._clip"); clip = pg.evaluate("window._clip")
+        assert 'Tester: Dana · own level: B1' in clip and 'A1 ------------' in clip and 'Listening: skipped' in clip, clip
+        assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).tester.name")=='Dana'
         course(); pg.screenshot(path='/tmp/course.png')
         # resources: add, reject a script link, keep after reload, delete
         home('res')
@@ -175,6 +181,20 @@ try:
         home('awards'); pg.fill('textarea[name=why]', 'Remote job <b>x</b>'); pg.locator('form .btn').click()
         assert 'Remote job <b>x</b>' in pg.inner_text('#app'); pg.screenshot(path='/tmp/today.png', full_page=True)
         home('awards'); pg.screenshot(path='/tmp/awards.png', full_page=True)
+        # mock part with the exam timer, Part 3 linked to the Part 2 card, mistakes logged by task type
+        act('nav','today'); act('nav','mock')
+        if pg.locator('[data-action="mockStart"]').count(): act('mockTimer'); act('mockStart')
+        elif not pg.evaluate("JSON.parse(localStorage['englishka-v1']).mockTimer"): act('mockTimer')
+        act('mockGo','speaking'); pg.wait_for_function("(document.getElementById('mockClock')||{}).textContent?.includes(':')")
+        act('ipart','sp2'); assert pg.locator('h3', has_text='Part 3').count()==1, pg.inner_text('#app')[:400]
+        for sel in pg.locator('form[data-form=irate] select').all(): sel.select_option('6')
+        pg.check('input[name=er_pause]'); pg.locator('form[data-form=irate] .btn').click()
+        st = pg.evaluate("JSON.parse(localStorage['englishka-v1'])")
+        assert st['errlog'][-1]['part']=='sp2' and st['errlog'][-1]['tags']==['pause'], st['errlog']
+        assert st['mock']['bands']['speaking'] and st['mock']['over']['speaking'] is False and 'clock' not in st['mock'], st['mock']
+        pg.screenshot(path='/tmp/mockpart.png', full_page=True)
+        act('nav','mock'); pg.screenshot(path='/tmp/mock.png', full_page=True)
+        act('skill','speaking'); assert pg.locator('h3', has_text='repeating mistakes').count()==1
         pg.set_viewport_size({'width':320,'height':700})
         for n in ('today','library','more','skills','teacher','share','core','tests','res','cards','writing','talk','challenges','awards'):
             home(n)

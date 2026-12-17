@@ -242,5 +242,11 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 /* big fonts on a narrow phone: the Library label shrinks, the gear never leaves the screen */
 .topbar .iconbtn { flex: none; } .topbar .iconbtn:first-child { flex: 0 1 auto; min-width: 48px; }
 .topbar .iconbtn:first-child span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+<<<<<<< HEAD
 /* secondary buttons under the main one line up at full width (the Back button at the top stays small) */
 main > .btn.ghost:not(:first-child):not(.small) { display: flex; width: 100%; }
+=======
+.mockclock { position: sticky; top: 0; z-index: 5; margin: 0 0 var(--s3); padding: .4rem .8rem; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 4px rgba(0,0,0,.12); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.mockclock.over { color: var(--bad); }
+fieldset.errs { border: 0; padding: 0; margin: var(--s3) 0; } fieldset.errs legend { font-weight: 700; padding: 0; }
+>>>>>>> 0ce665e (Mock timer per part, error log by task type, Part 3 after Part 2, placement result to send)

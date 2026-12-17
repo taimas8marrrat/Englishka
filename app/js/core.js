@@ -294,11 +294,32 @@
     });
     return tasks;
   }
+  // writing and speaking: the mistakes a learner ticks after a self-rating, kept per question type (w1, w2, sp1, sp2, sp3)
+  const ERROR_TYPES = {
+    w1: ['overview', 'data', 'compare', 'para', 'link', 'vocab', 'gram', 'spell', 'length'],
+    w2: ['position', 'task', 'idea', 'para', 'link', 'vocab', 'gram', 'spell', 'length'],
+    sp1: ['short', 'pause', 'vocab', 'gram', 'pron'],
+    sp2: ['cover', 'time', 'pause', 'vocab', 'gram', 'pron'],
+    sp3: ['reason', 'example', 'short', 'pause', 'vocab', 'gram']
+  };
+  // how often each mistake came up in the last n attempts of one question type, most frequent first
+  function errorStats(log, part, n = 10) {
+    const rows = (log || []).filter(x => x.part === part).slice(-n), count = {};
+    rows.forEach(x => x.tags.forEach(c => { count[c] = (count[c] || 0) + 1; }));
+    return { attempts: rows.length, top: Object.entries(count).map(([code, k]) => ({ code, n: k })).sort((a, b) => b.n - a.n || ERROR_TYPES[part].indexOf(a.code) - ERROR_TYPES[part].indexOf(b.code)) };
+  }
+  // optional exam timing for one mock part, in minutes (writing: task 1 is 20, task 2 is 40)
+  const PART_MIN = { listening: 15, reading: 20, w1: 20, w2: 40, speaking: 14 };
+  const partMinutes = (skill, part) => PART_MIN[skill === 'writing' ? (part === 'w2' ? 'w2' : 'w1') : skill];
+  // what a placement run sends back: one character per item (1 right, 0 wrong, - "don't know", . not reached)
+  function itemString(marks, items, level) {
+    return items.map((it, i) => (it.level === level ? (marks[i + 1] === undefined ? '.' : marks[i + 1]) : '')).join('');
+  }
   // which practice level a band calls for
   const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : b < 6.5 ? 'B2' : 'C1');
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

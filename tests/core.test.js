@@ -142,3 +142,24 @@ test('estimateBand: per-level windows, censored ends and two sets for the upper 
   // old rows without a level and self-ratings work as before
   assert.equal(C.estimateBand([{ skill: 'writing', band: 6, src: 'self' }], 'writing', 'B1').band, 6);
 });
+
+test('error log by question type, part timing, placement item string', () => {
+  const log = [{ part: 'w2', tags: ['position', 'gram'] }, { part: 'w1', tags: ['overview'] }, { part: 'w2', tags: ['gram'] }, { part: 'w2', tags: [] }];
+  const st = C.errorStats(log, 'w2');
+  assert.equal(st.attempts, 3);
+  assert.deepStrictEqual(st.top, [{ code: 'gram', n: 2 }, { code: 'position', n: 1 }]);
+  assert.equal(C.errorStats(log, 'sp3').attempts, 0);
+  for (const p of Object.keys(C.ERROR_TYPES)) assert.equal(new Set(C.ERROR_TYPES[p]).size, C.ERROR_TYPES[p].length);
+  assert.equal(C.partMinutes('writing', 'w2'), 40); assert.equal(C.partMinutes('writing'), 20); assert.equal(C.partMinutes('reading'), 20);
+  const items = [{ level: 'A1' }, { level: 'A1' }, { level: 'A1' }, { level: 'A2' }];
+  assert.equal(C.itemString({ 1: 1, 2: '-' }, items, 'A1'), '1-.');
+  assert.equal(C.itemString({ 4: 0 }, items, 'A2'), '0');
+});
+
+test('every Speaking Part 2 card has linked Part 3 questions', () => {
+  const I = data('ielts');
+  for (const [lv, cards] of Object.entries(I.sp2)) {
+    assert.equal(I.sp3l[lv].length, cards.length, lv);
+    I.sp3l[lv].forEach((qs, i) => { assert.ok(qs.length >= 2, lv + ' ' + (i + 1)); qs.forEach(q => assert.ok(q.en.endsWith('?') && q.ru && q.kk)); });
+  }
+});
