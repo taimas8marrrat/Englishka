@@ -1,32 +1,54 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b52f0"/><stop offset="1" stop-color="#5630cc"/></linearGradient>
-    <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4b2a"/><stop offset="1" stop-color="#5e2f18"/></linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#e6b54a"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
-    <clipPath id="flag"><path d="M318 84h56v202l-28-22-28 22z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b52f0"/><stop offset="1" stop-color="#5329c8"/></linearGradient>
+    <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b4a26"/><stop offset=".55" stop-color="#6e3519"/><stop offset="1" stop-color="#4f230f"/></linearGradient>
+    <radialGradient id="wear1" cx=".3" cy=".25" r=".5"><stop offset="0" stop-color="#b06a3c" stop-opacity=".55"/><stop offset="1" stop-color="#b06a3c" stop-opacity="0"/></radialGradient>
+    <radialGradient id="wear2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2e1306" stop-opacity=".35"/><stop offset="1" stop-color="#2e1306" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe3a0"/><stop offset=".45" stop-color="#d9a842"/><stop offset="1" stop-color="#a67424"/></linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3e1a0a"/><stop offset=".5" stop-color="#5c2a12"/><stop offset="1" stop-color="#3a1808"/></linearGradient>
+    <linearGradient id="pages" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e6c4"/><stop offset="1" stop-color="#d9c493"/></linearGradient>
+    <clipPath id="uks"><path d="M0 0v30h60V0z"/></clipPath>
+    <clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+    <g id="uk"><g clip-path="url(#uks)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></g>
   </defs>
-  <rect width="512" height="512" fill="url(#bg)"/><g transform="translate(-8 0)">
-  <!-- book: back thickness, pages, cover -->
-  <rect x="140" y="118" width="246" height="300" rx="22" fill="#3d1d0e"/>
-  <rect x="146" y="112" width="232" height="292" rx="14" fill="#f6ecd2"/>
-  <path d="M150 392h226M150 380h226M150 368h226" stroke="#dccaa0" stroke-width="3"/>
-  <rect x="126" y="96" width="242" height="290" rx="20" fill="url(#cov)"/>
-  <rect x="126" y="96" width="30" height="290" rx="14" fill="#4a2312"/>
-  <path d="M164 96v290" stroke="#e6b54a" stroke-width="5"/>
-  <!-- gold frame and corners -->
-  <rect x="184" y="130" width="160" height="222" rx="10" fill="none" stroke="url(#gold)" stroke-width="7"/>
-  <rect x="198" y="144" width="132" height="194" rx="6" fill="none" stroke="#e6b54a" stroke-width="2.5" opacity=".8"/>
-  <path d="M368 366v-6a14 14 0 0 1 0 0v26h-34l0 0zM336 386l32-32v18a14 14 0 0 1-14 14z" fill="url(#gold)"/><path d="M146 118l-20 0 0 0M126 116a20 20 0 0 1 20-20h12l-32 32z" fill="url(#gold)"/>
-  <circle cx="264" cy="242" r="34" fill="none" stroke="url(#gold)" stroke-width="7"/>
-  <path d="M274 226h-20v32h20M254 242h16" fill="none" stroke="#ffe08a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- ribbon bookmark with the UK flag -->
-  <g clip-path="url(#flag)">
-    <rect x="300" y="78" width="90" height="222" fill="#012169"/>
-    <path d="M300 78l90 222M390 78l-90 222" stroke="#fff" stroke-width="18"/>
-    <path d="M300 78l90 222M390 78l-90 222" stroke="#c8102e" stroke-width="6"/>
-    <path d="M346 78v222M300 190h90" stroke="#fff" stroke-width="22"/>
-    <path d="M346 78v222M300 190h90" stroke="#c8102e" stroke-width="12"/>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <g transform="translate(0 26)">
+  <!-- bookmark: a flag tab in true 2:1 proportion rising from the pages -->
+  <g transform="translate(236 26)">
+    <rect x="3" y="4" width="132" height="66" rx="3" fill="#2b1206" opacity=".35"/>
+    <use href="#uk" transform="scale(2.2)"/>
+    <rect width="132" height="66" rx="2" fill="none" stroke="#ffffff55" stroke-width="2"/>
   </g>
-  <path d="M318 84h56v202l-28-22-28 22z" fill="none" stroke="#00000033" stroke-width="2"/>
-  
-</g></svg>
+  <!-- back cover and page block -->
+  <rect x="132" y="104" width="262" height="320" rx="20" fill="#3b190a"/>
+  <path d="M150 112h228q8 0 8 8v280q0 8-8 8H150z" fill="url(#pages)"/>
+  <path d="M154 396h226M154 386h226M154 376h226M378 126v266M370 126v266" stroke="#c9b27c" stroke-width="2.2" opacity=".8"/>
+  <!-- front cover -->
+  <rect x="116" y="92" width="256" height="312" rx="18" fill="url(#cov)"/>
+  <rect x="116" y="92" width="256" height="312" rx="18" fill="url(#wear1)"/>
+  <ellipse cx="330" cy="370" rx="70" ry="50" fill="url(#wear2)"/>
+  <!-- spine with raised bands -->
+  <rect x="116" y="92" width="40" height="312" rx="16" fill="url(#spine)"/>
+  <path d="M120 140h34M120 200h34M120 296h34M120 356h34" stroke="#2a0f04" stroke-width="7" stroke-linecap="round"/>
+  <path d="M120 136h34M120 196h34M120 292h34M120 352h34" stroke="#a0613a" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+  <path d="M160 92v312" stroke="#2e1306" stroke-width="4" opacity=".6"/>
+  <!-- embossed gold frame with an ornament in the middle (no letters) -->
+  <rect x="182" y="126" width="160" height="244" rx="8" fill="none" stroke="url(#gold)" stroke-width="5"/>
+  <rect x="194" y="138" width="136" height="220" rx="4" fill="none" stroke="#d9a842" stroke-width="2" opacity=".75"/>
+  <g fill="url(#gold)">
+    <path d="M182 126l20 0-20 20zM342 126l-20 0 20 20zM182 370l20 0-20-20zM342 370l-20 0 20-20z"/>
+    <path d="M262 196l14 52-14 52-14-52z"/>
+    <path d="M222 248l40-12 40 12-40 12z"/>
+    <circle cx="262" cy="248" r="9" fill="#6e3519" stroke="#e8c064" stroke-width="3"/>
+    <circle cx="262" cy="170" r="4"/><circle cx="262" cy="326" r="4"/><circle cx="214" cy="248" r="3.5"/><circle cx="310" cy="248" r="3.5"/>
+  </g>
+  <!-- metal corner protectors -->
+  <g fill="url(#gold)" stroke="#7a5418" stroke-width="1.5">
+    <path d="M372 132V110q0-18-18-18h-22z"/>
+    <path d="M372 364v22q0 18-18 18h-22z"/>
+  </g>
+  <circle cx="358" cy="106" r="2.5" fill="#7a5418"/><circle cx="358" cy="390" r="2.5" fill="#7a5418"/>
+  <!-- scuffs -->
+  <path d="M200 390q20-4 34 0M300 112q14 3 26 0" stroke="#a8673c" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+  </g>
+</svg>
