@@ -223,7 +223,7 @@
   // share of the study time per skill: the weakest and the hardest skills get more, nobody gets less than 12 percent
   function shares(goal, bands) {
     const raw = {}; let sum = 0;
-    IELTS_SKILLS.forEach(k => { raw[k] = Math.max(0, goal.target - bands[k]) * SKILL_HARD[k] + .35; sum += raw[k]; });
+    IELTS_SKILLS.forEach(k => { raw[k] = Math.max(0, goal.target - bands[k]) * SKILL_HARD[k] + .35 + Math.max(0, goal.target - .5 - bands[k]) * .4; sum += raw[k]; });
     const out = {}; let fixed = 0, free = 0;
     IELTS_SKILLS.forEach(k => { out[k] = raw[k] / sum; });
     for (let n = 0; n < 4; n++) {
@@ -233,14 +233,35 @@
     }
     return out;
   }
+  // weakest skill when it holds the overall back: only reported for targets 6+ and a gap of 1+ band to the floor
+  function bottleneck(goal, bands) {
+    if (goal.target < 6) return null;
+    let w = null; IELTS_SKILLS.forEach(k => { if (!w || bands[k] < bands[w]) w = k; });
+    const floor = goal.target - .5, gap = floor - bands[w];
+    return gap >= 1 ? { skill: w, band: bands[w], floor, gap } : null;
+  }
   const round5 = x => Math.max(5, Math.round(x / 5) * 5);
-  // one study day: words and a lesson first (the foundation), then the skills with the biggest deficit this week
+  // the phase of preparation follows the gap to the target and the days left: build the base, train the skills, rehearse the exam
+  function strategy(goal, bands, study, today) {
+    const ov = overall(bands), gap = Math.max(0, goal.target - ov);
+    const daysLeft = goal.date && today ? Math.max(1, daysBetween(today, goal.date)) : null;
+    const phase = gap < .25 ? 'done' : (gap <= .5 || (daysLeft !== null && daysLeft <= 21)) ? 'exam' : gap <= 1 ? 'train' : 'build';
+    const pl = study && today ? plan(goal, bands, study, today) : null;
+    return { phase, gap, daysLeft, foundation: phase === 'exam' || phase === 'done' ? .1 : Math.round(Math.min(.45, .1 + .12 * gap) * 100) / 100, mockEvery: { build: 0, train: 14, exam: 7, done: 14 }[phase], behind: !!(pl && goal.date && !pl.onTrack) };
+  }
+  // one study day: words and a lesson first (the foundation, its size set by the phase), then the skills with the biggest deficit this week
   // doneMin: minutes already spent per skill in the last 7 days
-  function dayTasks(minutes, goal, bands, doneMin = {}, dayNo = 1, perWeek = 7) {
-    const sh = shares(goal, bands), week = {};
-    const tasks = [{ id: 'review', skill: 'words', minutes: minutes <= 15 ? 5 : minutes >= 60 ? 10 : 5 }];
-    if (minutes >= 45 || (minutes >= 30 && dayNo % 2 === 0)) tasks.push({ id: 'lesson', skill: 'grammar', minutes: minutes >= 90 ? 15 : 10 });
+  function dayTasks(minutes, goal, bands, doneMin = {}, dayNo = 1, perWeek = 7, strat = null) {
+    const st = strat || strategy(goal, bands), sh = shares(goal, bands);
+    const fm = Math.max(5, Math.round(minutes * st.foundation / 5) * 5);
+    const review = Math.min(10, Math.max(5, round5(fm * .4)));
+    let lessonMin = Math.min(20, fm - review);
+    if (lessonMin < 10 && minutes >= 30 && dayNo % 2 === 0 && st.phase !== 'exam') lessonMin = 10;
+    if (minutes < 30 && lessonMin < 10) lessonMin = 0;
+    const tasks = [{ id: 'review', skill: 'words', minutes: review }];
+    if (lessonMin >= 10 && minutes - review - lessonMin >= 10) tasks.push({ id: 'lesson', skill: 'grammar', minutes: lessonMin });
     let left = minutes - tasks.reduce((a, x) => a + x.minutes, 0);
+    if (st.mockEvery && minutes >= 45 && dayNo % st.mockEvery === 0 && left >= 30) { tasks.push({ id: 'mock', skill: 'mock', minutes: left }); return tasks; }
     const order = IELTS_SKILLS.slice().sort((a, b) => (sh[b] - (doneMin[b] || 0) / (minutes * perWeek)) - (sh[a] - (doneMin[a] || 0) / (minutes * perWeek)));
     const pick = order.slice(0, Math.max(1, Math.min(4, Math.round(left / 20))));
     const tot = pick.reduce((a, k) => a + sh[k], 0);
@@ -251,8 +272,10 @@
     return tasks;
   }
   // which practice level a band calls for
-  const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : 'B2');
+  const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : b < 6.5 ? 'B2' : 'C1');
+  // practice one step above the current band, but never above the target: this is how the goal pulls the material up
+  const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, levelForBand, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

@@ -63,7 +63,8 @@
   const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
   const fmtMonth = d => { const x = new Date(d + 'T12:00:00'); return lang() === 'kk' ? `${x.getFullYear()} ${KK_MONTHS[x.getMonth()]}` : x.toLocaleDateString(lang() === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' }); };
   const fill = (k, o) => Object.entries(o).reduce((a, [x, v]) => a.replace('{' + x + '}', v), t(k));
-  const stepName = id => (id === 'review' ? t('p_review') : id === 'lesson' ? t('p_lesson') : t('it_' + id));
+  const stepName = id => (id === 'review' ? t('p_review') : id === 'lesson' ? t('p_lesson') : id === 'mock' ? t('mockTitle') : t('it_' + id));
+  const strat = () => C.strategy(S.goal, bandNums(), S, today());
   let flow = null;   // set while a mock exam is running
   const btn = (action, label, arg = '', cls = '') => `<button type="button" class="btn ${cls}" data-action="${action}" data-arg="${esc(arg)}">${label}</button>`;
   const card = (html, cls = '') => `<section class="card ${cls}">${html}</section>`;
@@ -79,15 +80,15 @@
   const voicePicker = () => {
     const list = Speech.voices();
     return `<details class="card"><summary>${t('ownVoice')}</summary><h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
-      ${btn('voiceTest', t('voiceCheck'), '', 'small')}<p class="muted">${t('voiceNote')}</p></details>`;
+      ${btn('voiceTest', t('voiceCheck'), '', 'small')}</details>`;
   };
   const CHARS = ['clear', 'deepman', 'santa', 'fawn', 'uk', 'us'];
-  const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b><small>${t('chd_' + k)}</small></button>`).join('')}</div>
-    ${btn('voiceTest', t('voiceCheck'), '', 'small')}${hint(t('charNote'))}`;
-  const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>${hint(t('speedNote'))}`;
+  const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b></button>`).join('')}</div>
+    ${btn('voiceTest', t('voiceCheck'), '', 'small')}`;
+  const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>`;
   const toggle = (k, label, note) => `<label class="switch"><input type="checkbox" data-toggle="${k}" ${S[k] ? 'checked' : ''}> ${t(label)}</label>${hint(t(note))}`;
   const tonePicker = () => `<h3>${t('tone')}</h3><div class="row">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
-  const dayPlan = () => { const d = dayRec(); if (!d.plan) { d.plan = C.dayTasks(S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek); save(); } return d.plan; };
+  const dayPlan = () => { const d = dayRec(); if (!d.plan) { d.plan = C.dayTasks(S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek, strat()); save(); } return d.plan; };
   const daySteps = () => dayPlan();
   // with extra listening a longer plan needs two recordings, not one
   const listenNeed = () => (S.moreListening && S.minutes >= 45 ? 2 : 1);
@@ -110,7 +111,15 @@
   const ordered = l => levelLessons(l).slice().sort((a, b) => C.isCore(b.id) - C.isCore(a.id) || a.n - b.n);
   const unlockedLesson = id => { const L = DB.lessons.find(x => x.id === id); return L && unlocked(L.level) ? L : null; };
   const weakLesson = () => S.weak.map(unlockedLesson).find(Boolean);
-  const nextLesson = () => weakLesson() || ordered(S.level).find(x => !S.lessons[x.id]?.passed);
+  const IELTS_LESSONS = { writing: ['task2', 'task1', 'cohesion', 'paraphrase', 'cautious', 'complexband7'], speaking: ['speaking23'], reading: ['paraphrase'], listening: [] };
+  // outside the foundation phase the weakest skill pulls its IELTS lessons forward
+  const goalLesson = () => {
+    if (!S.goal?.set || strat().phase === 'build') return null;
+    const bn = bandNums(), sk = C.IELTS_SKILLS.slice().sort((a, b) => bn[a] - bn[b]);
+    for (const k of sk) { const L = IELTS_LESSONS[k].map(unlockedLesson).find(x => x && !S.lessons[x.id]?.passed); if (L) return L; }
+    return null;
+  };
+  const nextLesson = () => weakLesson() || goalLesson() || ordered(S.level).find(x => !S.lessons[x.id]?.passed);
   const unlocked = l => C.LEVELS.indexOf(l) <= C.LEVELS.indexOf(S.level);
   let timer = null;
 
@@ -190,9 +199,13 @@
   }
   const minutesLabel = m => (m < 90 ? `${m} ${t('min')}` : `${m / 60} ${t('hour')}`);
   const planText = () => {
-    const p = C.profile(S.minutes);
-    return `<p class="muted">${C.dayTasks(S.minutes, S.goal, bandNums(), {}, 2, S.perWeek).map(b => `${stepName(b.id)} ${b.minutes} ${t('min')}`).join(' · ')}</p>
-      <p class="muted">${t('newPerDay')}: ${p.words} + ${p.life} ${t('lifePhrases')}</p>`;
+    const p = C.profile(S.minutes), st = strat();
+    return `<div class="kv"><h3>${t('exampleDay')}</h3>${C.dayTasks(S.minutes, S.goal, bandNums(), {}, 2, S.perWeek, st).map(b => `<span>${stepName(b.id)}</span><b>${b.minutes} ${t('min')}</b>`).join('')}
+      <span>${t('newPerDay')}</span><b>${p.words} + ${p.life}</b></div>`;
+  };
+  const phaseCard = () => {
+    const st = strat();
+    return `<div class="phase"><b>${t('ph_' + st.phase)}</b><p class="muted">${t('phd_' + st.phase)}</p><p class="muted">${fill('phSplit', { a: Math.round(st.foundation * 100), b: 100 - Math.round(st.foundation * 100) })}</p></div>`;
   };
   const timePicker = () => `<h2>${t('howMuch')}</h2><div class="row wrap">${C.MINUTES.map(m => btn('minutes', minutesLabel(m), m, S.minutes === m ? 'primary' : '')).join('')}</div>
     <h3>${t('perWeek')}</h3><div class="row">${[3, 4, 5, 6, 7].map(n => btn('perWeek', String(n), n, S.perWeek === n ? 'primary' : '')).join('')}</div>${planText()}`;
@@ -498,11 +511,13 @@
       out += pl.onTrack ? `<p class="feedback good">${fill('onTrackMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p>`
         : `<p class="feedback bad">${fill('behindMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p><p>${pl.reachable ? fill('reachMsg', { band: pl.reachable }) : t('noReach')}</p>`;
     }
+    const bt = pl.done ? null : C.bottleneck(S.goal, bn);
+    if (bt) out += `<p class="feedback bad">${fill('weakLink', { skill: t('it_' + bt.skill), band: bt.band, floor: bt.floor })}</p>`;
     return out;
   }
   // the next practice set for a skill: the level the current band calls for, not yet done
   function nextSet(sk) {
-    const kind = sk === 'reading' ? 'R' : 'L', all = (DB.ielts_sets || []).filter(x => x.kind === kind), lv = C.levelForBand(bandNums()[sk]);
+    const kind = sk === 'reading' ? 'R' : 'L', all = (DB.ielts_sets || []).filter(x => x.kind === kind), lv = C.practiceLevel(bandNums()[sk], S.goal.target);
     return all.find(x => x.level === lv && !S.read?.[x.id]) || all.find(x => !S.read?.[x.id]) || all.find(x => x.level === lv) || all[0];
   }
   const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('resources'), 'res')}</div>`;
@@ -568,7 +583,7 @@
   const packPct = p => Math.round(100 * p.items.filter(w => S.srs[w.id]?.box >= 1).length / p.items.length);
   const lifePct = () => Math.round(100 * lifeItems().filter(w => S.srs[w.id]?.box >= 1).length / lifeItems().length);
   const BLOCKS = [['A', ['A1', 'A2'], true], ['B', ['B1', 'B2'], true], ['C', ['C1', 'C2'], false]];
-  const ieltsLevel = () => ({ A1: 'A2', A2: 'A2', B1: 'B1', B2: 'B2', C1: 'B2', C2: 'B2' })[S.level] || 'B1';
+  const ieltsLevel = () => ({ A1: 'A2', A2: 'A2', B1: 'B1', B2: 'B2', C1: 'C1', C2: 'C1' })[S.level] || 'B1';
   const gearBtn = () => `<button type="button" class="btn gear" data-action="nav" data-arg="settings" aria-label="${esc(t('settings'))}">${ICONS.gear}</button>`;
   const princBtn = mod => btn('principle', t('princBtn'), mod, 'small princ');
   const lessonList = l => `<div class="stack">${ordered(l).map((x, i) => btn('lesson', `<span class="num">${i + 1}</span><span class="grow">${esc(tx(x.title))}</span><span class="tags">${C.isCore(x.id) ? `<b class="badge">${t('coreTag')}</b>` : ''}${S.lessons[x.id]?.passed ? '<b class="ok">✓</b>' : ''}</span>`, x.id, 'item rich')).join('')}</div>`;
@@ -670,7 +685,11 @@
   }
   function practice(sk, lv) {
     const I = DB.ielts || {};
-    const chips = `<div class="chips">${['A2', 'B1', 'B2'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
+    // writing and speaking prompts exist up to B2 (the exam tasks are the same for every band), the sets for reading and listening go up to C1
+    const hasP = l => ['sp1', 'sp2', 'sp3', 'w1', 'w2'].some(p => (I[p]?.[l] || []).length);
+    const levels = sk === 'reading' || sk === 'listening' ? ['A2', 'B1', 'B2', 'C1'] : ['A2', 'B1', 'B2'].filter(hasP);
+    if (!levels.includes(lv)) lv = levels.includes('B2') && C.LEVELS.indexOf(lv) > C.LEVELS.indexOf('B2') ? 'B2' : levels[0];
+    const chips = `<div class="chips">${levels.map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
     if (sk === 'reading' || sk === 'listening') {
       const kind = sk === 'reading' ? 'R' : 'L', sets = (DB.ielts_sets || []).filter(x => x.kind === kind && x.level === lv), nx = sets.find(x => !S.read?.[x.id]);
       return `${chips}${nx ? btn('iset', `${t('nextSet')}: ${esc(tx(nx.title))}`, nx.id, 'primary huge') : ''}
@@ -697,7 +716,7 @@
       <h2>${t('goalWhen')}</h2><div class="chips">${btn('noDate', t('noDate'), '', !g.date ? 'primary small' : 'small')}${[1, 2, 3, 6, 12].map(n => btn('inMonths', n === 12 ? `1 ${t('yr')}` : `${n} ${t('mon')}`, n, 'small')).join('')}</div>
       ${!g.date ? `<p class="muted">${t('noDateNote')}</p>` : ''}<form data-form="goaldate" class="row"><label>${t('exactDate')}<input type="date" name="d" min="${C.addDays(today(), 1)}" value="${g.date || ''}"></label><button class="btn small">OK</button></form>
       ${g.date ? `<p class="muted">${fmtMonth(g.date)}</p>` : ''}
-      ${timePicker()}${card(planLine(), 'focus')}
+      ${timePicker()}${card(planLine() + phaseCard(), 'focus')}
       ${onboarding ? btn('goalDone', t('next'), '', 'primary huge') : ''}`;
   }
 
@@ -929,7 +948,7 @@
           ${(I.cl?.[lv] || []).length ? card(`<h3>${t('selfCheck')}</h3><ul>${I.cl[lv].map(x => `<li>${esc(tx(x))}</li>`).join('')}</ul>`) : ''}`;
       }
       return `${btn('nav', t('guideBack'), 'res', 'ghost')}<h1>IELTS</h1>${hint(t('ieltsHint'))}
-        <div class="chips">${['A2', 'B1', 'B2'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>
+        <div class="chips">${['A2', 'B1', 'B2', 'C1'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>
         <div class="tabs">${tabs.map(k => btn('itab', t('it_' + k), k, k === tab ? 'primary small' : 'small')).join('')}</div>${body}`;
     },
     iset() {
@@ -947,7 +966,7 @@
       const gd = S.goal.date ? ` · ${fmtMonth(S.goal.date)}` : '';
       return `${petCall()}${topBar()}
         ${card(`<div class="goalHead"><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div><div><small>${t('nowBand')}</small><b class="big">${ov}</b></div><div class="grow"><small>${t('day')} ${dayNumber()}${gd}</small></div></div>
-          ${planLine()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
+          ${planLine()}${phaseCard()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
         ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
         ${card(`<h3>${t('todayPlan')}</h3><div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div>
           <ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${stepName(s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
@@ -958,7 +977,7 @@
         ${card(`<p>${cheer()}</p>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : ''}${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}`)}`;
     },
     skill() {
-      const sk = view.skill, info = bandInfo()[sk], lv = view.lv || C.levelForBand(info.band);
+      const sk = view.skill, info = bandInfo()[sk], lv = view.lv || C.practiceLevel(info.band, S.goal.target);
       const hist = S.bandLog.filter(x => x.skill === sk).slice(-5).reverse();
       const head = !S.start ? btn('nav', t('back'), 'today', 'ghost') : flow ? btn('nav', t('back'), 'mock', 'ghost') : topBar();
       return `${head}<h1>${t('it_' + sk)}</h1>
@@ -1092,6 +1111,7 @@
     skill: a => go('skill', { skill: a }),
     planGo: a => {
       if (a === 'review') return go('words');
+      if (a === 'mock') { if (S.mock) go('mock'); else actions.mockStart(); return; }
       if (a === 'lesson') { const L = nextLesson(); return L ? go('lesson', { id: L.id }) : go('library'); }
       if (a === 'listening' || a === 'reading') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'today' } }); }
       go('skill', { skill: a });
@@ -1100,12 +1120,12 @@
     mockGo: a => {
       flow = { kind: 'mock' };
       if (a === 'reading' || a === 'listening') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'mock' } }); }
-      go('skill', { skill: a, lv: C.levelForBand(bandNums()[a]) });
+      go('skill', { skill: a, lv: C.practiceLevel(bandNums()[a], S.goal.target) });
     },
     mockFinish: () => {
       const m = S.mock, bn = bandNums(), bands = {};
       C.IELTS_SKILLS.forEach(k => { bands[k] = m.bands[k] ?? bn[k]; });
-      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; resetPlan(); gain(30); go('mock');
+      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; mark('mock'); resetPlan(); gain(30); go('mock');
     },
     diagGo: a => {
       if (a === 'reading') {

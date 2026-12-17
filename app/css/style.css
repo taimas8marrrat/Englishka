@@ -222,3 +222,10 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 .pet-svg .body { translate: calc(var(--tx, 0) * .3px) 0; }
 .pet-svg .tail { translate: calc(var(--tx, 0) * -.9px) calc(var(--ty, 0) * .3px); }
 .pet.drag .pet-svg .head, .pet.drag .pet-svg .tail { transition: none; }
+
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin-top:12px;padding:12px;border-radius:14px;background:var(--accent-soft)}
+.kv h3{grid-column:1/-1;margin:0 0 2px;font-size:.9rem}
+.kv span{color:var(--muted)}
+.kv b{text-align:right;font-weight:600}
+.phase{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.phase p{margin:4px 0}

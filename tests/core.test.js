@@ -104,3 +104,26 @@ test('day tasks: weakest skill gets time, minutes add up', () => {
   }
   assert.ok(C.dayTasks(60, g, bands, {}, 1, 5).some(x => x.id === 'writing'));
 });
+
+test('bottleneck: reported only for a high target and a big gap; C1 sets for 6.5+', () => {
+  const b = { listening: 7, reading: 7, writing: 5, speaking: 6.5 };
+  assert.strictEqual(C.bottleneck({ target: 7 }, b).skill, 'writing');
+  assert.strictEqual(C.bottleneck({ target: 5.5 }, b), null);
+  assert.strictEqual(C.bottleneck({ target: 7 }, { listening: 6.5, reading: 6.5, writing: 6, speaking: 6 }), null);
+  assert.strictEqual(C.levelForBand(6.5), 'C1'); assert.strictEqual(C.levelForBand(6), 'B2');
+  const sh = C.shares({ target: 7 }, b); assert.ok(sh.writing > sh.reading);
+});
+
+test('strategy: the goal changes the phase and the shape of the day', () => {
+  const b = x => ({ listening: x, reading: x, writing: x, speaking: x });
+  const far = C.strategy({ target: 7 }, b(4.5)), near = C.strategy({ target: 5 }, b(4.5)), mid = C.strategy({ target: 6 }, b(5));
+  assert.equal(far.phase, 'build'); assert.equal(near.phase, 'exam'); assert.equal(mid.phase, 'train');
+  assert.ok(far.foundation > mid.foundation && mid.foundation > near.foundation);
+  const fday = C.dayTasks(60, { target: 7 }, b(4.5), {}, 2, 5, far), nday = C.dayTasks(60, { target: 5 }, b(4.5), {}, 2, 5, near);
+  const fnd = d => d.filter(x => x.id === 'review' || x.id === 'lesson').reduce((a, x) => a + x.minutes, 0);
+  assert.ok(fnd(fday) > fnd(nday));
+  assert.equal(C.dayTasks(60, { target: 6.5 }, b(6), {}, 7, 5).some(x => x.id === 'mock'), true);
+  assert.equal(C.strategy({ target: 8, date: '2027-01-01' }, b(5), null, '2026-12-17').phase, 'exam');
+  assert.equal(C.practiceLevel(5, 8), 'B2'); assert.equal(C.practiceLevel(5, 5), 'B1');
+  [15, 30, 45, 90, 180].forEach(m => assert.equal(C.dayTasks(m, { target: 7 }, b(5), {}, 3, 5).reduce((a, x) => a + x.minutes, 0), m));
+});

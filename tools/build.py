@@ -158,7 +158,7 @@ if (C / 'ielts.txt').exists():
     (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
 if (C / 'ielts_sets.txt').exists():
     sets = []
-    for l in merged('ielts_sets'):
+    for l in merged('ielts_sets') + [l for f in ('ielts_sets_c1.txt', 'ielts_sets_c1l.txt') if (C / f).exists() for l in lines(f)]:
         if l[0] == '@' and l[1] in 'RL' and l[2] == '|':
             p = l[1:].split('|'); sets.append({'id': f'I{len(sets)+1}', 'kind': p[0], 'level': p[1], 'title': tri(p[2:5]), 'body': '', 'questions': []})
         elif l.startswith('? '):
