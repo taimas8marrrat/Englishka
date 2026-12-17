@@ -85,9 +85,9 @@
   const CHARS = ['clear', 'deepman', 'santa', 'fawn', 'uk', 'us'];
   const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b></button>`).join('')}</div>
     ${btn('voiceTest', t('voiceCheck'), '', 'small')}`;
-  const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>`;
+  const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips fluid">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>`;
   const toggle = (k, label, note) => `<label class="switch"><input type="checkbox" data-toggle="${k}" ${S[k] ? 'checked' : ''}> ${t(label)}</label>${hint(t(note))}`;
-  const tonePicker = () => `<h3>${t('tone')}</h3><div class="row">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
+  const tonePicker = () => `<h3>${t('tone')}</h3><div class="chips fluid">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
   const dayPlan = () => { const d = dayRec(); if (!d.plan) { d.plan = C.dayTasks(S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek, strat()); save(); } return d.plan; };
   const daySteps = () => dayPlan();
   // with extra listening a longer plan needs two recordings, not one
@@ -197,7 +197,7 @@
       ${card(`<div class="mockrow"><span>${t('diagGrammar')}</span><b>${S.known === 'zero' ? '&lt;A1' : S.known}</b><span></span></div>${row('reading', 'diagGo')}${row('writing', 'diagGo')}${row('speaking', 'diagGo')}`)}
       ${btn('diagDone', t('buildPlan'), '', 'primary huge')}`;
   }
-  const minutesLabel = m => (m < 90 ? `${m} ${t('min')}` : `${m / 60} ${t('hour')}`);
+  const minutesLabel = m => (m < 90 ? `${m}\u00a0${t('min')}` : `${m / 60}\u00a0${t('hour')}`);
   const planText = () => {
     const p = C.profile(S.minutes), st = strat();
     return `<div class="kv"><h3>${t('exampleDay')}</h3>${C.dayTasks(S.minutes, S.goal, bandNums(), {}, 2, S.perWeek, st).map(b => `<span>${stepName(b.id)}</span><b>${b.minutes} ${t('min')}</b>`).join('')}
@@ -207,8 +207,8 @@
     const st = strat();
     return `<div class="phase"><b>${t('ph_' + st.phase)}</b><p class="muted">${t('phd_' + st.phase)}</p><p class="muted">${fill('phSplit', { a: Math.round(st.foundation * 100), b: 100 - Math.round(st.foundation * 100) })}</p></div>`;
   };
-  const timePicker = () => `<h2>${t('howMuch')}</h2><div class="row wrap">${C.MINUTES.map(m => btn('minutes', minutesLabel(m), m, S.minutes === m ? 'primary' : '')).join('')}</div>
-    <h3>${t('perWeek')}</h3><div class="row">${[3, 4, 5, 6, 7].map(n => btn('perWeek', String(n), n, S.perWeek === n ? 'primary' : '')).join('')}</div>${planText()}`;
+  const timePicker = () => `<h2>${t('howMuch')}</h2><div class="chips c4">${C.MINUTES.map(m => btn('minutes', minutesLabel(m), m, S.minutes === m ? 'primary' : '')).join('')}</div>
+    <h3>${t('perWeek')}</h3><div class="chips c5">${[3, 4, 5, 6, 7].map(n => btn('perWeek', String(n), n, S.perWeek === n ? 'primary' : '')).join('')}</div>${planText()}`;
 
   /* ---------- quiz engine (placement, lesson, level test, mistakes, dialog) ---------- */
   const choice = (q, a, wrong, extra = {}) => ({ type: 'choice', q, a, options: C.shuffle([a, ...wrong]), ...extra });
@@ -689,7 +689,7 @@
     const hasP = l => ['sp1', 'sp2', 'sp3', 'w1', 'w2'].some(p => (I[p]?.[l] || []).length);
     const levels = sk === 'reading' || sk === 'listening' ? ['A2', 'B1', 'B2', 'C1'] : ['A2', 'B1', 'B2'].filter(hasP);
     if (!levels.includes(lv)) lv = levels.includes('B2') && C.LEVELS.indexOf(lv) > C.LEVELS.indexOf('B2') ? 'B2' : levels[0];
-    const chips = `<div class="chips">${levels.map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
+    const chips = `<div class="chips c${Math.min(levels.length, 4)}">${levels.map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
     if (sk === 'reading' || sk === 'listening') {
       const kind = sk === 'reading' ? 'R' : 'L', sets = (DB.ielts_sets || []).filter(x => x.kind === kind && x.level === lv), nx = sets.find(x => !S.read?.[x.id]);
       return `${chips}${nx ? btn('iset', `${t('nextSet')}: ${esc(tx(nx.title))}`, nx.id, 'primary huge') : ''}
@@ -712,7 +712,7 @@
   function goalHtml(onboarding) {
     const g = S.goal, bn = bandNums();
     return `${onboarding ? '' : btn('nav', t('back'), 'today', 'ghost')}<h1>${t('goalTitle')}</h1>
-      <h2>${t('goalTarget')}</h2><div class="chips">${C.TARGETS.map(n => btn('target', String(n), n, g.target === n ? 'primary small' : 'small')).join('')}</div>
+      <h2>${t('goalTarget')}</h2><div class="chips c5">${C.TARGETS.map(n => btn('target', String(n), n, g.target === n ? 'primary small' : 'small')).join('')}</div>
       <h2>${t('goalWhen')}</h2><div class="chips">${btn('noDate', t('noDate'), '', !g.date ? 'primary small' : 'small')}${[1, 2, 3, 6, 12].map(n => btn('inMonths', n === 12 ? `1 ${t('yr')}` : `${n} ${t('mon')}`, n, 'small')).join('')}</div>
       ${!g.date ? `<p class="muted">${t('noDateNote')}</p>` : ''}<form data-form="goaldate" class="row"><label>${t('exactDate')}<input type="date" name="d" min="${C.addDays(today(), 1)}" value="${g.date || ''}"></label><button class="btn small">OK</button></form>
       ${g.date ? `<p class="muted">${fmtMonth(g.date)}</p>` : ''}
@@ -948,7 +948,7 @@
           ${(I.cl?.[lv] || []).length ? card(`<h3>${t('selfCheck')}</h3><ul>${I.cl[lv].map(x => `<li>${esc(tx(x))}</li>`).join('')}</ul>`) : ''}`;
       }
       return `${btn('nav', t('guideBack'), 'res', 'ghost')}<h1>IELTS</h1>${hint(t('ieltsHint'))}
-        <div class="chips">${['A2', 'B1', 'B2', 'C1'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>
+        <div class="chips c4">${['A2', 'B1', 'B2', 'C1'].map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>
         <div class="tabs">${tabs.map(k => btn('itab', t('it_' + k), k, k === tab ? 'primary small' : 'small')).join('')}</div>${body}`;
     },
     iset() {
