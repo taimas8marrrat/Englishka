@@ -56,7 +56,7 @@
   /* IELTS goal: band estimates, minutes per skill and the plan of the day */
   const bandInfo = () => C.bandsOf(S.bandLog, S.known || 'A1');
   const bandNums = () => Object.fromEntries(C.IELTS_SKILLS.map(k => [k, bandInfo()[k].band]));
-  const logBand = (skill, band, src) => { S.bandLog = [...S.bandLog, { d: today(), skill, band, src }].slice(-80); save(); };
+  const logBand = (skill, band, src, lv) => { S.bandLog = [...S.bandLog, { d: today(), skill, band, src, ...(lv ? { lv } : {}) }].slice(-80); save(); };
   const logMin = (skill, m) => { const r = (S.skillMin[today()] ||= {}); r[skill] = (r[skill] || 0) + m; save(); };
   const doneMin7 = () => { const o = {}; for (let i = 0; i < 7; i++) { const r = S.skillMin[C.addDays(today(), -i)] || {}; for (const k in r) o[k] = (o[k] || 0) + r[k]; } return o; };
   const resetPlan = () => { if (S.start && S.days[today()]) delete S.days[today()].plan; save(); };
@@ -291,7 +291,7 @@
       const x = DB.ielts_sets.find(y => y.id === run.id);
       if (x) {
         const sk = x.kind === 'R' ? 'reading' : 'listening', band = C.bandFromScore(pct, x.level);
-        run.band = band; logBand(sk, band, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'set'); logMin(sk, x.kind === 'R' ? 20 : 15); if (S.start) mark(sk);
+        run.band = band; logBand(sk, band, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'set', x.level); logMin(sk, x.kind === 'R' ? 20 : 15); if (S.start) mark(sk);
         if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = band; mark('mock'); }
       }
     }

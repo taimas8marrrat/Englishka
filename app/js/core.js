@@ -182,9 +182,31 @@
   const bandFromScore = (pct, level) => { const r = SET_RANGE[level] || SET_RANGE.B1; return clampBand(r[0] + (r[1] - r[0]) * Math.min(1, Math.max(0, (pct - 30) / 70))); };
   const CEFR_BAND = { zero: 2.5, A1: 3, A2: 3.5, B1: 4.5, B2: 6, C1: 7.5, C2: 8.5 };
   const cefrBand = known => CEFR_BAND[known] ?? 3;
+  // a set row at the top (or bottom) of its level's range only says "at least" (or "at most") that band:
+  // it is dropped when a set of a higher (lower) level gives a real reading
+  const SET_MID = lv => (SET_RANGE[lv][0] + SET_RANGE[lv][1]) / 2;
+  function windowRows(rows) {
+    const L = ['A2', 'B1', 'B2', 'C1'], set = rows.filter(x => SET_RANGE[x.lv]);
+    // only the last 3 sets of each level count (the window must not mix stale results of one level)
+    const keep = new Set();
+    L.forEach(lv => set.filter(x => x.lv === lv).slice(-3).forEach(x => keep.add(x)));
+    const has = (cmp, x) => set.some(y => keep.has(y) && cmp(L.indexOf(y.lv), L.indexOf(x.lv)));
+    return rows.filter(x => {
+      if (!SET_RANGE[x.lv]) return true;
+      if (!keep.has(x)) return false;
+      const [lo, hi] = SET_RANGE[x.lv];
+      if (x.band >= hi && has((a, b) => a > b, x)) return false;
+      if (x.band <= lo && has((a, b) => a < b, x)) return false;
+      return true;
+    }).map(x => {
+      // one set is not enough to claim the upper half of a level: it needs two sets of that level
+      if (SET_RANGE[x.lv] && set.filter(y => keep.has(y) && y.lv === x.lv).length < 2) return { ...x, band: Math.min(x.band, SET_MID(x.lv)) };
+      return x;
+    });
+  }
   // recent evidence counts more; exams and diagnostics count more than single practice sets
   function estimateBand(log, skill, known) {
-    const rows = (log || []).filter(x => x.skill === skill).slice(-8);
+    const rows = windowRows((log || []).filter(x => x.skill === skill).slice(-12)).slice(-8);
     if (!rows.length) return { band: clampBand(cefrBand(known) - (skill === 'writing' || skill === 'speaking' ? .5 : 0)), guess: true };
     let w = 0, sum = 0;
     rows.forEach((x, i) => { const k = (1 + i * .5) * (x.src === 'mock' || x.src === 'diag' ? 1.5 : 1); w += k; sum += k * x.band; });

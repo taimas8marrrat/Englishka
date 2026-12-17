@@ -127,3 +127,18 @@ test('strategy: the goal changes the phase and the shape of the day', () => {
   assert.equal(C.practiceLevel(5, 8), 'B2'); assert.equal(C.practiceLevel(5, 5), 'B1');
   [15, 30, 45, 90, 180].forEach(m => assert.equal(C.dayTasks(m, { target: 7 }, b(5), {}, 3, 5).reduce((a, x) => a + x.minutes, 0), m));
 });
+
+test('estimateBand: per-level windows, censored ends and two sets for the upper half', () => {
+  const r = (band, lv, src = 'set') => ({ skill: 'reading', band, src, lv });
+  // one B2 set at its top cannot claim more than the B2 midpoint (6); two can
+  assert.equal(C.estimateBand([r(7, 'B2')], 'reading', 'B1').band, 6);
+  assert.equal(C.estimateBand([r(7, 'B2'), r(7, 'B2')], 'reading', 'B1').band, 7);
+  // an A2 result at its ceiling (4) says nothing once B2 sets give a real reading
+  assert.equal(C.estimateBand([r(4, 'A2'), r(4, 'A2'), r(6.5, 'B2'), r(6.5, 'B2')], 'reading', 'B1').band, 6.5);
+  // a B2 result at its floor (5) is dropped when a lower level measured the learner
+  assert.equal(C.estimateBand([r(4.5, 'B1'), r(4.5, 'B1'), r(5, 'B2')], 'reading', 'B1').band, 4.5);
+  // only the last 3 sets of a level count
+  assert.equal(C.estimateBand([r(5, 'B2'), r(5, 'B2'), r(5, 'B2'), r(6.5, 'B2'), r(6.5, 'B2'), r(6.5, 'B2')], 'reading', 'B1').band, 6.5);
+  // old rows without a level and self-ratings work as before
+  assert.equal(C.estimateBand([{ skill: 'writing', band: 6, src: 'self' }], 'writing', 'B1').band, 6);
+});
