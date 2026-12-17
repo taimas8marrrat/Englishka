@@ -37,7 +37,7 @@ Core idea (owner's words, keep it): the user chooses the target band (4.5-9) and
 - The placement test and band formulas have not been validated on real learners.
 
 ## 5. Work to do (in this order)
-1. Repository hygiene and publishing. The repo must contain everything: `app/`, `content/`, `tools/`, `tests/`, `docs/`, `.github/workflows/pages.yml`, `README.md`, `index.html`, `audio_todo/`. Remote: `github.com/taimas8marrrat/Englishka` (the old name redirects). Enable Pages (Source: GitHub Actions), check the workflow "Test and publish" is green, open the https link. The owner said earlier that GitHub showed only the `app` folder: make the repository root complete and tell him the exact link.
+1. Repository hygiene and publishing. The repo must contain everything: `app/`, `content/`, `tools/`, `tests/`, `docs/`, `.github/workflows/pages.yml`, `README.md`, `index.html`, `audio_todo/`. Remote: `github.com/taimas8marrrat/Englishka` (the old name redirects). Pages is published from the branch (main, root; root index.html redirects to app/); the workflow "Test" only builds and runs unit tests. Check it is green and the https link opens. The owner said earlier that GitHub showed only the `app` folder: make the repository root complete and tell him the exact link.
 2. Design. Apply `docs/DESIGN_BRIEF.md` (and its 16 Dec update about the IELTS structure). Do not change data, actions or ids; `data-testid` values are used by tests (`nav-today`, `nav-listening`, `top-library`, `top-streak`, `top-settings`). Check widths 320, 360, 393, 402 px and large fonts. Owner's remarks to satisfy: no cramped or unevenly spaced buttons, settings tidy (voice buttons show names only), short structured descriptions, bottom bar evenly spaced.
 3. Leopard Irbis. Owner wants: flat but with volume at the edges, more detail, "alive", small limited tilts, small idle body animations. Known fixed bug: a tap during a jump must not start another jump (`_petBusy`). Keep this behaviour when restyling.
 4. Voices. Follow `docs/VOICE_TZ.md` exactly (free open-licence TTS only, no real-person cloning, offline mp3 clips `app/audio/<id>.mp3`, manifest `tools/audio_manifest.py`, lists in `audio_todo/P1-P3.csv`; P1 = first priority list of 561 clips). After adding clips run `python3 tools/build.py`, check the offline cache size, and test on a phone.
@@ -53,7 +53,7 @@ Core idea (owner's words, keep it): the user chooses the target band (4.5-9) and
 - Do not copy copyrighted IELTS or Cambridge materials: all texts here are original.
 
 ## 7. Acceptance
-`python3 tools/build.py` OK; `node tests/core.test.js` all pass; `python3 -I tests/e2e.py app` prints `E2E OK` with `errors: []`; CI green; app opens from the Home Screen icon and works in airplane mode; no layout overflow at 320 px; changing the goal, the deadline or minutes visibly changes the plan (phase card, example day, today's steps).
+`python3 tools/build.py` OK; `node tests/core.test.js` all pass; `python3 -I tests/e2e.py app` prints `E2E OK` with `errors: []`; CI "Test" green; app opens from the Home Screen icon and works in airplane mode; no layout overflow at 320 px; changing the goal, the deadline or minutes visibly changes the plan (phase card, example day, today's steps).
 
 ## 8. Open questions for the owner (ask once, in one message)
 - Which friends take the placement test, and when.
