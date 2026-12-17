@@ -120,7 +120,7 @@ details.card > summary + * { margin-top: var(--s3); }
 .btn.ghost, .btn.small { align-self: flex-start; }
 /* inside a card every full-size button spans the card, so rows of buttons line up */
 .card > .btn:not(.small), .card > form > .btn:not(.small) { display: flex; width: 100%; }
-.card > .switch + .hint { margin-top: 0; }
+.card > .switch + .hint { margin-top: 0; padding-left: 34px; }
 main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 .top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); }
 .top h1 { min-width: 0; }
@@ -166,7 +166,8 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 
 /* ---- settings: voice characters ---- */
 .chars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5em, 100%), 1fr)); gap: var(--s3); }
-.btn.char { justify-content: center; min-height: 56px; text-align: center; padding: var(--s2) 4px; font-size: .95rem; }
+.btn.char { justify-content: center; min-height: 56px; text-align: center; padding: var(--s2) 4px; font-size: .92rem; }
+.btn.char b { font-weight: 650; letter-spacing: -.01em; }
 .btn.char small { font-weight: 400; color: inherit; opacity: .8; }
 .btn.primary small { color: var(--on-accent); }
 
@@ -241,3 +242,5 @@ main > .btn:not(.ghost):not(.small) { display: flex; width: 100%; }
 /* big fonts on a narrow phone: the Library label shrinks, the gear never leaves the screen */
 .topbar .iconbtn { flex: none; } .topbar .iconbtn:first-child { flex: 0 1 auto; min-width: 48px; }
 .topbar .iconbtn:first-child span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* secondary buttons under the main one line up at full width (the Back button at the top stays small) */
+main > .btn.ghost:not(:first-child):not(.small) { display: flex; width: 100%; }
