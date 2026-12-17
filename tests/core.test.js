@@ -122,7 +122,7 @@ test('strategy: the goal changes the phase and the shape of the day', () => {
   const fday = C.dayTasks(60, { target: 7 }, b(4.5), {}, 2, 5, far), nday = C.dayTasks(60, { target: 5 }, b(4.5), {}, 2, 5, near);
   const fnd = d => d.filter(x => x.id === 'review' || x.id === 'lesson').reduce((a, x) => a + x.minutes, 0);
   assert.ok(fnd(fday) > fnd(nday));
-  assert.equal(C.dayTasks(60, { target: 6.5 }, b(6), {}, 7, 5).some(x => x.id === 'mock'), true);
+  assert.equal(C.dayTasks(60, { target: 6.5 }, b(6), {}, 8, 5).some(x => x.id === 'mock'), true);
   assert.equal(C.strategy({ target: 8, date: '2027-01-01' }, b(5), null, '2026-12-17').phase, 'exam');
   assert.equal(C.practiceLevel(5, 8), 'B2'); assert.equal(C.practiceLevel(5, 5), 'B1');
   [15, 30, 45, 90, 180].forEach(m => assert.equal(C.dayTasks(m, { target: 7 }, b(5), {}, 3, 5).reduce((a, x) => a + x.minutes, 0), m));

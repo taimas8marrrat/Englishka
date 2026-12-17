@@ -211,7 +211,7 @@ window.I18N = (() => {
     editGoal:['Change goal and time', 'Изменить цель и время', 'Мақсат пен уақытты өзгерту'],
     todayPlan:['Today', 'Сегодня', 'Бүгін'],
     mockTitle:['Mock IELTS', 'Пробный IELTS', 'IELTS сынағы'],
-    mockText:['A mini exam: one listening script, one reading passage, one essay and speaking self-rating, about 75 minutes. It measures your bands and re-plans your study. It is not an official score.', 'Мини-экзамен: одно аудирование, один текст для чтения, одно эссе и самооценка говорения, около 75 минут. Он измеряет твои баллы и пересчитывает план. Это не официальная оценка.', 'Мини-емтихан: бір тыңдалым жазбасы, бір оқылым мәтіні, бір эссе және айтылымды өзін-өзі бағалау, шамамен 75 минут. Ол балдарыңды өлшеп, жоспарды қайта есептейді. Бұл ресми баға емес.'],
+    mockText:['A mock exam in short parts: one skill at a time, 15-25 minutes. Do a part when you have a free moment; the results add up to a full estimate and re-plan your study. It is not an official score.','Пробный экзамен короткими частями: по одному навыку, 15-25 минут. Проходи часть, когда есть свободная минута: результаты складываются в общую оценку и перестраивают план. Это не официальный балл.','Сынақ емтихан қысқа бөліктермен: бір дағды, 15-25 минут. Бос уақытта бір бөлік тапсыр: нәтижелер жалпы бағаға қосылады да, жоспарды өзгертеді. Бұл ресми балл емес.'],
     mockStart:['Start the mock', 'Начать пробный экзамен', 'Сынақты бастау'],
     mockFinish:['Finish and see the result', 'Завершить и увидеть результат', 'Аяқтап, нәтижені көру'],
     mockLast:['Last mock', 'Последний пробный экзамен', 'Соңғы сынақ'],

@@ -292,7 +292,7 @@
       if (x) {
         const sk = x.kind === 'R' ? 'reading' : 'listening', band = C.bandFromScore(pct, x.level);
         run.band = band; logBand(sk, band, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'set'); logMin(sk, x.kind === 'R' ? 20 : 15); if (S.start) mark(sk);
-        if (flow?.kind === 'mock' && S.mock) S.mock.bands[sk] = band;
+        if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = band; mark('mock'); }
       }
     }
     if (run.kind === 'text') { heardOne(); if (pct >= 60) (S.read ||= {})[run.id] = true; }
@@ -1111,7 +1111,11 @@
     skill: a => go('skill', { skill: a }),
     planGo: a => {
       if (a === 'review') return go('words');
-      if (a === 'mock') { if (S.mock) go('mock'); else actions.mockStart(); return; }
+      if (a === 'mock') {
+        if (!S.mock) { S.mock = { d: today(), bands: {} }; save(); }
+        const bn = bandNums(), next = C.IELTS_SKILLS.filter(k => S.mock.bands[k] == null).sort((x, y) => bn[x] - bn[y])[0];
+        return next ? actions.mockGo(next) : go('mock');
+      }
       if (a === 'lesson') { const L = nextLesson(); return L ? go('lesson', { id: L.id }) : go('library'); }
       if (a === 'listening' || a === 'reading') { const x = nextSet(a); if (x) return go('iset', { id: x.id, ret: { name: 'today' } }); }
       go('skill', { skill: a });
@@ -1125,7 +1129,7 @@
     mockFinish: () => {
       const m = S.mock, bn = bandNums(), bands = {};
       C.IELTS_SKILLS.forEach(k => { bands[k] = m.bands[k] ?? bn[k]; });
-      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; mark('mock'); resetPlan(); gain(30); go('mock');
+      S.mocks = [{ d: m.d, bands, overall: C.overall(bands) }, ...S.mocks].slice(0, 20); S.mock = null; flow = null; resetPlan(); gain(30); go('mock');
     },
     diagGo: a => {
       if (a === 'reading') {
@@ -1303,7 +1307,7 @@
       if (sk === 'writing' && view.result && view.result.words < view.result.minWords * .8) b -= .5;
       b = C.clampBand(b);
       logBand(sk, b, flow?.kind === 'mock' ? 'mock' : !S.start ? 'diag' : 'self'); logMin(sk, sk === 'writing' ? 25 : 15); if (S.start) { mark(sk); gain(15); }
-      if (flow?.kind === 'mock' && S.mock) S.mock.bands[sk] = b;
+      if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = b; mark('mock'); }
       view.rated = b; save(); render();
     },
     goaldate: f => { const d = f.d.value; if (!d || d <= today()) return; S.goal.date = d; resetPlan(); render(); },

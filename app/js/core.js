@@ -247,7 +247,7 @@
     const daysLeft = goal.date && today ? Math.max(1, daysBetween(today, goal.date)) : null;
     const phase = gap < .25 ? 'done' : (gap <= .5 || (daysLeft !== null && daysLeft <= 21)) ? 'exam' : gap <= 1 ? 'train' : 'build';
     const pl = study && today ? plan(goal, bands, study, today) : null;
-    return { phase, gap, daysLeft, foundation: phase === 'exam' || phase === 'done' ? .1 : Math.round(Math.min(.45, .1 + .12 * gap) * 100) / 100, mockEvery: { build: 0, train: 14, exam: 7, done: 14 }[phase], behind: !!(pl && goal.date && !pl.onTrack) };
+    return { phase, gap, daysLeft, foundation: phase === 'exam' || phase === 'done' ? .1 : Math.round(Math.min(.45, .1 + .12 * gap) * 100) / 100, mockEvery: { build: 0, train: 4, exam: 2, done: 7 }[phase], behind: !!(pl && goal.date && !pl.onTrack) };
   }
   // one study day: words and a lesson first (the foundation, its size set by the phase), then the skills with the biggest deficit this week
   // doneMin: minutes already spent per skill in the last 7 days
@@ -261,7 +261,8 @@
     const tasks = [{ id: 'review', skill: 'words', minutes: review }];
     if (lessonMin >= 10 && minutes - review - lessonMin >= 10) tasks.push({ id: 'lesson', skill: 'grammar', minutes: lessonMin });
     let left = minutes - tasks.reduce((a, x) => a + x.minutes, 0);
-    if (st.mockEvery && minutes >= 45 && dayNo % st.mockEvery === 0 && left >= 30) { tasks.push({ id: 'mock', skill: 'mock', minutes: left }); return tasks; }
+    // a short mock part (one skill, 20-25 minutes) often, instead of one long exam: the parts add up to a full estimate
+    if (st.mockEvery && minutes >= 30 && dayNo % st.mockEvery === 0 && left >= 30) { const m = Math.min(25, round5(left - 10)); tasks.push({ id: 'mock', skill: 'mock', minutes: m }); left -= m; }
     const order = IELTS_SKILLS.slice().sort((a, b) => (sh[b] - (doneMin[b] || 0) / (minutes * perWeek)) - (sh[a] - (doneMin[a] || 0) / (minutes * perWeek)));
     const pick = order.slice(0, Math.max(1, Math.min(4, Math.round(left / 20))));
     const tot = pick.reduce((a, k) => a + sh[k], 0);
