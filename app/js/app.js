@@ -172,7 +172,7 @@
 
   /* ---------- onboarding ---------- */
   function Onboarding() {
-    if (!S.ui) return `<h1>Englishka</h1><p>Choose a language / Выберите язык / Тілді таңдаңыз</p>
+    if (!S.ui) return `<img class="logo" src="icons/icon-192.png" alt="" width="96" height="96"><h1>Englishka</h1><p>Choose a language / Выберите язык / Тілді таңдаңыз</p>
       <div class="stack">${btn('lang', 'Русский', 'ru')}${btn('lang', 'Қазақша', 'kk')}${btn('lang', 'English', 'en')}</div>`;
     if (view.name === 'quiz') return Views.quiz();
     if (view.name === 'result') return Views.result();
