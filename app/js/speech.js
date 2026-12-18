@@ -9,7 +9,7 @@ window.Speech = (() => {
   const FEM = /(samantha|\bava\b|allison|karen|susan|moira|tessa|fiona|kate|serena|victoria|zira|hazel|jenny|aria|emma|libby|sonia|female|nicky|joana|catherine|siri.*female|martha|stephanie|amy|joanna|salli|kimberly)/i;
   const MAL = /(daniel|\balex\b|oliver|thomas|arthur|rishi|david|\bmark\b|guy|ryan|aaron|gordon|male|fred|lee|george|brian|matthew|justin|joey|russell|james|ryan|eric)/i;
   // each character: wanted gender, pitch, speed multiplier (honest: only pitch and speed change, the timbre is the phone's)
-  const STYLES = { clear: { g: 'f', pitch: 1, rate: 1 }, deepman: { g: 'm', pitch: .92, rate: 1 }, santa: { g: 'm', pitch: .8, rate: .9 }, fawn: { g: 'f', pitch: 1.2, rate: 1.03 }, uk: { g: 'f', pitch: 1, rate: 1, lang: 'en-GB' }, us: { g: 'm', pitch: 1, rate: 1, lang: 'en-US' } };
+  const STYLES = { clear: { g: 'f', pitch: 1, rate: 1 }, uk: { g: 'f', pitch: 1, rate: 1, lang: 'en-GB' } };
   const gender = v => (MAL.test(v.name || '') && !/female/i.test(v.name || '')) ? 'm' : FEM.test(v.name || '') ? 'f' : '?';
   const rank = v => { const i = CLEAR.findIndex(r => r.test(v.name || '')); return i < 0 ? CLEAR.length : i; };
   const tag = v => String(v.lang).replace('_', '-').toLowerCase();
