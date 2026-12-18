@@ -154,6 +154,7 @@
     $app.insertAdjacentHTML('afterbegin', navigator.onLine ? '' : `<p class="offline" role="status">${t('offlineNow')}</p>`);
     if (!onboarding && view.name === 'lab') showRecordings();
     if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
+    if (S.ui && window.Intro && !Intro.seen()) Intro.open(lang(), petSvg);
     const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
     $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
       const skill = n !== 'today';
@@ -1161,6 +1162,7 @@
         ${!high() ? card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>`) : ''}
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
+        ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p>${btn('intro', t('introOpen'))}`)}
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
         <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
@@ -1176,6 +1178,7 @@
   /* ---------- actions ---------- */
   const actions = {
     nav: a => go(a),
+    intro: () => window.Intro && Intro.open(lang(), petSvg),
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
     test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] })), { t0: Date.now() }),

@@ -274,6 +274,7 @@ window.I18N = (() => {
     w4:['80/20: frequent words and core grammar come first.','80/20: сначала частые слова и базовая грамматика.','80/20: алдымен жиі сөздер мен негізгі грамматика.'],
     w5:['The app cannot hold a conversation. Talk to a real person at least twice a week.','Приложение не заменит беседу. Говори с живым человеком хотя бы 2 раза в неделю.','Қосымша әңгімені алмастырмайды. Аптасына кемінде 2 рет адаммен сөйлес.'],
     stats:['Statistics','Статистика','Статистика'], lessonsDone:['Lessons passed','Уроков пройдено','Аяқталған сабақ'],
+    introTitle:['About Englishka','Об Englishka','Englishka туралы'], introNote:['A 30-second tour: what you get and how to start.','Презентация на 30 секунд: что ты получаешь и как начать.','30 секундтық шолу: не аласың және қалай бастайсың.'], introOpen:['Watch the tour','Смотреть презентацию','Шолуды көру'],
     settings:['Settings','Настройки','Баптау'], language:['Language','Язык','Тіл'],
     exportP:['Save progress to a file','Сохранить прогресс в файл','Прогресті файлға сақтау'], importP:['Load progress from a file','Загрузить прогресс из файла','Прогресті файлдан жүктеу'],
     badFile:['This file is not an Englishka backup.','Это не резервная копия Englishka.','Бұл Englishka көшірмесі емес.'],

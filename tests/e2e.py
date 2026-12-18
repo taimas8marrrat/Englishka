@@ -21,7 +21,10 @@ try:
             elif n=='course': act('nav','library'); act('nav','more'); act('nav','course')
             else: act('nav','library'); act('nav', n)
         course = lambda: home('course')
-        pg.goto('http://localhost:8765/'); act('lang','ru'); act('goalDone'); act('test')
+        pg.goto('http://localhost:8765/'); act('lang','ru')
+        # first-launch presentation: skip goes to "how to start", Start closes it for good
+        pg.wait_for_selector('[data-testid="intro"]'); pg.click('[data-intro="skip"]'); pg.click('[data-intro="close"]'); pg.wait_for_selector('[data-testid="intro"]', state='detached')
+        act('goalDone'); act('test')
         for _ in range(12): act('skip')
         act('listenSkip')
         assert 'A1' in pg.inner_text('#app'); act('toPlan'); act('diagDone'); act('begin'); pg.screenshot(path='/tmp/today.png')
@@ -87,7 +90,7 @@ try:
         home('library'); pg.screenshot(path='/tmp/library.png', full_page=True); act('shelf','A'); assert pg.locator('[data-action="lesson"]').count()==17
         home('library'); act('pack','shop'); assert pg.locator('[data-action="say"]').count()==30; pg.screenshot(path='/tmp/pack.png')
         home('skills'); act('sim','120'); act('months','3'); assert 'IELTS' in pg.inner_text('#app'); pg.screenshot(path='/tmp/skills.png', full_page=True)
-        home('settings'); pg.screenshot(path='/tmp/me.png', full_page=True); act('lang','kk'); assert 'Баптау' in pg.inner_text('h1')
+        home('settings'); pg.screenshot(path='/tmp/me.png', full_page=True); act('intro'); pg.wait_for_selector('[data-testid="intro"]'); pg.keyboard.press('Escape'); pg.wait_for_selector('[data-testid="intro"]', state='detached'); act('lang','kk'); assert 'Баптау' in pg.inner_text('h1')
         # B1 learner sees only English
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';s.known='A2';localStorage['englishka-v1']=JSON.stringify(s)})()")
         pg.reload(); pg.wait_for_selector('[data-testid="nav-today"]')
