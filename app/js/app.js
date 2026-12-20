@@ -61,7 +61,12 @@
   const doneMin7 = () => { const o = {}; for (let i = 0; i < 7; i++) { const r = S.skillMin[C.addDays(today(), -i)] || {}; for (const k in r) o[k] = (o[k] || 0) + r[k]; } return o; };
   const resetPlan = () => { if (S.start && S.days[today()]) delete S.days[today()].plan; save(); };
   const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
-  const fmtMonth = d => { const x = new Date(d + 'T12:00:00'); return lang() === 'kk' ? `${x.getFullYear()} ${KK_MONTHS[x.getMonth()]}` : x.toLocaleDateString(lang() === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' }); };
+  const fmtMonth = d => { const x = new Date(d + 'T12:00:00'); return lang() === 'kk' ? `${x.getFullYear()} ${KK_MONTHS[x.getMonth()]}` : x.toLocaleDateString(lang() === 'ru' ? 'ru-RU' : 'en-GB', { month: 'long', year: 'numeric' }).replace(/\s*г\.$/, ''); };
+  // month pill for the goal picker: short month on top, year below
+  const monPill = d => { const x = new Date(d + 'T12:00:00'), m = lang() === 'kk' ? KK_MONTHS[x.getMonth()] : x.toLocaleDateString(lang() === 'ru' ? 'ru-RU' : 'en-GB', { month: 'short' }).replace('.', '');
+    return `<span>${m}</span><small>${x.getFullYear()}</small>`; };
+  const monthEnd = (y, m) => C.dayStr(new Date(y, m + 1, 0, 12));   // last day of month m (0-based), the goal means 'during that month'
+  const inMonthsDate = n => { const d = new Date(today() + 'T12:00:00'); d.setMonth(d.getMonth() + Number(n)); return C.dayStr(d); };
   const fill = (k, o) => Object.entries(o).reduce((a, [x, v]) => a.replace('{' + x + '}', v), t(k));
   const stepName = id => (id === 'review' ? t('p_review') : id === 'lesson' ? t('p_lesson') : id === 'mock' ? t('mockTitle') : t('it_' + id));
   const strat = () => C.strategy(S.goal, bandNums(), S, today());
@@ -563,11 +568,12 @@
     const money = { h: pl.hours, w: pl.perWeek, date: fmtMonth(pl.finish) };
     let out = `<p>${fill('finishAbout', money)}</p>`;
     if (S.goal.date) {
-      out += pl.onTrack ? `<p class="feedback good">${fill('onTrackMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p>`
-        : `<p class="feedback bad">${fill('behindMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p><p>${pl.reachable ? fill('reachMsg', { band: pl.reachable }) : t('noReach')}</p>`;
+      if (pl.onTrack) out += `<div class="nudge calm"><p>${fill('onTrackMsg', { need: pl.needPerWeek, have: pl.perWeek })}</p></div>`;
+      else { const f = new Date(pl.finish + 'T12:00:00');
+        out += `<div class="nudge warm"><p>${fill('behindMsg', { need: Math.ceil(pl.needPerWeek), have: pl.perWeek })}</p><p>${pl.reachable ? fill('reachMsg', { band: pl.reachable }) : t('noReach')}</p>${btn('goalMonth', fill('fitDate', { date: fmtMonth(pl.finish) }), monthEnd(f.getFullYear(), f.getMonth()), 'small soft')}</div>`; }
     }
     const bt = pl.done ? null : C.bottleneck(S.goal, bn);
-    if (bt) out += `<p class="feedback bad">${fill('weakLink', { skill: t('it_' + bt.skill), band: bt.band, floor: bt.floor })}</p>`;
+    if (bt) out += `<div class="nudge grow"><p>${fill('weakLink', { skill: t('it_' + bt.skill), band: bt.band, floor: bt.floor })}</p></div>`;
     return out;
   }
   // the next practice set for a skill: the level the current band calls for, not yet done
@@ -812,13 +818,21 @@
     const qs = DB.ielts?.sp3l?.[lv]?.[idx] || [];
     return qs.length ? card(`<h3>${t('p3linked')}</h3><ul>${qs.map(q => `<li class="question">${esc(tx(q))}</li>`).join('')}</ul>${hint(t('p3linkHint'))}`) : '';
   }
+  // deadline: presets first, a month strip only on request; no raw date field, no OK button
+  function whenPicker(g) {
+    const preset = [3, 6, 12].find(n => g.date === inMonthsDate(n)), own = (g.date && !preset) || view.ownDate;
+    const now = new Date(today() + 'T12:00:00'), months = Array.from({ length: 24 }, (_, i) => monthEnd(now.getFullYear(), now.getMonth() + 1 + i));
+    const sel = g.date && g.date.slice(0, 7);
+    const left = g.date ? Math.max(1, Math.round((new Date(g.date + 'T12:00:00') - now) / 2629746000)) : 0;
+    return `<div class="chips two">${btn('noDate', t('noDate'), '', !g.date ? 'primary small' : 'small')}${[3, 6, 12].map(n => btn('inMonths', n === 12 ? `1 ${t('yr')}` : `${n} ${t('mon')}`, n, preset === n ? 'primary small' : 'small')).join('')}</div>
+      ${own ? `<div class="monthstrip" role="listbox" aria-label="${t('ownDate')}">${months.map(d => btn('goalMonth', monPill(d), d, d.slice(0, 7) === sel ? 'mpill on' : 'mpill')).join('')}</div>` : btn('ownDate', t('ownDate'), '', 'ghost small linkish')}
+      <p class="whenpill">${g.date ? `${t('goalBy')} <b>${fmtMonth(g.date)}</b> · ${left < 12 ? fill('leftMon', { n: left }) : fill('leftYr', { n: String(Math.round(left / 6) / 2).replace('.', lang() === 'en' ? '.' : ',') })}` : t('noDateNote')}</p>`;
+  }
   function goalHtml(onboarding) {
     const g = S.goal, bn = bandNums();
     return `${onboarding ? '' : btn('nav', t('back'), 'today', 'ghost')}<h1>${t('goalTitle')}</h1>
       <h2>${t('goalTarget')}</h2><div class="chips c5">${C.TARGETS.map(n => btn('target', String(n), n, g.target === n ? 'primary small' : 'small')).join('')}</div>
-      <h2>${t('goalWhen')}</h2><div class="chips">${btn('noDate', t('noDate'), '', !g.date ? 'primary small' : 'small')}${[1, 2, 3, 6, 12].map(n => btn('inMonths', n === 12 ? `1 ${t('yr')}` : `${n} ${t('mon')}`, n, 'small')).join('')}</div>
-      ${!g.date ? `<p class="muted">${t('noDateNote')}</p>` : ''}<form data-form="goaldate" class="row"><label>${t('exactDate')}<input type="date" name="d" min="${C.addDays(today(), 1)}" value="${g.date || ''}"></label><button class="btn small">OK</button></form>
-      ${g.date ? `<p class="muted">${fmtMonth(g.date)}</p>` : ''}
+      <h2>${t('goalWhen')}</h2>${whenPicker(g)}
       ${timePicker()}${card(planLine() + phaseCard(), 'focus')}
       ${onboarding ? btn('goalDone', t('next'), '', 'primary huge') : ''}`;
   }
@@ -1220,8 +1234,10 @@
     minutes: a => { S.minutes = Number(a); view.sim = null; resetPlan(); render(); },
     perWeek: a => { S.perWeek = Number(a); resetPlan(); render(); },
     target: a => { S.goal.target = Number(a); resetPlan(); render(); },
-    noDate: () => { S.goal.date = null; resetPlan(); render(); },
-    inMonths: a => { const d = new Date(today() + 'T12:00:00'); d.setMonth(d.getMonth() + Number(a)); S.goal.date = C.dayStr(d); resetPlan(); render(); },
+    noDate: () => { S.goal.date = null; view.ownDate = false; resetPlan(); render(); },
+    inMonths: a => { S.goal.date = inMonthsDate(a); view.ownDate = false; resetPlan(); render(); },
+    ownDate: () => { view.ownDate = true; render(); setTimeout(() => document.querySelector('.mpill.on, .mpill')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); },
+    goalMonth: a => { if (a <= today()) return; S.goal.date = a; view.ownDate = true; resetPlan(); render(); setTimeout(() => document.querySelector('.mpill.on')?.scrollIntoView({ inline: 'center', block: 'nearest' }), 0); },
     goalDone: () => { S.goal.set = true; save(); render(); },
     skill: a => go('skill', { skill: a }),
     planGo: a => {
@@ -1438,7 +1454,6 @@
       if (flow?.kind === 'mock' && S.mock) { S.mock.bands[sk] = b; stopClock(sk); mark('mock'); }
       view.rated = b; save(); render();
     },
-    goaldate: f => { const d = f.d.value; if (!d || d <= today()) return; S.goal.date = d; resetPlan(); render(); },
     iwriting: f => {
       const text = f.text.value.trim(); if (!text) return;
       const lv = view.lv || ieltsLevel(), prompt = view.ptext || '';

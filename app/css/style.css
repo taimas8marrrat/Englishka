@@ -255,3 +255,20 @@ fieldset.errs { border: 0; padding: 0; margin: var(--s3) 0; } fieldset.errs lege
 
 .plabel { display: inline-block; min-width: 1.4em; color: var(--accent, inherit); }
 .question .gap { border-bottom: 2px solid currentColor; letter-spacing: .1em; }
+/* goal deadline: soft month strip, no raw date field. Rounded pills, calm tints, no red on the plan screen */
+.btn.linkish { min-height: 40px; margin-top: var(--s2); padding: 6px 4px; color: var(--accent); font-weight: 600; border: 0; }
+.monthstrip { display: flex; gap: var(--s2); margin: var(--s3) calc(-1 * var(--s4)) 0; padding: 2px var(--s4) 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; touch-action: pan-x pan-y;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--s4), #000 calc(100% - var(--s5)), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 var(--s4), #000 calc(100% - var(--s5)), transparent); }
+.monthstrip::-webkit-scrollbar { display: none; }
+.btn.mpill { flex: none; flex-direction: column; gap: 0; min-width: 4.4em; min-height: 58px; padding: 6px 10px; border-radius: 22px; scroll-snap-align: center; line-height: 1.15; box-shadow: none; background: var(--surface); }
+.btn.mpill span { font-weight: 600; font-size: .95rem; text-transform: lowercase; } .btn.mpill small { font-size: .72rem; color: var(--muted); }
+.btn.mpill.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); box-shadow: 0 3px 10px rgba(106, 61, 232, .28); } .btn.mpill.on small { color: rgba(255, 255, 255, .85); }
+.chips.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.whenpill { margin-top: var(--s2); padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--muted); font-size: .95rem; }
+.whenpill b { color: var(--text); font-weight: 600; }
+.nudge { margin-top: var(--s3); padding: 12px 14px; border-radius: 16px; font-size: .97rem; line-height: 1.45; }
+.nudge p + p { margin-top: var(--s2); } .nudge .btn { margin-top: var(--s3); width: 100%; }
+.nudge.calm { background: #e9f6ee; color: #1d4d33; }
+.nudge.warm { background: #fff4e3; color: #5c4316; }
+.nudge.grow { background: var(--accent-soft); color: #3b2a72; }
+.btn.soft { background: rgba(255, 255, 255, .75); border-color: rgba(92, 67, 22, .18); box-shadow: none; color: inherit; font-weight: 600; }
