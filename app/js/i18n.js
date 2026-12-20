@@ -146,7 +146,6 @@ window.I18N = (() => {
     settingsHint:['Voice, speed, learning aids, time and your data.','Голос, скорость, помощники в обучении, время и твои данные.','Дауыс, жылдамдық, оқу көмекшілері, уақыт және деректер.'],
     secListen:['Listening','Аудирование','Тыңдалым'], secAids:['Learning aids','Помощники в обучении','Оқу көмекшілері'], secData:['Data and install','Данные и установка','Деректер және орнату'],
     charTitle:['Voice character','Голос-персонаж','Дауыс кейпі'],
-    ch_clear:['Woman','Женщина','Әйел'], chd_clear:['Calm, deep, about 25-35','Спокойная, глубокая, около 25-35 лет','Байсалды, терең, шамамен 25-35 жас'],
     ch_uk:['British','Британский','Британдық'], chd_uk:['British accent','Британский акцент','Британдық екпін'],
     charNote:['The characters use the English voices of your phone and change pitch and speed. If the phone has few voices, some characters sound alike. Download more voices in the phone settings (text to speech).','Персонажи используют английские голоса твоего телефона и меняют высоту и скорость. Если голосов мало, часть персонажей звучит похоже. Больше голосов можно скачать в настройках телефона (синтез речи).','Кейіпкерлер телефондағы ағылшын дауыстарын қолданып, биіктік пен жылдамдықты өзгертеді. Дауыс аз болса, кейбірі ұқсас естіледі. Көбірек дауысты телефон баптауынан жүктеуге болады (мәтінді дыбыстау).'],
     ownVoice:['A specific phone voice','Конкретный голос телефона','Телефонның нақты дауысы'],

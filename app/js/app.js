@@ -34,7 +34,7 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['clear', 'uk', 'own'].includes(o.char)) o.char = 'clear'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'clear'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['uk', 'own'].includes(o.char)) o.char = 'uk'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'uk'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
@@ -82,7 +82,7 @@
     return `<details class="card"><summary>${t('ownVoice')}</summary><h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
       ${btn('voiceTest', t('voiceCheck'), '', 'small')}</details>`;
   };
-  const CHARS = ['clear', 'uk'];
+  const CHARS = ['uk'];
   const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b></button>`).join('')}</div>
     ${btn('voiceTest', t('voiceCheck'), '', 'small')}`;
   const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips fluid">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>`;
