@@ -48,6 +48,21 @@
 
   // a word is known for sure once it was recalled after a gap of a week or more (box 4+); before that it is in practice
   const solidCount = srs => Object.entries(srs).filter(([k, c]) => !k.startsWith('f:') && (c.box || 0) >= 4).length;
+  // topics that are easy to mix up; mixing them pays off only after each one was learned on its own
+  const CONFUSABLE = [
+    ['present', 'continuous', 'pscont'], ['pastsimple', 'pastcont', 'perfect', 'perfsimple', 'perfcont', 'pastperfect', 'narrative'],
+    ['goingto', 'future', 'futureperf'], ['conditional1', 'cond2', 'cond3', 'mixedcond', 'wishes', 'hypothetical'],
+    ['articles', 'articlesclinic', 'articlesgen', 'articlesadv', 'countable', 'someany', 'uncountable'],
+    ['should', 'haveto', 'modals2', 'modalspast'], ['likes', 'infinitive', 'gerund'],
+    ['comparative', 'superlative', 'toomuch', 'quantifiers', 'exclaim'], ['passive1', 'passive', 'passivereport', 'advpassive'],
+    ['relative', 'relative2', 'relativeadv'], ['prepositions', 'prepsdep', 'prepcolloc', 'preposverbs']];
+  // the group with the most passed lessons (2+ needed); ties go to the day of the month so groups take turns
+  function mixGroup(lessonIds, passed, day = 1) {
+    const groups = CONFUSABLE.map(g => lessonIds.filter(id => g.includes(id.split('-')[1]) && passed.includes(id))).filter(g => g.length >= 2);
+    if (!groups.length) return [];
+    const top = Math.max(...groups.map(g => g.length)), best = groups.filter(g => g.length === top);
+    return best[day % best.length];
+  }
   function srsAnswer(card, ok, today) {
     // a miss steps the word back two boxes, not to the start: a word known for weeks needs a refresh, not a restart
     const box = ok ? Math.min((card?.box || 0) + 1, 5) : Math.max(1, (card?.box || 0) - 2);
@@ -334,6 +349,6 @@
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, mixGroup, CONFUSABLE, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

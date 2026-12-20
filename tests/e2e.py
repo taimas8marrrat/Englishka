@@ -227,6 +227,18 @@ try:
         for n in ('today','library','more','skills','teacher','share','core','tests','res','cards','writing','talk','challenges','awards'):
             home(n)
             ws = pg.evaluate("document.documentElement.scrollWidth"); assert ws<=320, (n, ws)
+        # back after 5 days away: a short day with an opt-out to the full plan
+        pg.evaluate("""(()=>{const s=JSON.parse(localStorage['englishka-v1']);const d=new Date();d.setDate(d.getDate()-5);
+          const k=d.toISOString().slice(0,10);const t=new Date();const tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+          for(const x of Object.keys(s.days)) if(x>k) delete s.days[x]; s.days[k]={done:{review:true},newWords:0};localStorage['englishka-v1']=JSON.stringify(s)})()""")
+        pg.reload(); home('today'); assert pg.locator('[data-action="fullDay"]').count()==1, 'comeback day card'
+        assert pg.evaluate("Object.values(JSON.parse(localStorage['englishka-v1']).days).some(d=>d.comeback)")
+        act('fullDay'); assert pg.locator('[data-action="fullDay"]').count()==0
+        pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.lessons['A1-present']={score:90,passed:true};s.lessons['A2-pscont']={score:90,passed:true};localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
+        home('tests'); act('mixed'); n = 0
+        while pg.locator('[data-action="pick"]').count(): act('pick','0'); act('advance'); n += 1
+        assert n >= 12 and '%' in pg.inner_text('h1'), n
+        home('today');         act('cue','dinner'); assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).cue")=='dinner'
         # Irbis helper: first visit to the plan shows a tip, "Show me" lights the button, the cross hides it, Settings can switch tips off
         srv2 = subprocess.Popen([sys.executable, '-m', 'http.server', '8771', '-d', sys.argv[1]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
         c2 = b.new_context(viewport={'width':360,'height':740}); c2.add_init_script("localStorage.setItem('englishka-intro','1')"); h = c2.new_page()

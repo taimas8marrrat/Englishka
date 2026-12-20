@@ -21,7 +21,7 @@
     lesson: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5')
   };
 
-  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, goal: { target: 6.5, date: null, set: false }, bandLog: [], skillMin: {}, diagDone: false, mock: null, mocks: [], start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [], errlog: [], mockTimer: false, tester: {} });
+  const fresh = () => ({ app: 'englishka', v: 1, ui: null, known: null, level: null, from: null, minutes: 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [], reviews: [], showTr: false, tone: 'normal', voice: '', weak: [], lastTest: null, moreListening: false, goal: { target: 6.5, date: null, set: false }, bandLog: [], skillMin: {}, diagDone: false, mock: null, mocks: [], start: null, srs: {}, lessons: {}, finals: {}, mistakes: [], custom: [], days: {}, skill: {}, topic: {}, history: [], res: [], read: {}, xp: 0, why: '', habits: {}, tasks: {}, writings: [], errlog: [], mockTimer: false, tester: {}, cue: '' });
   function valid(o) {
     const obj = x => x && typeof x === 'object' && !Array.isArray(x);
     return obj(o) && o.app === 'englishka' && o.v === 1 && obj(o.srs) && obj(o.lessons) && obj(o.finals) && obj(o.days)
@@ -35,7 +35,7 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['uk', 'own'].includes(o.char)) o.char = 'uk'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'uk'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['uk', 'own'].includes(o.char)) o.char = 'uk'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'uk'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; o.cue ??= ''; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
@@ -82,6 +82,10 @@
   const predBands = () => { const out = []; for (let b = Math.max(3, S.goal.target - 1.5); b <= Math.min(9, S.goal.target + 0.5); b += 0.5) out.push(b); return out; };
   // guess vs result, said without judging: close, higher than the result, or lower
   const calib = (guess, got, near) => t(Math.abs(guess - got) <= near ? 'calNear' : guess > got ? 'calHigh' : 'calLow');
+  // an if-then plan ties study to something the learner already does every day; 'no' hides the card for good
+  const CUES = ['tea', 'road', 'lunch', 'dinner', 'bed'];
+  const cueCard = () => !S.start || S.cue === 'no' ? '' : S.cue ? `<p class="muted center">${fill('cueMine', { cue: t('cue_' + S.cue) })} ${btn('cue', t('cueChange'), '', 'ghost small')}</p>`
+    : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips fluid">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
   const lateNote = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? `<p class="nudge calm">${t('lateNote')}</p>` : ''; };
   const say = key => {
     // after three misses in a row a joke stops being funny: the plain message only
@@ -131,7 +135,8 @@
   const speedPicker = () => `<h3>${t('speedTitle')}</h3><div class="chips fluid">${['slow', 'normal', 'fast'].map(k => btn('speed', t('spd_' + k), k, S.speed === k ? 'primary small' : 'small')).join('')}</div>`;
   const toggle = (k, label, note) => `<label class="switch"><input type="checkbox" data-toggle="${k}" ${S[k] ? 'checked' : ''}> ${t(label)}</label>${hint(t(note))}`;
   const tonePicker = () => `<h3>${t('tone')}</h3><div class="chips fluid">${['normal', 'calm', 'rude'].map(k => btn('tone', t('tone_' + k), k, S.tone === k ? 'primary small' : 'small')).join('')}</div>`;
-  const dayPlan = () => { const d = dayRec(); if (!d.plan) { d.plan = C.dayTasks(S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek, strat()); save(); } return d.plan; };
+  // back after 3+ days away: the first day is a short one (15-minute plan, at most 20 reviews, no new words); a restart beats a pile
+  const dayPlan = () => { const d = dayRec(); if (!d.plan) { if (d.comeback === undefined) d.comeback = S.start && activeDays().length > 0 && daysAway() >= 3; d.plan = C.dayTasks(d.comeback ? 15 : S.minutes, S.goal, bandNums(), doneMin7(), dayNumber(), S.perWeek, strat()); save(); } return d.plan; };
   const daySteps = () => dayPlan();
   // with extra listening a longer plan needs two recordings, not one
   const listenNeed = () => (S.moreListening && S.minutes >= 45 ? 2 : 1);
@@ -146,9 +151,10 @@
     const prof = C.profile(S.minutes), d = dayRec(), now = today();
     const life = lifeItems();
     const lifeDue = life.filter(w => S.srs[w.id] && S.srs[w.id].due <= now);
-    const lifeNew = life.filter(w => !S.srs[w.id]).slice(0, Math.max(0, prof.life - (d.newLife || 0)));
-    const words = C.wordQueue(allWords().filter(w => !high() || C.isHigh(w.level) || w.level === 'my'), S.srs, newLevels(), prof.words - d.newWords, now);
-    return lifeDue.concat(lifeNew, words);
+    const lifeNew = d.comeback ? [] : life.filter(w => !S.srs[w.id]).slice(0, Math.max(0, prof.life - (d.newLife || 0)));
+    const words = C.wordQueue(allWords().filter(w => !high() || C.isHigh(w.level) || w.level === 'my'), S.srs, newLevels(), d.comeback ? 0 : prof.words - d.newWords, now);
+    const all = lifeDue.concat(lifeNew, words);
+    return d.comeback ? all.slice(0, 20) : all;
   }
   const levelLessons = l => DB.lessons.filter(x => x.level === l);
   const ordered = l => levelLessons(l).slice().sort((a, b) => C.isCore(b.id) - C.isCore(a.id) || a.n - b.n);
@@ -308,6 +314,12 @@
     const rest = C.shuffle(pool.filter(w => !S.srs[w.id] && w.level === S.level).slice(0, 100));
     return seen.concat(rest).slice(0, n).map(w => wordItem(w, pool));
   }
+  // mixed practice: items from 2+ passed lessons that are easy to confuse, shuffled, so the learner first has to spot which rule applies
+  const mixLessons = () => C.mixGroup(DB.lessons.map(L => L.id), Object.keys(S.lessons).filter(id => S.lessons[id].passed), new Date().getDate()).map(id => DB.lessons.find(L => L.id === id));
+  function mixedTest() {
+    const ls = mixLessons();
+    return C.shuffle(ls.flatMap(L => L.quiz.map((q, i) => [L, i]))).slice(0, 12).map(([L, i]) => lessonChoice(L, i));
+  }
   function weeklyTest() {
     let ls = DB.lessons.filter(L => S.lessons[L.id] || S.topic[L.id]);
     if (!ls.length) ls = ordered(S.level).slice(0, 3);
@@ -349,7 +361,7 @@
   }
 
   // retrieval right after the correction: the missed items come back once at the end, so the session ends on a success
-  const RETRY_KINDS = ['lesson', 'weekly', 'vocab', 'mistakes'];
+  const RETRY_KINDS = ['lesson', 'weekly', 'vocab', 'mistakes', 'mixed'];
   function advance() {
     run.answered = null; run.i++;
     if (run.i >= run.items.length && !run.base && run.wrongIdx?.length && flow?.kind !== 'mock') {
@@ -1089,6 +1101,7 @@
       const ready = levelLessons(S.level).every(x => S.lessons[x.id]?.passed);
       return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('tests')}</h1>
         ${card(`<h3>${t('weekly')}</h3><p>${t('weeklyHint')}</p>${btn('weekly', t('start'), '', 'primary')}`)}
+        ${(() => { const ls = mixLessons(); return card(`<h3>${t('mixTitle')}</h3><p>${ls.length ? fill('mixHint', { topics: ls.map(L => esc(tx(L.title))).join(' · ') }) : t('mixLocked')}</p>${ls.length ? btn('mixed', t('start'), '', 'primary') : ''}`); })()}
         ${card(`<h3>${t('vocabTest')}</h3><p>${t('vocabHint')}</p>${btn('vocab', t('start'), '', 'primary')}`)}
         ${card(`<h3>${t('levelTest')} ${S.level}</h3><p>${t('levelHint')}</p>${ready ? btn('final', t('start'), S.level, 'primary') : ''}`)}
         ${card(`<h3>${t('takeTest')}</h3><p>${t('retakeHint')}</p>${btn('test', t('start'))}${S.lastTest ? btn('lastResult', t('lastResult'), '', 'ghost') : ''}`)}
@@ -1164,6 +1177,8 @@
           ${planLine()}${phaseCard()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
         ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
         ${firstWeek()}
+        ${cueCard()}
+        ${d.comeback && !dayComplete() ? `<div class="nudge calm"><p>${t('cbMsg')}</p>${btn('fullDay', t('cbFull'), '', 'ghost small')}</div>` : ''}
         ${card(`<h3>${t('todayPlan')}</h3><div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div>
           <ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${stepName(s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
           ${step ? `${btn('planGo', `${at === 0 ? t('startSession') : t('continueS')}: ${stepName(step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
@@ -1392,6 +1407,9 @@
     reviewTest: () => go('result', S.lastTest),
     voiceTest: () => speakText('Hello! This is how I sound. She goes to work by bus every day.', 1),
     // a guess first, then the check: comparing the two shows where self-estimates run high or low
+    cue: a => { S.cue = a; save(); render(); },
+    fullDay: () => { const d = dayRec(); d.comeback = false; d.plan = null; save(); render(); },
+    mixed: () => startRun('mixed', mixedTest()),
     weekly: () => go('predict', { kind: 'weekly' }),
     predict: a => startRun('weekly', weeklyTest(), a === 'skip' ? {} : { guess: Number(a) }),
     vocab: () => startRun('vocab', wordTest(20)),

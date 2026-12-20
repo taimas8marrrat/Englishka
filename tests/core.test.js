@@ -20,6 +20,8 @@ test('spaced repetition', () => {
   c = C.srsAnswer(c, true, '2027-01-01'); assert.strictEqual(c.due, '2027-01-04');
   assert.deepStrictEqual(C.srsAnswer(c, false, '2027-01-04'), { box: 1, due: '2027-01-04' });
   assert.deepStrictEqual(C.srsAnswer({ box: 5, due: '2027-01-04' }, false, '2027-01-04'), { box: 3, due: '2027-01-04' });
+  assert.deepStrictEqual(C.mixGroup(['A1-present', 'A2-pscont', 'A1-be', 'A1-articles'], ['A1-present', 'A2-pscont', 'A1-articles']), ['A1-present', 'A2-pscont']);
+  assert.deepStrictEqual(C.mixGroup(['A1-present', 'A1-articles'], ['A1-present', 'A1-articles']), []);
   assert.strictEqual(C.solidCount({ a: { box: 4 }, b: { box: 3 }, 'f:x': { box: 5 }, c: { box: 5 } }), 2);
 });
 test('extra listening keeps the total time and every day has listening', () => {
