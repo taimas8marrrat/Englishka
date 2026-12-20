@@ -87,6 +87,35 @@
     return `<details class="card"><summary>${t('ownVoice')}</summary><h3>${t('voice')}</h3>${list.length > 1 ? `<select data-pick="voice" aria-label="${t('voice')}">${list.map(v => `<option value="${esc(v.voiceURI)}" ${v.voiceURI === Speech.current() ? 'selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select>` : ''}
       ${btn('voiceTest', t('voiceCheck'), '', 'small')}</details>`;
   };
+  /* offline voices: download every clip into the same cache the service worker reads from */
+  const AUDIO_MB = 39, AUDIO_CACHE = 'audio-clips';
+  let audioRun = false;
+  const audioUrl = id => new URL(`audio/${id}.mp3`, location.href).href;
+  const audioStat = txt => { const el = document.getElementById('audioStat'); if (el) el.textContent = txt; };
+  async function audioMissing() {
+    const c = await caches.open(AUDIO_CACHE), have = new Set((await c.keys()).map(r => r.url));
+    return { c, miss: DB.audio.filter(id => !have.has(audioUrl(id))) };
+  }
+  async function audioShow() {
+    if (!document.getElementById('audioStat') || !Array.isArray(DB.audio)) return;
+    try { const { miss } = await audioMissing(); const all = DB.audio.length, n = all - miss.length;
+      audioStat(n === all ? t('audioDone') : fill('audioHave', { n, all }));
+      const b = document.querySelector('[data-action="audioAll"]'); if (b && n === all) b.style.display = 'none';
+    } catch (e) {}
+  }
+  async function audioAll() {
+    if (audioRun) return; audioRun = true;
+    try {
+      const { c, miss } = await audioMissing(), all = DB.audio.length; let n = all - miss.length, failed = false;
+      if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); const need = miss.length / all * AUDIO_MB * 1.1e6; if (e.quota && e.quota - e.usage < need) { audioStat(fill('audioSpace', { mb: Math.ceil(need / 1e6) })); return; } }
+      navigator.storage?.persist?.();
+      const queue = miss.slice();
+      const worker = async () => { while (queue.length && !failed) { const id = queue.shift(); try { const r = await fetch(audioUrl(id), { cache: 'reload' }); if (!r.ok) throw 0; await c.put(audioUrl(id), r); n++; if (n % 20 === 0 || n === all) audioStat(fill('audioHave', { n, all })); } catch (e) { failed = true; } } };
+      await Promise.all(Array.from({ length: 6 }, worker));
+      audioStat(failed ? t('audioFail') : t('audioDone'));
+      if (!failed) { const b = document.querySelector('[data-action="audioAll"]'); if (b) b.style.display = 'none'; }
+    } catch (e) { audioStat(t('audioFail')); } finally { audioRun = false; }
+  }
   const CHARS = ['uk'];
   const charPicker = () => `<h3>${t('charTitle')}</h3><div class="chars">${CHARS.map(k => `<button type="button" class="btn char ${S.char === k ? 'primary' : ''}" data-action="char" data-arg="${k}"><b>${t('ch_' + k)}</b></button>`).join('')}</div>
     ${btn('voiceTest', t('voiceCheck'), '', 'small')}`;
@@ -162,6 +191,7 @@
     // the tour opens before anything else on first launch and after a reset; before a language is chosen it follows the browser
     if (window.Intro && !Intro.seen()) Intro.open(S.ui ? lang() : (/^(kk|en)/.exec(navigator.language || '') || ['ru'])[0], petSvg);
     if (moved && window.Helper) { Helper.screen(); helperFirst(); }
+    if (view.name === 'settings') audioShow();
     const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
     $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
       const skill = n !== 'today';
@@ -1205,6 +1235,7 @@
         ${card(`<h2>${t('goalTitle')}: ${S.goal.target}</h2>${btn('nav', t('editGoal'), 'goal')}`)}
         ${card(`<h2>${t('secListen')}</h2>${charPicker()}${speedPicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>`)}
         ${voicePicker()}
+        ${Array.isArray(DB.audio) && DB.audio.length && 'caches' in window ? card(`<h2>${t('audioTitle')}</h2><p class="muted">${fill('audioNote', { mb: AUDIO_MB })}</p><p id="audioStat" class="muted" aria-live="polite"></p>${btn('audioAll', t('audioGet'), '', 'primary')}`) : ''}
         ${card(`<h2>${t('secAids')}</h2>${toggle('simple', 'simpleToggle', 'simpleNote')}${toggle('logic', 'logicToggle', 'logicNote')}${tonePicker()}`)}
         ${card(timePicker())}
         ${!high() ? card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>`) : ''}
@@ -1227,6 +1258,7 @@
   const actions = {
     nav: a => go(a),
     intro: () => window.Intro && Intro.open(lang(), petSvg),
+    audioAll: () => { audioAll(); },
     helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },

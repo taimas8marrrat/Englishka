@@ -94,7 +94,7 @@ try:
         home('library'); pg.screenshot(path='/tmp/library.png', full_page=True); act('shelf','A'); assert pg.locator('[data-action="lesson"]').count()==17
         home('library'); act('pack','shop'); assert pg.locator('[data-action="say"]').count()==30; pg.screenshot(path='/tmp/pack.png')
         home('skills'); act('sim','120'); act('months','3'); assert 'IELTS' in pg.inner_text('#app'); pg.screenshot(path='/tmp/skills.png', full_page=True)
-        home('settings'); pg.screenshot(path='/tmp/me.png', full_page=True); act('intro'); pg.wait_for_selector('[data-testid="intro"]'); pg.keyboard.press('Escape'); pg.wait_for_selector('[data-testid="intro"]', state='detached'); act('lang','kk'); assert 'Баптау' in pg.inner_text('h1')
+        home('settings'); assert pg.locator('[data-action="audioAll"]').count() == 1; pg.screenshot(path='/tmp/me.png', full_page=True); act('intro'); pg.wait_for_selector('[data-testid="intro"]'); pg.keyboard.press('Escape'); pg.wait_for_selector('[data-testid="intro"]', state='detached'); act('lang','kk'); assert 'Баптау' in pg.inner_text('h1')
         # B1 learner sees only English
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';s.known='A2';localStorage['englishka-v1']=JSON.stringify(s)})()")
         pg.reload(); pg.wait_for_selector('[data-testid="nav-today"]')
