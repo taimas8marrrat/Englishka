@@ -21,9 +21,10 @@ try:
             elif n=='course': act('nav','library'); act('nav','more'); act('nav','course')
             else: act('nav','library'); act('nav', n)
         course = lambda: home('course')
-        pg.goto('http://localhost:8765/'); act('lang','ru')
-        # first-launch presentation: skip goes to "how to start", Start closes it for good
-        pg.wait_for_selector('[data-testid="intro"]'); pg.click('[data-intro="skip"]'); pg.click('[data-intro="close"]'); pg.wait_for_selector('[data-testid="intro"]', state='detached')
+        pg.goto('http://localhost:8765/')
+        # first-launch presentation opens before the language screen; the corner cross closes it for good
+        pg.wait_for_selector('[data-testid="intro"]'); pg.click('.ix-x'); pg.wait_for_selector('[data-testid="intro"]', state='detached')
+        act('lang','ru')
         act('goalDone'); act('test')
         for _ in range(12): act('skip')
         act('listenSkip')

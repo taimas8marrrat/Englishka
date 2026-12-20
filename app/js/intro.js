@@ -4,7 +4,7 @@ window.Intro = (() => {
   const SEEN = 'englishka-intro';
   /* key: [en, ru, kk] */
   const T = {
-    skip: ['Skip', 'Пропустить', 'Өткізу'], next: ['Next', 'Дальше', 'Әрі қарай'], start: ['Start', 'Начать', 'Бастау'], again: ['Watch again', 'Смотреть снова', 'Қайта көру'],
+    close: ['Close', 'Закрыть', 'Жабу'], next: ['Next', 'Дальше', 'Әрі қарай'], start: ['Start', 'Начать', 'Бастау'], again: ['Watch again', 'Смотреть снова', 'Қайта көру'],
     s0a: ['Not a word game.', 'Не игра в слова.', 'Сөз ойыны емес.'],
     s0b: ['A path to IELTS 7+.', 'Путь к IELTS 7+.', 'IELTS 7+ жолы.'],
     s1t: ['What you get here', 'Что ты получаешь', 'Мұнда не аласың'],
@@ -85,7 +85,6 @@ window.Intro = (() => {
     el.className = 'intro s' + i + (reduced() ? ' still' : '');
     el.querySelectorAll('.ix-scene').forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
     el.querySelectorAll('.ix-bars i').forEach((b, k) => { b.className = k < i ? 'done' : k === i ? 'now' : ''; b.style.setProperty('--t', (DUR[k] || 0) + 'ms'); });
-    el.querySelector('[data-intro="skip"]').hidden = i === 6;
     if (i === 3) count(el.querySelector('[data-count]'));
     if (i < 6) timer = setTimeout(() => show(i + 1), DUR[i]);
     else setTimeout(() => { const b = el && el.querySelector('[data-intro="close"]'); if (b) b.focus({ preventScroll: true }); }, 50);
@@ -117,18 +116,19 @@ window.Intro = (() => {
     el = document.createElement('div');
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Englishka'); el.dataset.testid = 'intro';
     el.innerHTML = `${geo}<div class="ix-top"><div class="ix-bars">${DUR.map(() => '<i></i>').join('')}</div>
-      <button type="button" class="ix-skip" data-intro="skip">${t('skip')}</button></div>
+      <button type="button" class="ix-x" data-intro="close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
       <div class="ix-stage">${scenes().map(s => `<section class="ix-scene">${s}</section>`).join('')}</div>
       <div class="ix-tap" aria-hidden="true"><span data-intro="prev"></span><span data-intro="next"></span></div>`;
     el.addEventListener('click', e => {
       const a = e.target.closest('[data-intro]'); if (!a) return;
       const k = a.dataset.intro;
-      if (k === 'skip') show(6); else if (k === 'close') close(); else if (k === 'again') show(0);
+      if (k === 'close') close(); else if (k === 'again') show(0);
       else if (k === 'next' && i < 6) show(i + 1); else if (k === 'prev') show(i - 1);
     });
     document.addEventListener('keydown', key);
     document.body.append(el);
     show(0);
   }
-  return { open, seen, close };
+  const reset = () => { try { localStorage.removeItem(SEEN); } catch (e) {} };
+  return { open, seen, close, reset };
 })();

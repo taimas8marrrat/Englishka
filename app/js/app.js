@@ -154,7 +154,8 @@
     $app.insertAdjacentHTML('afterbegin', navigator.onLine ? '' : `<p class="offline" role="status">${t('offlineNow')}</p>`);
     if (!onboarding && view.name === 'lab') showRecordings();
     if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
-    if (S.ui && window.Intro && !Intro.seen()) Intro.open(lang(), petSvg);
+    // the tour opens before anything else on first launch and after a reset; before a language is chosen it follows the browser
+    if (window.Intro && !Intro.seen()) Intro.open(S.ui ? lang() : (/^(kk|en)/.exec(navigator.language || '') || ['ru'])[0], petSvg);
     const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
     $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
       const skill = n !== 'today';
@@ -1354,7 +1355,7 @@
       link.download = `englishka-${today()}.json`; link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     },
-    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); go('today'); } }
+    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); go('today'); } }
   };
   function listen(target) {
     const box = document.getElementById('heard');
@@ -1478,7 +1479,8 @@
   if ('serviceWorker' in navigator) {
     const hadOld = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
-    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadOld) { updateReady = true; if (DB.test && view.name !== 'quiz') render(); } });
+    // a new version that arrives in the first seconds is applied at once, before the person starts doing anything
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadOld && performance.now() < 8000 && view.name !== 'quiz') return location.reload(); if (hadOld) { updateReady = true; if (DB.test && view.name !== 'quiz') render(); } });
     navigator.serviceWorker.ready.then(() => caches.keys()).then(ks => { version = (ks.find(k => k.startsWith('englishka-')) || '').slice(10); }).catch(() => {});
   }
 })();
