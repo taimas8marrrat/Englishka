@@ -9,6 +9,8 @@ try:
         pg.on('pageerror', lambda e: errors.append(str(e))); pg.on('console', lambda m: m.type=='error' and errors.append(m.text))
         pg.on('dialog', lambda d: d.accept())
         act = lambda a, arg=None: pg.locator(f'[data-action="{a}"]' + (f'[data-arg="{arg}"]' if arg is not None else '')).first.click()
+        # Irbis tips stay off in the long flow so they never cover a button; they get their own check at the end
+        ctx.add_init_script("localStorage.getItem('englishka-helper') || localStorage.setItem('englishka-helper', JSON.stringify({off: true, seen: {}}))")
         ctx.add_init_script("""window.webkitSpeechRecognition = window.SpeechRecognition = class {
             start(){ setTimeout(()=>{ this.onstart(); const t=(document.getElementById('target')||{}).textContent||'hello';
               const r=[{transcript:t}]; r.isFinal=true; this.onresult({resultIndex:0,results:[r]}); this.onend(); },50) }
@@ -217,6 +219,18 @@ try:
         for n in ('today','library','more','skills','teacher','share','core','tests','res','cards','writing','talk','challenges','awards'):
             home(n)
             ws = pg.evaluate("document.documentElement.scrollWidth"); assert ws<=320, (n, ws)
+        # Irbis helper: first visit to the plan shows a tip, "Show me" lights the button, the cross hides it, Settings can switch tips off
+        srv2 = subprocess.Popen([sys.executable, '-m', 'http.server', '8771', '-d', sys.argv[1]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+        c2 = b.new_context(viewport={'width':360,'height':740}); c2.add_init_script("localStorage.setItem('englishka-intro','1')"); h = c2.new_page()
+        h.on('pageerror', lambda e: errors.append(str(e)))
+        ha = lambda a, arg=None: h.locator(f'[data-action="{a}"]' + (f'[data-arg="{arg}"]' if arg is not None else '')).first.click()
+        h.goto('http://localhost:8771/'); ha('lang','ru'); ha('goalDone'); ha('zero')
+        if h.locator('[data-action="diagDone"]').count(): ha('diagDone')
+        ha('begin'); h.wait_for_selector('[data-testid="helper"]'); assert 'Повторить' in h.inner_text('.hp-bubble') or 'шаг' in h.inner_text('.hp-bubble')
+        h.click('[data-hp="show"]'); h.wait_for_selector('.hp-ring'); h.mouse.click(5, 300); h.wait_for_selector('.hp-ring', state='detached')
+        ha('nav','library'); h.wait_for_selector('[data-testid="helper"]'); h.click('.hp-x'); h.wait_for_selector('[data-testid="helper"]', state='detached')
+        ha('nav','today'); ha('nav','settings'); ha('helperOff'); assert h.evaluate("JSON.parse(localStorage['englishka-helper']).off")
+        c2.close(); srv2.terminate()
         b.close()
 finally: srv.terminate()
 print('errors:', errors); print('E2E OK' if not errors else 'E2E FAIL')

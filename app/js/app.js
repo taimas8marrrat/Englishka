@@ -156,11 +156,43 @@
     if ((!onboarding && ['share', 'day'].includes(view.name)) || view.name === 'result') showCard();
     // the tour opens before anything else on first launch and after a reset; before a language is chosen it follows the browser
     if (window.Intro && !Intro.seen()) Intro.open(S.ui ? lang() : (/^(kk|en)/.exec(navigator.language || '') || ['ru'])[0], petSvg);
+    if (moved && window.Helper) { Helper.screen(); helperFirst(); }
     const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
     $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
       const skill = n !== 'today';
       return `<button type="button" data-action="${skill ? 'skill' : 'nav'}" data-arg="${n}" data-testid="nav-${n}" ${cur === n ? 'aria-current="page"' : ''}>${skill ? ICONS[n] : ICONS.today}<span>${skill ? t('it_' + n) : t('navPlan')}</span></button>`;
     }).join('');
+  }
+
+  /* ---------- Irbis the helper: what to say on this screen ---------- */
+  const helperPet = () => petSvg(petStage(), 'happy');
+  function helperTip() {
+    if (!S.ui) return null;
+    const tip = (key, sel, o) => ({ key: key + ':' + view.name, text: o ? fill(key, o) : t(key), sel });
+    if (view.name === 'quiz' && run) {
+      // never during the level test, the listening test or a mock exam part
+      if (['placement', 'listening'].includes(run.kind) || flow?.kind === 'mock' || run.i >= run.items.length) return null;
+      return run.answered ? tip('hp_next', '[data-action="advance"]') : tip('hp_think');
+    }
+    if (!S.start) {
+      if (['quiz', 'result', 'listenIntro', 'skill', 'goal'].includes(view.name)) return null;
+      if (!S.goal.set) return tip('hp_goal', '[data-action="goalDone"]');
+      if (!S.known) return tip('hp_test', '[data-action="test"]');
+      if (!S.diagDone) return tip('hp_diag', '[data-action="diagGo"]');
+      return tip('hp_begin', '[data-action="begin"]');
+    }
+    if (view.name === 'today') {
+      const d = dayRec(), step = daySteps().find(x => !d.done[x.id]);
+      return step ? tip('hp_today', '[data-action="planGo"]', { step: stepName(step.id) }) : tip('hp_todayDone', '[data-action="nav"][data-arg="mock"]');
+    }
+    const sels = { skill: '#app .btn.primary', lesson: '[data-action="quizLesson"]', library: '.focusShelf', mock: '#app .btn.primary', words: '', settings: '' };
+    return view.name in sels ? tip('hp_' + view.name, sels[view.name] || undefined) : null;
+  }
+  // the first visit to a main screen gets one tip, once ever
+  function helperFirst() {
+    if (!S.start || !window.Helper || !['today', 'library', 'words', 'mock', 'skill'].includes(view.name)) return;
+    const name = view.name;
+    setTimeout(() => { if (view.name === name && !document.querySelector('.helper')) Helper.show({ ...helperTip(), key: 'first:' + name, once: true }, helperPet()); }, 1200);
   }
 
   const STARTER = [
@@ -253,6 +285,8 @@
     if (it.no && ['placement', 'listening'].includes(run.kind)) (run.marks ||= {})[it.no] = value === null ? '-' : ok ? 1 : 0;
     if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson, why: it.why });
     if (ok) { run.ok++; if (it.level) run.scores[it.level] = (run.scores[it.level] || 0) + 1; }
+    run.wrong = ok ? 0 : (run.wrong || 0) + 1;
+    if (run.wrong === 3 && !['placement', 'listening'].includes(run.kind) && flow?.kind !== 'mock' && window.Helper) setTimeout(() => Helper.show({ key: 'wrong3', text: t('hp_wrong3') }, helperPet()), 700);
     C.record(S, it.skill, it.topic, ok); if (ok && !['placement', 'listening'].includes(run.kind)) gain(2); save();
     if (it.ref) {
       const key = it.ref.join('#');
@@ -1162,7 +1196,7 @@
         ${!high() ? card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>`) : ''}
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
-        ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p>${btn('intro', t('introOpen'))}`)}
+        ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
         <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
@@ -1179,6 +1213,7 @@
   const actions = {
     nav: a => go(a),
     intro: () => window.Intro && Intro.open(lang(), petSvg),
+    helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
     lang: a => { S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
     test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] })), { t0: Date.now() }),
@@ -1355,7 +1390,7 @@
       link.download = `englishka-${today()}.json`; link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     },
-    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); go('today'); } }
+    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); window.Helper && Helper.reset(); go('today'); } }
   };
   function listen(target) {
     const box = document.getElementById('heard');
@@ -1476,6 +1511,7 @@
     .then(() => { Speech.setClips(Array.isArray(DB.audio) ? DB.audio : []); if (!Array.isArray(DB.guide)) DB.guide = []; if (!Array.isArray(DB.ielts_sets)) DB.ielts_sets = []; if (!DB.ielts || !DB.ielts.sp1) DB.ielts = null; if (!DB.criteria || Array.isArray(DB.criteria)) DB.criteria = {}; })
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
+  if (window.Helper) Helper.init(() => { const tip = helperTip(); return tip && { tip, pet: helperPet() }; }, () => ({ show: t('hp_show'), ok: t('hp_ok'), close: t('introClose') }));
   if ('serviceWorker' in navigator) {
     const hadOld = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});

@@ -131,3 +131,20 @@
 .intro.still *, .intro.still *::before, .intro.still *::after { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
 .intro.still .ix-wave i { animation: none; transform: scaleY(var(--a)); }
 .intro.still .ix-pet .st1, .intro.still .ix-pet .st2, .intro.still .ix-pet .st3 { display: none; }
+
+/* Irbis the helper (js/helper.js): peeks out from the bottom right over the app */
+.helper { position: fixed; right: calc(10px + env(safe-area-inset-right)); left: calc(10px + env(safe-area-inset-left)); z-index: 40; display: flex; align-items: flex-end; justify-content: flex-end; gap: 4px; pointer-events: none; animation: hp-in .5s cubic-bezier(.3, 1.4, .5, 1); }
+.helper.out { opacity: 0; transform: translateY(16px); transition: opacity .22s, transform .22s; }
+@keyframes hp-in { from { opacity: 0; transform: translateY(40px); } }
+.hp-bubble { position: relative; pointer-events: auto; max-width: min(300px, 100%); min-width: 0; padding: 12px 14px 12px; background: var(--surface, #fff); color: var(--text, #1d1830); border: 1.5px solid var(--accent, #6a3de8); border-radius: 18px 18px 4px 18px; box-shadow: 0 12px 32px rgba(40, 20, 110, .22); }
+.hp-bubble p { margin: 0 22px 10px 0; font-size: .95rem; line-height: 1.4; }
+.hp-btns { display: flex; flex-wrap: wrap; gap: 8px; } .hp-btns .btn { min-height: 38px; }
+.hp-x { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--muted, #5f5878); cursor: pointer; }
+.hp-x:hover { background: var(--accent-soft, #efe9ff); }
+.hp-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.hp-pet { flex: none; width: 104px; margin: 0 -10px -6px -14px; pointer-events: none; animation: hp-peek 2.6s ease-in-out infinite; }
+.hp-pet .pet-svg { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 10px rgba(40, 20, 110, .25)); }
+@keyframes hp-peek { 50% { transform: translateY(-4px) rotate(-2deg); } }
+.hp-ring { position: fixed; z-index: 39; border-radius: 18px; pointer-events: none; box-shadow: 0 0 0 4px #ffcf6b, 0 0 0 9999px rgba(20, 10, 50, .5); animation: hp-ring 1.2s ease-in-out infinite; }
+@keyframes hp-ring { 50% { box-shadow: 0 0 0 9px rgba(255, 207, 107, .55), 0 0 0 9999px rgba(20, 10, 50, .5); } }
+@media (prefers-reduced-motion: reduce) { .helper, .hp-pet, .hp-ring { animation: none; } }
