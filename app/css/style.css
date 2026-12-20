@@ -255,4 +255,3 @@ fieldset.errs { border: 0; padding: 0; margin: var(--s3) 0; } fieldset.errs lege
 
 .plabel { display: inline-block; min-width: 1.4em; color: var(--accent, inherit); }
 .question .gap { border-bottom: 2px solid currentColor; letter-spacing: .1em; }
-.logo { display: block; width: 96px; height: 96px; margin: var(--s4) auto 0; border-radius: 22px; box-shadow: 0 6px 18px rgba(74, 36, 184, .25); }

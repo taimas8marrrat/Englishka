@@ -12,10 +12,11 @@
     <g id="uk"><g clip-path="url(#uks)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></g>
   </defs>
   <rect width="512" height="512" fill="url(#bg)"/>
-  <g transform="translate(0 26)">
-  <!-- bookmark: a flag tab in true 2:1 proportion rising from the pages -->
-  <g transform="translate(236 26)">
-    <rect x="3" y="4" width="132" height="66" rx="3" fill="#2b1206" opacity=".35"/>
+  <g transform="translate(0 -36)">
+  <!-- bookmark: a UK flag in true 2:1 proportion hanging down from under the book -->
+  <path d="M281 400h22v42h-22z" fill="#8e1022"/><path d="M285 400v42" stroke="#c8102e" stroke-width="3" opacity=".7"/>
+  <g transform="translate(226 440)">
+    <rect x="3" y="4" width="132" height="66" rx="3" fill="#2b1206" opacity=".3"/>
     <use href="#uk" transform="scale(2.2)"/>
     <rect width="132" height="66" rx="2" fill="none" stroke="#ffffff55" stroke-width="2"/>
   </g>
