@@ -192,7 +192,8 @@
     if (window.Intro && !Intro.seen()) Intro.open(S.ui ? lang() : (/^(kk|en)/.exec(navigator.language || '') || ['ru'])[0], petSvg);
     if (moved && window.Helper) { Helper.screen(); helperFirst(); }
     if (view.name === 'settings') audioShow();
-    const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
+    // every screen keeps one tab lit, so the user always knows where they are: skill screens light their skill, the rest belong to the Plan
+    const cur = view.name === 'skill' ? view.skill : 'today';
     $nav.innerHTML = ['today', ...C.IELTS_SKILLS].map(n => {
       const skill = n !== 'today';
       return `<button type="button" data-action="${skill ? 'skill' : 'nav'}" data-arg="${n}" data-testid="nav-${n}" ${cur === n ? 'aria-current="page"' : ''}>${skill ? ICONS[n] : ICONS.today}<span>${skill ? t('it_' + n) : t('navPlan')}</span></button>`;
@@ -264,7 +265,7 @@
     const log = k => S.bandLog.filter(x => x.skill === k && x.src === 'diag').slice(-1)[0];
     const row = (k, action) => `<div class="mockrow"><span>${t('it_' + k)}</span><b>${log(k) ? log(k).band : '—'}</b>${btn(action, log(k) && (k === 'reading') ? t('diagMore') : t('diagTake'), k, 'small' + (log(k) ? ' ghost' : ' primary'))}</div>`;
     return `<h1>${t('diagTitle')}</h1><p class="lead">${t('diagLead')}</p>
-      ${card(`<div class="mockrow"><span>${t('diagGrammar')}</span><b>${S.known === 'zero' ? '&lt;A1' : S.known}</b><span></span></div>${row('reading', 'diagGo')}${row('writing', 'diagGo')}${row('speaking', 'diagGo')}`)}
+      ${card(`<div class="mockrow"><span>${t('diagGrammar')}</span><b>${S.known === 'zero' ? 'Pre-A1' : S.known}</b><span></span></div>${row('reading', 'diagGo')}${row('writing', 'diagGo')}${row('speaking', 'diagGo')}`)}
       ${btn('diagDone', t('buildPlan'), '', 'primary huge')}`;
   }
   const minutesLabel = m => (m < 90 ? `${m}\u00a0${t('min')}` : `${m / 60}\u00a0${t('hour')}`);
@@ -439,7 +440,7 @@
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
     return `<p class="muted">${run.i + 1} / ${run.items.length}</p><progress max="${run.items.length}" value="${run.i}"></progress>
-      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ' ' + esc(it.a)}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
+      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
       ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
   }
 
@@ -500,7 +501,7 @@
   function legacyWord(w) {
     const c = S.srs[w.id], produce = c && c.box >= 2, meaning = meaningOf(w);
     if (produce) return card(`<p class="question">${esc(meaning)}</p><p>${t('typeWord')}</p>
-      ${view.shown ? `<p class="feedback ${view.ok ? 'good' : 'bad'}">${view.ok ? t('correct') : t('wrong') + ' ' + esc(w.w)}</p>${sayBtns(w.w)}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary')}`
+      ${view.shown ? `<p class="feedback ${view.ok ? 'good' : 'bad'}">${view.ok ? t('correct') : t('wrong') + ` <b class="ans">${esc(w.w)}</b>`}</p>${sayBtns(w.w)}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary')}`
         : `<form data-form="word"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn primary">${t('check')}</button></form>`}`, 'wstage');
     return card(`<p class="wword">${esc(w.w)}</p>${sayBtns(w.w)}
       ${view.shown ? `<p class="big">${esc(meaning)}</p>${w.ex ? `<p>${esc(w.ex)}</p>${sayBtns(w.ex)}` : ''}<div class="row">${btn('grade', t('forgot'), 0, 'bad')}${btn('grade', t('knew'), 1, 'good')}</div>`
@@ -614,6 +615,13 @@
   const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('resources'), 'res')}</div>`;
   const meter = (name, pct) => `<div class="meter"><span>${name}</span><b>${pct === null ? '—' : pct + '%'}</b><progress max="100" value="${pct || 0}"></progress></div>`;
 
+  // a zero streak reads as a loss; an invitation reads as a start
+  const streakText = () => { const n = C.streak(S.days, today()); return n ? `${n} ${t('streak')}` : t('streak0'); };
+  // three rows are read at a glance; the rest wait behind one tap instead of a long wall of buttons
+  const weakRows = pr => {
+    const row = ([a, b]) => { const m = /^(.*) \((.+)\)$/.exec(a); return `<div class="mockrow"><span>${m ? m[1] : a}</span><b>${m ? m[2] : ''}</b>${b}</div>`; };
+    return pr.slice(0, 3).map(row).join('') + (pr.length > 3 ? `<details class="more"><summary>${t('moreTopics')} (${pr.length - 3})</summary>${pr.slice(3).map(row).join('')}</details>` : '');
+  };
   function problems() {
     const out = [];
     S.weak.map(unlockedLesson).filter(Boolean).forEach(L => out.push([`${esc(tx(L.title))} (${t('fromTest')})`, btn('lesson', t('open'), L.id, 'small')]));
@@ -636,7 +644,7 @@
   const dayTask = () => EXTRAS.tasks[(dayNumber() - 1) % EXTRAS.tasks.length];
   const playerBar = () => {
     const r = C.rank(S.xp), from = C.rankStart(r), to = C.rankStart(r + 1);
-    return `<div class="meter player"><span>${t('rank')} ${r} · ${S.xp} XP</span><b>${C.streak(S.days, today())} ${t('streak')}</b><progress max="${to - from}" value="${S.xp - from}"></progress></div>`;
+    return `<div class="meter player"><span>${t('rank')} ${r} · ${S.xp} XP</span><b>${streakText()}</b><progress max="${to - from}" value="${S.xp - from}"></progress></div>`;
   };
   function cheer() {
     const active = Object.keys(S.days).filter(d => Object.values(S.days[d].done || {}).some(Boolean)).sort();
@@ -704,7 +712,7 @@
   const CRITERIA = ['speaking', 'pronunciation', 'grammar', 'writing'];
   const lastReview = () => S.reviews[0];
   const APP_LINK = 'taimas8marrrat.github.io/Englishka';
-  const lvName = l => (l === 'zero' ? '<A1' : l);
+  const lvName = l => (l === 'zero' ? 'Pre-A1' : l);
   // the story picture of growth over a period: '7', '30' or 'all' (since the start)
   function storyData(per, kicker) {
     const to = today(), all = per === 'all', from = all ? (S.start || to) : C.addDays(to, -(Number(per) - 1));
@@ -926,7 +934,7 @@
       const pr = problems();
       return `${back()}<h1>${t('more')}</h1>${playerBar()}
         ${card(`<h3>${t('todayTask')}</h3><p>${esc(tx(taskText(dayTask())))}</p>${S.tasks[dayTask()[0]] === today() ? '<p class="check">✓</p>' : btn('taskDone', t('markDone'), dayTask()[0], 'primary')}`)}
-        ${pr.length ? card(`<h3>${t('weak')}</h3><p>${pr[0][0]}</p>${pr[0][1]}`, 'warn') : ''}
+        ${pr.length ? card(`<h3>${t('weak')}</h3>${weakRows(pr.slice(0, 1))}`, 'warm') : ''}
         <div class="hub">${btn('nav', t('course'), 'course')}${btn('nav', t('tests'), 'tests')}</div>
         ${S.mistakes.length ? btn('mistakes', `${t('mistakes')} (${S.mistakes.length})`) : ''}`;
     },
@@ -959,7 +967,7 @@
     share() {
       const per = view.per || 'all';
       return `${back()}<h1>${t('shareTitle')}</h1>${hint(t('shareHint'))}
-        <div class="chips">${['7', '30', 'all'].map(p => btn('per', p === 'all' ? t('stFromStart') : t('st' + p), p, p === per ? 'primary small' : 'small')).join('')}</div>
+        <div class="chips fluid">${['7', '30', 'all'].map(p => btn('per', t(p === 'all' ? 'prAll' : 'pr' + p), p, p === per ? 'primary small' : 'small')).join('')}</div>
         ${shareRow()}<div id="cardBox"></div>`;
     },
     skills() {
@@ -1226,9 +1234,9 @@
         ${card(`<h2>${t('current')}</h2>${C.SKILLS.map(k => meter(t('sk_' + k), C.accuracy(S.skill[k]))).join('')}
           ${hint(t('currentNote'))}<p>${t('learned')}: ${learned} · ${t('week')}: ${C.lastDays(S.days, today())}/7</p>`)}
         ${S.lastTest ? btn('reviewTest', t('reviewLast')) : ''}
-        ${card(`<h2>${t('weak')}</h2>${pr.length ? `<ul class="weaklist">${pr.map(([a, b]) => `<li>${a} ${b}</li>`).join('')}</ul>` : `<p>${t('noWeak')}</p>`}`)}
+        ${card(`<h2>${t('weak')}</h2>${pr.length ? weakRows(pr) : `<p>${t('noWeak')}</p>`}`, pr.length ? 'warm' : '')}
         ${card(`<h2>${t('stats')}</h2><p>${t('lessonsDone')}: ${passed}/${DB.lessons.length}</p><p>${t('words')}: ${Object.keys(S.srs).filter(k => !k.startsWith('f:')).length}/${allWords().length}</p>
-          <p>${C.streak(S.days, today())} ${t('streak')}</p><p>${t('forecast')}: <b>${f.level}</b></p>${hint(t('forecastNote'))}`)}`;
+          <p>${streakText()}</p><p>${t('forecast')}: <b>${f.level}</b></p>${hint(t('forecastNote'))}`)}`;
     },
     settings() {
       return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('settings')}</h1>
