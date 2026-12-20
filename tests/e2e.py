@@ -47,7 +47,7 @@ try:
                 pg.fill('input[name=v]', 'wrong'); pg.locator('form .btn').click()
             act('advance')
         assert '82%' in pg.inner_text('h1'), pg.inner_text('h1')
-        act('nav','today'); assert pg.locator('.is-done').count()==1
+        act('nav','today'); assert pg.locator('.is-done').count()==1 and pg.locator('#app [data-action="nav"][data-arg="share"]').count()==1
         home('words')
         if pg.locator('[data-action="wpick"]').count(): act('wpick','0')
         else: pg.fill('.wstage input[name=v]','x'); pg.locator('.wstage form .btn').click()
@@ -74,6 +74,7 @@ try:
         home('skills'); txt = pg.inner_text('#app'); assert '8 / 10' in txt and '5.5–6.5' in txt
         # progress card as a picture
         home('share'); pg.wait_for_selector('img.progressCard')
+        act('per','7'); assert pg.locator('[data-action="per"][data-arg="7"].primary').count()==1; pg.wait_for_selector('img.progressCard')
         with pg.expect_download() as dl: act('saveCard')
         dl.value.save_as('/tmp/progress.png')
         # saves made before this version are kept
@@ -133,6 +134,7 @@ try:
         pg.evaluate("Object.defineProperty(navigator,'share',{value:undefined,configurable:true}); navigator.clipboard.writeText=t=>{window._clip=t;return Promise.resolve()}")
         pg.fill('form[data-form=tester] input[name=name]','Dana'); pg.select_option('form[data-form=tester] select[name=level]','B1'); pg.locator('form[data-form=tester] .btn').click()
         pg.wait_for_function("window._clip"); clip = pg.evaluate("window._clip")
+        assert pg.locator('#cardBox img.progressCard').count()==1
         assert 'Tester: Dana · own level: B1' in clip and 'A1 ------------' in clip and 'Listening: skipped' in clip, clip
         assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).tester.name")=='Dana'
         course(); pg.screenshot(path='/tmp/course.png')

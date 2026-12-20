@@ -179,3 +179,9 @@ test('IELTS sets: headings and completion items are well formed', () => {
   }
   for (const lv of ['A2', 'B1', 'B2', 'C1']) for (const k of 'RL') assert.ok(sets.filter(x => x.level === lv && x.kind === k).length >= 7, lv + k);
 });
+
+test('period stats for the share picture', () => {
+  const days = { '2026-12-01': { newWords: 5, newLife: 2, xp: 30, done: { review: true } }, '2026-12-10': { newWords: 8, xp: 10, done: {} }, '2026-11-20': { newWords: 50, done: { a: true } } };
+  const hist = [{ type: 'lesson', id: 'A1-be', pct: 90, date: '2026-12-02' }, { type: 'lesson', id: 'A1-be', pct: 100, date: '2026-12-03' }, { type: 'lesson', id: 'A1-can', pct: 50, date: '2026-12-03' }];
+  assert.deepStrictEqual(C.periodStats(days, hist, '2026-12-01', '2026-12-31'), { words: 15, active: 1, xp: 40, lessons: 1 });
+});

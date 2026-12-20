@@ -1,4 +1,4 @@
-const VERSION = '8286c79c96';
+const VERSION = '805c763441';
 const CACHE = 'englishka-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/intro.css', 'js/core.js', 'js/i18n.js', 'js/speech.js', 'js/extras.js', 'js/packs.js', 'js/store.js', 'js/card.js', 'js/intro.js', 'js/app.js',
   'data/lessons.json', 'data/words.json', 'data/dialogs.json', 'data/texts.json', 'data/test.json', 'data/listen.json', 'data/simple.json', 'data/why.json', 'data/guide.json', 'data/ielts.json', 'data/ielts_sets.json', 'data/audio.json', 'data/criteria.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];

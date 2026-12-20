@@ -153,7 +153,7 @@
     if (flow?.kind === 'mock' && S.mock?.clock && ['skill', 'iset', 'quiz'].includes(view.name)) { $app.insertAdjacentHTML('afterbegin', '<p class="mockclock" id="mockClock" role="timer"></p>'); tickClock(); }
     $app.insertAdjacentHTML('afterbegin', navigator.onLine ? '' : `<p class="offline" role="status">${t('offlineNow')}</p>`);
     if (!onboarding && view.name === 'lab') showRecordings();
-    if (!onboarding && ['share', 'day'].includes(view.name)) showCard();
+    if ((!onboarding && ['share', 'day'].includes(view.name)) || view.name === 'result') showCard();
     // the tour opens before anything else on first launch and after a reset; before a language is chosen it follows the browser
     if (window.Intro && !Intro.seen()) Intro.open(S.ui ? lang() : (/^(kk|en)/.exec(navigator.language || '') || ['ru'])[0], petSvg);
     const cur = view.name === 'skill' ? view.skill : ['today', 'day', 'mock', 'goal'].includes(view.name) ? 'today' : '';
@@ -633,40 +633,33 @@
   const wordTr = w => { const x = DB.words.find(y => y.w === w); return x ? (x.ru ? trText([x.ru, x.kk]) : x.def) : ''; };
   const CRITERIA = ['speaking', 'pronunciation', 'grammar', 'writing'];
   const lastReview = () => S.reviews[0];
-  function cardData() {
-    const st = myStats(), r = C.rank(S.xp), lv = S.known, t10 = lastReview();
-    const und = S.recog.length ? Math.round(10 * S.recog.reduce((a, b) => a + b, 0) / S.recog.length) : null;
-    const best = Math.max(0, ...S.writings.map(w => w.text.length));
-    const rows = [];
-    if (S.talkBest) rows.push([t('m_talk'), `${S.talkBest} ${t('sec')}`]);
-    if (best) rows.push([t('m_essay'), `${best} ${t('chars')}`]);
-    if (und !== null) rows.push([t('m_phone'), `${und} / 10`]);
-    rows.push([`${t('m_ielts')} (${t('estimated')})`, C.reference('ielts', lv)]);
-    if (t10) rows.push([`${t('teacher')} (${t10.date})`, `${(CRITERIA.reduce((a, k) => a + t10[k], 0) / 4).toFixed(1)} / 10`]);
-    return {
-      title: t('shareTitle'), sub: `${t('level')}: ${S.level} · ${t('rank')} ${r} · ${today()}`,
-      stats: [[t('xpLabel'), String(S.xp)], [t('streakDays'), String(st.streak)], [t('lessonsDone'), String(st.lessons)], [t('m_words'), String(st.words)]],
-      rowsTitle: t('results'), rows, barsTitle: t('lifeTitle'), bars: PACKS.map(p => [tx(p), packPct(p)]),
-      badgesTitle: t('badgesOnly'), badges: C.badges(st).filter(b => b.got).map(b => t('b_' + b.id)), note: t('disclaimer')
-    };
+  const APP_LINK = 'taimas8marrrat.github.io/Englishka';
+  const lvName = l => (l === 'zero' ? '<A1' : l);
+  // the story picture of growth over a period: '7', '30' or 'all' (since the start)
+  function storyData(per, kicker) {
+    const to = today(), all = per === 'all', from = all ? (S.start || to) : C.addDays(to, -(Number(per) - 1));
+    const p = C.periodStats(S.days, S.history, from, to), st = myStats(), info = bandInfo();
+    const guess = C.IELTS_SKILLS.some(k => info[k].guess);
+    return { kicker: kicker || t('stKicker'), period: all ? t('stAll').replace('{n}', dayNumber()) : t('st' + per),
+      hero: `+${all ? st.words : p.words}`, heroLabel: t('stWords'),
+      tiles: [[`+${all ? st.lessons : p.lessons}`, t('stLessons')], [String(all ? activeDays().length : p.active), t('stDays')], [String(st.streak), t('streakDays')], [`+${all ? S.xp : p.xp}`, 'XP']],
+      level: [t('courseLevel'), S.from && S.from !== S.level ? `${S.from} → ${S.level}` : S.level], band: C.IELTS_SKILLS.every(k => info[k].guess) ? [t('stGoal'), String(S.goal.target)] : [t('stBand'), `${guess ? '~' : ''}${C.overall(info)}`],
+      footer: t('stFooter'), link: APP_LINK, note: t('stNote'), pet: petSvg(petStage(), 'happy') };
   }
-  function dayData() {
-    const d = dayRec(), lv = S.known, i = C.LEVELS.indexOf(lv), next = C.LEVELS[i + 1];
-    const can = l => { const c = EXTRAS.cando[l]; return { who: tx({ en: c[0], ru: c[1], kk: c[2] }), what: tx({ en: c[3], ru: c[4], kk: c[5] }) }; };
-    const sections = [];
-    if (i >= 0) sections.push([`${t('confirmed')} ${lv}: ${can(lv).who}`, `${t('usually')} ${can(lv).what}`]);
-    if (next) sections.push([`${t('aimAt')} ${next}: ${can(next).who}`, can(next).what]);
-    return {
-      title: `${t('day')} ${dayNumber()} — ${t('dayDone')}`, sub: `${t('courseLevel')}: ${S.level} · ${today()}`,
-      stats: [[t('streakDays'), String(C.streak(S.days, today()))], [t('xpToday'), `+${d.xp || 0}`], [t('stepsDone'), `${daySteps().length} / ${daySteps().length}`], [t('wordsToday'), String(d.graded || 0)]],
-      quote: say('done'), sections, rows: [], bars: [], badges: [], note: t('candoNote')
-    };
+  // the placement result as a picture to post
+  function resultStory(r) {
+    const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
+    return { kicker: t('rsKicker'), period: r.d || today(), hero: lvName(r.known), heroLabel: t('rsConfirmed'),
+      tiles: [[r.study, t('rsCourse')], [r.listening ? lvName(r.heard) : '—', t('rsListen')], [String(sum(r.scores) + sum(r.listening?.scores)), t('rsRight')], [r.min ? `${r.min} ${t('min')}` : '—', t('rsTime')]],
+      level: [t('rsIelts'), C.reference('ielts', r.known)], band: ['', ''],
+      footer: t('rsFooter'), link: APP_LINK, note: t('rsNote'), pet: petSvg(3, 'happy') };
   }
+  const shareRow = () => `<div class="row wrap">${navigator.share ? btn('shareCard', t('shareBtn'), '', 'primary') : ''}${btn('saveCard', t('savePhoto'), '', navigator.share ? '' : 'primary')}</div>`;
   let cardBlob = null;
   async function showCard() {
     const canvas = document.createElement('canvas');
     cardBlob = null;
-    cardBlob = await ProgressCard.draw(canvas, view.name === 'day' ? dayData() : cardData());
+    cardBlob = await ProgressCard.story(canvas, view.name === 'result' ? resultStory(view) : view.name === 'day' ? storyData('all', `${t('day')} ${dayNumber()}: ${t('dayDone')}`) : storyData(view.per || 'all'));
     const box = document.getElementById('cardBox');
     if (!box || !cardBlob) return;
     const url = URL.createObjectURL(cardBlob); audioUrls.push(url);
@@ -810,6 +803,7 @@
           const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 8;
           return `<div class="meter ${!reached ? 'off' : (n || 0) >= 8 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
         ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 6`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
+        ${card(`<h3>${t('rsShare')}</h3>${shareRow()}<div id="cardBox"></div>`)}
         ${sendBlock()}
         ${weakBlock(view.missed)}
         ${!S.start ? btn('toPlan', t('next'), '', 'primary huge')
@@ -885,7 +879,10 @@
           ${r.note ? `<p class="note">${esc(r.note)}</p>` : ''}${btn('delReview', t('del'), r.id, 'small ghost')}`)).join('')}`;
     },
     share() {
-      return `${back()}<h1>${t('shareTitle')}</h1>${hint(t('shareHint'))}<div class="row wrap">${btn('saveCard', t('savePhoto'), '', 'primary')}${navigator.share ? btn('shareCard', t('shareBtn')) : ''}</div><div id="cardBox"></div>`;
+      const per = view.per || 'all';
+      return `${back()}<h1>${t('shareTitle')}</h1>${hint(t('shareHint'))}
+        <div class="chips">${['7', '30', 'all'].map(p => btn('per', p === 'all' ? t('stFromStart') : t('st' + p), p, p === per ? 'primary small' : 'small')).join('')}</div>
+        ${shareRow()}<div id="cardBox"></div>`;
     },
     skills() {
       const lv = S.known, sim = view.sim || S.minutes, months = view.months || 1;
@@ -1050,6 +1047,8 @@
           ${step ? `${btn('planGo', `${at === 0 ? t('startSession') : t('continueS')}: ${stepName(step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
             : `<p class="feedback good">${t('allDone')}</p>${btn('nav', t('openDayCard'), 'day', 'primary')}`}${hint(t('planNote'))}`, 'focus')}
         ${card(`<h3>${t('mockTitle')}</h3>${last ? `<p>${t('mockLast')}: <b>${last.overall}</b> · ${last.d}</p>` : ''}${btn('nav', S.mock ? t('continueBtn') : t('mockStart'), 'mock', 'primary')}`)}
+        ${activeDays().length ? (() => { const p = C.periodStats(S.days, S.history, C.addDays(today(), -6), today());
+          return card(`<h3>${t('stKicker')}</h3><p>${t('stWeek').replace('{w}', p.words).replace('{l}', p.lessons)}</p>${btn('nav', t('stShareNow'), 'share', 'primary')}`); })() : ''}
         ${petCard(false)}
         ${card(`<p>${cheer()}</p>${S.why ? `<p class="muted">${t('myWhy')}: ${esc(S.why)}</p>` : ''}${btn('toneNext', `${t('tone')}: ${t('tone_' + S.tone)}`, '', 'ghost small')}`)}`;
     },
@@ -1202,6 +1201,7 @@
       go('skill', { skill: a });
     },
     mockTimer: () => { S.mockTimer = !S.mockTimer; if (!S.mockTimer && S.mock) delete S.mock.clock; save(); render(); },
+    per: a => { view.per = a; render(); },
     lastResult: () => { if (S.lastTest) go('result', { ...S.lastTest }); },
     mockStart: () => { S.mock = { d: today(), bands: {} }; save(); go('mock'); },
     mockGo: a => {
@@ -1246,7 +1246,7 @@
     saveCard: () => {
       if (!cardBlob) return;
       const link = document.createElement('a'), url = URL.createObjectURL(cardBlob);
-      link.href = url; link.download = `englishka-progress-${today()}.png`; link.click();
+      link.href = url; link.download = `englishka-${view.name === 'result' ? 'level' : 'progress'}-${today()}.png`; link.click();
       setTimeout(() => URL.revokeObjectURL(url), 5000);
     },
     shareCard: async () => {

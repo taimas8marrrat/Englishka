@@ -315,11 +315,22 @@
   function itemString(marks, items, level) {
     return items.map((it, i) => (it.level === level ? (marks[i + 1] === undefined ? '.' : marks[i + 1]) : '')).join('');
   }
+  // growth over a period (dates inclusive), for the share picture: new words, lessons passed, active days, XP
+  function periodStats(days, history, from, to) {
+    let words = 0, active = 0, xp = 0;
+    for (const [d, r] of Object.entries(days || {})) {
+      if (d < from || d > to) continue;
+      words += (r.newWords || 0) + (r.newLife || 0); xp += r.xp || 0;
+      if (Object.values(r.done || {}).some(Boolean)) active++;
+    }
+    const lessons = new Set((history || []).filter(h => h.type === 'lesson' && h.pct >= 80 && h.date >= from && h.date <= to).map(h => h.id)).size;
+    return { words, active, xp, lessons };
+  }
   // which practice level a band calls for
   const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : b < 6.5 ? 'B2' : 'C1');
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);
