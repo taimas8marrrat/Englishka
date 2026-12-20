@@ -219,7 +219,7 @@ q: I ___ my friend yesterday.|saw|see|seen
 q: She ___ to school last year.|went|goed|go
 q: Did you ___ breakfast?|have|had|has
 q: They did not ___.|come|came|comes
-q: We ___ football on Sunday.|played|play|playing
+q: We ___ football last Sunday.|played|play|playing
 q: He ___ a letter last night.|wrote|writed|written
 s: Tell what you did last weekend.|Расскажи про прошлые выходные.|Өткен демалыста не істегеніңді айт.
 @questions|Question words|Вопросительные слова|Сұрау сөздері

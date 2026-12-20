@@ -153,8 +153,14 @@ try:
         # tests: word test, weekly check, retake does not lower the level
         for kind in ('vocab','weekly'):
             home('tests'); act(kind)
-            while pg.locator('[data-action="pick"]').count(): act('pick','0'); act('advance')
+            if kind == 'weekly': act('predict','80')   # the guess before the check
+            seen_why = False
+            while pg.locator('[data-action="pick"]').count():
+                act('pick','0'); seen_why = seen_why or pg.locator('.feedback .why').count() > 0; act('advance')
             assert '%' in pg.inner_text('h1')
+            if kind == 'weekly':
+                assert seen_why, 'a wrong grammar answer shows why the right answer fits'
+                assert pg.locator('.nudge').filter(has_text='80%').count() == 1, pg.inner_text('#app')[:300]
         home('tests'); act('test')
         for _ in range(12): act('skip')
         act('listenSkip')

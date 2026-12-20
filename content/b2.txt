@@ -160,7 +160,7 @@ x: She cannot put up with the noise.
 x: Could you fill in this form?
 x: They turned down my offer.
 q: The meeting was called ___.|off|out|up
-q: I will look ___ the problem tomorrow.|into|at|for
+q: I will look ___ the problem tomorrow.|into|after|for
 q: She came ___ with a brilliant solution.|up|down|over
 q: This form is long; please fill ___.|it in|in it|it up
 q: I can't put up ___ this any longer.|with|to|on

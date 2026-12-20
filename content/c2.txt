@@ -92,7 +92,7 @@ x: On balance, the benefits outweigh the risks.
 q: The evidence ___ a clear link.|indicates|says|tells
 q: Correlation does not ___ causation.|imply|infer|apply
 q: On ___, the plan is sound.|balance|weight|measure
-q: The benefits ___ the costs.|outweigh|overweigh|outbalance
+q: The benefits ___ the costs.|outweigh|overweigh|overtake
 q: A limitation of this study ___ its size.|is|are|being
 q: These findings should be interpreted with ___.|caution|cautious|carefulness
 s: Argue a thesis for three minutes with a counter-argument.

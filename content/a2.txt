@@ -24,7 +24,7 @@ x: While we were walking, it started to rain.|Пока мы гуляли, пош
 x: What were you doing last night?|Что ты делал вчера вечером?|Кеше кешке не істеп отырдың?
 x: They were not listening to me.|Они меня не слушали.|Олар мені тыңдамай отырды.
 q: I ___ TV when she came in.|was watching|am watching|were watching
-q: They ___ football at five.|were playing|was playing|are playing
+q: They ___ football at five yesterday.|were playing|was playing|are playing
 q: While he ___, the phone rang.|was eating|eats|were eating
 q: She fell while she ___.|was running|run|is running
 q: When I saw him, he ___ for a bus.|was waiting|waits|were waiting

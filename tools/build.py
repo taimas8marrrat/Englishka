@@ -133,6 +133,23 @@ for src, dst, parse in (('simple.txt', 'simple', lambda p: (p[0], p[1:4])), ('wh
             if len(p) == 5 and p[0] in obj: obj[p[0]][p[1]] = p[2:]
     (D / f'{dst}.json').write_text(json.dumps(obj, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(dst, len(obj) if parse else {k: len(v) for k, v in obj.items()})
+
+# why the right answer of a lesson quiz item fits: content/why_lessons.txt -> why.json "Q" {"<lesson id>#<i>": [en, ru, kk]}
+if (C / 'why_lessons.txt').exists():
+    why = json.loads((D / 'why.json').read_text(encoding='utf-8'))
+    quiz = {f"{L['id']}#{i}": q['a'] for L in lessons for i, q in enumerate(L['quiz'])}
+    why['Q'] = {}
+    for l in lines('why_lessons.txt'):
+        if l.startswith('#'): continue
+        p = l.split('|')
+        key = f'{p[0]}#{p[1]}'
+        assert len(p) == 6 and all(p), f'why_lessons: bad line {l[:60]}'
+        assert quiz.get(key) == p[2], f'why_lessons: {key} answer is {quiz.get(key)!r}, line says {p[2]!r}'
+        why['Q'][key] = p[3:]
+    missing = len(quiz) - len(why['Q'])
+    if missing: print('why_lessons: no explanation for', missing, 'quiz items')
+    (D / 'why.json').write_text(json.dumps(why, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print('why Q', len(why['Q']))
 D.mkdir(parents=True, exist_ok=True)
 for name, obj in (('lessons',lessons),('words',words),('dialogs',dialogs),('texts',texts),('test',test),('listen',listen)):
     (D/f'{name}.json').write_text(json.dumps(obj, ensure_ascii=False, separators=(',',':')), encoding='utf-8')

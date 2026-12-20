@@ -46,8 +46,11 @@
     `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.getDate() + n); return dayStr(d); };
 
+  // a word is known for sure once it was recalled after a gap of a week or more (box 4+); before that it is in practice
+  const solidCount = srs => Object.entries(srs).filter(([k, c]) => !k.startsWith('f:') && (c.box || 0) >= 4).length;
   function srsAnswer(card, ok, today) {
-    const box = ok ? Math.min((card?.box || 0) + 1, 5) : 1;
+    // a miss steps the word back two boxes, not to the start: a word known for weeks needs a refresh, not a restart
+    const box = ok ? Math.min((card?.box || 0) + 1, 5) : Math.max(1, (card?.box || 0) - 2);
     return { box, due: ok ? addDays(today, INTERVALS[box]) : today };
   }
 
@@ -113,7 +116,7 @@
   function badges(s) {
     return [
       ['lesson1', s.lessons >= 1], ['lesson10', s.lessons >= 10], ['lesson40', s.lessons >= 40],
-      ['words50', s.words >= 50], ['words500', s.words >= 500], ['streak7', s.streak >= 7], ['streak30', s.streak >= 30],
+      ['words50', (s.solid ?? s.words) >= 50], ['words500', (s.solid ?? s.words) >= 500], ['streak7', s.streak >= 7], ['streak30', s.streak >= 30],
       ['write1', s.writings >= 1], ['write10', s.writings >= 10], ['task10', s.tasks >= 10], ['level1', s.finals >= 1]
     ].map(([id, got]) => ({ id, got }));
   }
@@ -331,6 +334,6 @@
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);
