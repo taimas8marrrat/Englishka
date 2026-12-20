@@ -274,3 +274,10 @@ fieldset.errs { border: 0; padding: 0; margin: var(--s3) 0; } fieldset.errs lege
 .nudge.grow { background: var(--accent-soft); color: #3b2a72; }
 .btn.soft { background: rgba(255, 255, 255, .75); border-color: rgba(92, 67, 22, .18); box-shadow: none; color: inherit; font-weight: 600; }
 details.more > summary { font-weight: 500; color: var(--accent-deep); font-size: .95rem; } details.more > .mockrow:first-of-type { border-top: 1px solid var(--line); padding-top: var(--s2); }
+/* streak shield, first-week dots, second-try header: calm, rounded, no alarm colours */
+.shield { display: flex; align-items: center; gap: 8px; margin-top: var(--s2); font-size: .9rem; color: var(--muted); } .shield svg { flex: none; width: 22px; height: 22px; fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; } .shield.used svg { fill: var(--warm-soft); stroke: #e9a55a; }
+.weekhead { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); } .weekhead b { color: var(--accent-deep); }
+.weekdots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.weekdots i { aspect-ratio: 1; max-width: 36px; width: 100%; justify-self: center; border-radius: 50%; background: var(--accent-soft); border: 2px solid var(--line); }
+.weekdots i.on { background: var(--accent); border-color: var(--accent); box-shadow: 0 2px 6px rgba(106, 61, 232, .3); } .weekdots i.now { border-color: var(--accent); border-style: dashed; } .weekdots i.past { opacity: .55; }
+.retryHead { display: inline-block; padding: 4px 12px; border-radius: 999px; background: var(--warm-soft); border: 1px solid var(--warm-line); color: var(--warm); font-weight: 600; font-size: .9rem; }

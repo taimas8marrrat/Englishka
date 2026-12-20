@@ -9,6 +9,7 @@
     words: svg('M4 7h13v13H4zM7 4h13v13M7.5 12h6M7.5 15.5h4'),
     speak: svg('M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'),
     me: svg('M4 20V11h4v9M10 20V4h4v16M16 20v-6h4v6'),
+    shield: svg('M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z'),
     flame: svg('M12 3c.5 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z'),
     listening: svg('M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z'),
     reading: svg('M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5z M12 6v13.5'),
@@ -318,6 +319,9 @@
     run.answeredCount = (run.answeredCount || 0) + 1;
     const ok = value !== null && [it.a, ...(it.alts || [])].some(v => C.normalize(value) === C.normalize(v));
     run.answered = { ok, value };
+    // a second try right after the correction: no score, no stats, a small reward for getting it back
+    if (it.retry) { if (ok) gain(1); save(); return render(); }
+    if (!ok && RETRY_KINDS.includes(run.kind)) (run.wrongIdx ||= []).push(run.i);
     if (it.no && ['placement', 'listening'].includes(run.kind)) (run.marks ||= {})[it.no] = value === null ? '-' : ok ? 1 : 0;
     if (['placement', 'listening'].includes(run.kind) && !ok) (run.missed ||= []).push({ q: it.q, a: it.a, value, level: it.level, say: it.say, lesson: it.lesson, why: it.why });
     if (ok) { run.ok++; if (it.level) run.scores[it.level] = (run.scores[it.level] || 0) + 1; }
@@ -334,13 +338,19 @@
     render();
   }
 
+  // retrieval right after the correction: the missed items come back once at the end, so the session ends on a success
+  const RETRY_KINDS = ['lesson', 'weekly', 'vocab', 'mistakes'];
   function advance() {
     run.answered = null; run.i++;
+    if (run.i >= run.items.length && !run.base && run.wrongIdx?.length && flow?.kind !== 'mock') {
+      run.base = run.items.length;
+      run.items.push(...run.wrongIdx.map(k => { const x = run.items[k]; return { ...x, retry: true, picked: [], bank: x.bank && C.shuffle(x.bank) }; }));
+    }
     const prev = run.items[run.i - 1];
     const need = { placement: 8, listening: 4 }[run.kind];
     if (need && run.items[run.i] && run.items[run.i].level !== prev.level && (run.scores[prev.level] || 0) < need) run.i = run.items.length;
     if (run.i < run.items.length) { render(); if (run.kind === 'listening') Speech.halt(); return; }
-    const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.items.length));
+    const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.base || run.items.length));
     run.pct = pct;
     if (['lesson', 'final', 'weekly', 'vocab'].includes(run.kind)) S.history = [...S.history, { date: today(), type: run.kind, id: run.id || '', pct }].slice(-60);
     if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, missed: run.missed || [], pct, marks: run.marks || {}, t0: run.t0 } }; return render(); }
@@ -439,7 +449,7 @@
     if (it.type === 'translate') body = `<p>${t('translate')}</p><p class="question">${esc(it.hint)}</p>
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
-    return `<p class="muted">${run.i + 1} / ${run.items.length}</p><progress max="${run.items.length}" value="${run.i}"></progress>
+    return `${it.retry ? `<p class="retryHead" data-testid="retry">${t('retryHead')}</p>` : `<p class="muted">${run.i + 1} / ${run.base || run.items.length}</p>`}<progress max="${run.items.length}" value="${run.i}"></progress>
       ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}</p>${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
       ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
   }
@@ -615,6 +625,20 @@
   const hub = () => `<div class="hub">${btn('nav', t('cards'), 'cards')}${btn('nav', t('writing'), 'writing')}${btn('nav', t('talk'), 'talk')}${btn('nav', t('tasksDaily'), 'challenges')}${btn('nav', t('awards'), 'awards')}${btn('nav', t('teacher'), 'teacher')}${btn('nav', t('shareTitle'), 'share')}${btn('nav', t('core'), 'core')}${btn('nav', t('tests'), 'tests')}${btn('nav', t('resources'), 'res')}</div>`;
   const meter = (name, pct) => `<div class="meter"><span>${name}</span><b>${pct === null ? '—' : pct + '%'}</b><progress max="100" value="${pct || 0}"></progress></div>`;
 
+  // the streak forgives one missed day a week (C.streak); showing it turns fear of losing the streak into calm
+  const shieldState = () => {
+    const n = C.streak(S.days, today()); if (!n) return null;
+    const act = d => S.days[d] && Object.values(S.days[d].done || {}).some(Boolean);
+    let after = act(today()) ? 1 : 0;
+    for (let k = 1; k <= 6; k++) { const d = C.addDays(today(), -k); if (!act(d) && n > after) return { used: true, back: 7 - k }; if (act(d)) after++; }
+    return { used: false };
+  };
+  // first week as a short, reachable goal: seven dots, filled by study days
+  const firstWeek = () => {
+    if (!S.start || dayNumber() > 7) return '';
+    const days = [...Array(7)].map((_, i) => C.addDays(S.start, i)), on = new Set(activeDays()), n = days.filter(d => on.has(d)).length;
+    return card(`<div class="weekhead"><h3>${t('fwTitle')}</h3><b>${fill('fwCount', { n })}</b></div><div class="weekdots">${days.map(d => `<i class="${on.has(d) ? 'on' : d === today() ? 'now' : d < today() ? 'past' : ''}"></i>`).join('')}</div><p class="muted">${t(n >= 7 ? 'fwDone' : 'fwNote')}</p>`, 'week');
+  };
   // a zero streak reads as a loss; an invitation reads as a start
   const streakText = () => { const n = C.streak(S.days, today()); return n ? `${n} ${t('streak')}` : t('streak0'); };
   // three rows are read at a glance; the rest wait behind one tap instead of a long wall of buttons
@@ -644,7 +668,8 @@
   const dayTask = () => EXTRAS.tasks[(dayNumber() - 1) % EXTRAS.tasks.length];
   const playerBar = () => {
     const r = C.rank(S.xp), from = C.rankStart(r), to = C.rankStart(r + 1);
-    return `<div class="meter player"><span>${t('rank')} ${r} · ${S.xp} XP</span><b>${streakText()}</b><progress max="${to - from}" value="${S.xp - from}"></progress></div>`;
+    const sh = shieldState();
+    return `<div class="meter player"><span>${t('rank')} ${r} · ${S.xp} XP</span><b>${streakText()}</b><progress max="${to - from}" value="${S.xp - from}"></progress></div>${sh ? `<p class="shield ${sh.used ? 'used' : ''}">${ICONS.shield}<span>${sh.used ? fill('shieldUsed', { n: sh.back }) : t('shieldReady')}</span></p>` : ''}`;
   };
   function cheer() {
     const active = Object.keys(S.days).filter(d => Object.values(S.days[d].done || {}).some(Boolean)).sort();
@@ -1128,6 +1153,7 @@
         ${card(`<div class="goalHead"><div><small>${t('target')}</small><b class="big">${S.goal.target}</b></div><div><small>${t('nowBand')}</small><b class="big">${ov}</b></div><div class="grow"><small>${t('day')} ${dayNumber()}${gd}</small></div></div>
           ${planLine()}${phaseCard()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
         ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
+        ${firstWeek()}
         ${card(`<h3>${t('todayPlan')}</h3><div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div>
           <ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${stepName(s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
           ${step ? `${btn('planGo', `${at === 0 ? t('startSession') : t('continueS')}: ${stepName(step.id)}`, step.id, 'primary huge')}${btn('done', t('skipDone'), step.id, 'ghost small')}`
@@ -1365,7 +1391,7 @@
     pick: a => answer(run.items[run.i].options[a]),
     skip: () => answer(null),
     advance,
-    accept: () => { const it = run.items[run.i]; if (!run.answered || run.answered.ok) return; run.answered.ok = true; run.ok++; C.record(S, it.skill, it.topic, true); save(); render(); },
+    accept: () => { const it = run.items[run.i]; if (!run.answered || run.answered.ok) return; if (it.retry) { run.answered.ok = true; return render(); } run.answered.ok = true; run.ok++; C.record(S, it.skill, it.topic, true); save(); render(); },
     word: a => { if (!run.answered) { run.items[run.i].picked.push(Number(a)); render(); } },
     unpick: a => { if (!run.answered) { run.items[run.i].picked.splice(Number(a), 1); render(); } },
     checkBuild: () => { const it = run.items[run.i]; answer(it.picked.map(n => it.bank[n]).join(' ')); },

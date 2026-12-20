@@ -36,7 +36,9 @@ try:
         course(); act('lesson','A1-be'); pg.screenshot(path='/tmp/lesson.png'); act('quizLesson')
         lessons = pg.evaluate("fetch('data/lessons.json').then(r=>r.json())"); L = lessons[0]
         answers = {q['q']:q['a'] for q in L['quiz']}
-        for i in range(11):
+        for i in range(30):
+            if pg.locator('h1', has_text='%').count(): break
+            if i >= 11: assert pg.locator('[data-testid="retry"]').count()==1  # missed items come back once at the end
             if pg.locator('.question').count() and not pg.locator('input[name=v]').count():
                 q = pg.inner_text('.question'); pg.get_by_role('button', name=answers[q], exact=True).click()
             elif pg.locator('[data-action="checkBuild"]').count():
