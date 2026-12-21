@@ -189,3 +189,25 @@ test('period stats for the share picture', () => {
   const hist = [{ type: 'lesson', id: 'A1-be', pct: 90, date: '2026-12-02' }, { type: 'lesson', id: 'A1-be', pct: 100, date: '2026-12-03' }, { type: 'lesson', id: 'A1-can', pct: 50, date: '2026-12-03' }];
   assert.deepStrictEqual(C.periodStats(days, hist, '2026-12-01', '2026-12-31'), { words: 15, active: 1, xp: 40, lessons: 1 });
 });
+
+test('progress by skills: can-do, retention, records, streak repair', () => {
+  const ids = new Set(data('lessons').map(l => l.id));
+  for (const [, lv, parts] of C.CAN_DO) for (const p of parts) assert.ok(ids.has(lv + '-' + p), lv + '-' + p);
+  const cd = C.canDo({ 'A1-be': { passed: true }, 'A1-pronouns': { passed: true }, 'A1-havegot': { passed: true }, 'A1-can': { passed: true }, 'A1-present': { passed: true } }, { 'f:A1-can': { box: 4 } });
+  const st = id => cd.find(x => x.id === id).state;
+  assert.strictEqual(st('me'), 'done'); assert.strictEqual(st('ability'), 'solid'); assert.strictEqual(st('day'), 'part'); assert.strictEqual(st('plans'), 'none');
+  assert.deepStrictEqual(C.retention([[7, 1], [8, 0], [2, 1], [35, 1]], 6, 27), { n: 2, pct: 50 });
+  assert.strictEqual(C.retention([], 28).pct, null);
+  assert.strictEqual(C.gapOf({ box: 3, due: '2027-01-10' }, '2027-01-10'), 7);
+  assert.strictEqual(C.gapOf({ box: 1, due: '2027-01-01', last: '2026-12-20' }, '2027-01-01'), 12);
+  assert.deepStrictEqual(C.usedWords(['weather', 'go', 'beautiful', 'run'], ['The Weather was beautiful.']), ['weather', 'beautiful']);
+  const on = { done: { a: true } };
+  const days = { '2027-01-01': { ...on, newWords: 5 }, '2027-01-02': { ...on, newWords: 7 }, '2027-01-03': on };
+  assert.deepStrictEqual(C.records(days, '2027-01-03'), { streakBest: 3, weekBest: 12 });
+  // run of 3, then 2 missed days: the shield covers only one, so the streak is repairable
+  assert.deepStrictEqual(C.repairable(days, '2027-01-06'), ['2027-01-04', '2027-01-05']);
+  assert.deepStrictEqual(C.repairable(days, '2027-01-05'), []);   // one missed day: the shield covers it
+  assert.deepStrictEqual(C.repairable(days, '2027-01-06', '2026-12-20'), []);   // used less than 30 days ago
+  const fixed = { ...days, '2027-01-04': { fixed: true }, '2027-01-05': { fixed: true }, '2027-01-06': on };
+  assert.strictEqual(C.streak(fixed, '2027-01-06'), 6);
+});

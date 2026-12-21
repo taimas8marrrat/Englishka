@@ -116,7 +116,7 @@
 
   // one missed day in any seven is forgiven, so a single bad day does not erase the habit
   function streak(days, today) {
-    const active = d => days[d] && Object.values(days[d].done || {}).some(Boolean);
+    const active = d => days[d] && (days[d].fixed || Object.values(days[d].done || {}).some(Boolean));
     let n = 0, d = active(today) ? today : addDays(today, -1), sinceMiss = 7;
     for (;;) {
       if (active(d)) { n++; sinceMiss++; }
@@ -344,11 +344,72 @@
     const lessons = new Set((history || []).filter(h => h.type === 'lesson' && h.pct >= 80 && h.date >= from && h.date <= to).map(h => h.id)).size;
     return { words, active, xp, lessons };
   }
+
+  /* ---------- progress by what the learner can do ---------- */
+  // each "I can" statement is backed by the lessons that teach it; learned = lessons passed, solid = their rules recalled after a week+
+  const CAN_DO = [
+    ['me', 'A1', ['be', 'pronouns', 'havegot']], ['day', 'A1', ['present', 'frequency']], ['ability', 'A1', ['can']],
+    ['yesterday', 'A1', ['was', 'pastsimple']], ['ask', 'A1', ['questions']], ['likes', 'A1', ['likes']],
+    ['plans', 'A2', ['goingto']], ['experience', 'A2', ['perfect', 'forsince']], ['compare', 'A2', ['comparative', 'superlative']],
+    ['advice', 'A2', ['should', 'haveto']], ['polite', 'A2', ['polite']], ['story', 'A2', ['pastcont', 'timeclauses']],
+    ['imagine', 'B1', ['cond2', 'wishes']], ['regret', 'B1', ['cond3']], ['retell', 'B1', ['reported']],
+    ['connect', 'B1', ['linkers']], ['guess', 'B1', ['modals2']], ['process', 'B1', ['passive']],
+    ['essay', 'B2', ['task2', 'cohesion']], ['chart', 'B2', ['task1']], ['careful', 'B2', ['cautious']], ['narrate', 'B2', ['narrative']],
+    ['register', 'C1', ['registers']], ['longtalk', 'C1', ['speaking23']], ['academic', 'C1', ['nominalisation', 'hedging']]];
+  // lessons: {id: {passed}}, srs: rule cards are 'f:' + lesson id
+  function canDo(lessons, srs) {
+    return CAN_DO.map(([id, level, parts]) => {
+      const ids = parts.map(p => level + '-' + p), passed = ids.filter(x => lessons[x]?.passed).length;
+      const solid = passed === ids.length && ids.every(x => (srs['f:' + x]?.box || 0) >= 4);
+      return { id, level, lessons: ids, passed, total: ids.length, state: solid ? 'solid' : passed === ids.length ? 'done' : passed ? 'part' : 'none' };
+    });
+  }
+  // memory check: share of words recalled when they came back after a gap of min..max days; log rows are [gapDays, ok 1|0]
+  function retention(log, min, max = Infinity) {
+    const rows = (log || []).filter(([g]) => g >= min && g <= max);
+    return { n: rows.length, pct: rows.length ? Math.round(100 * rows.filter(r => r[1]).length / rows.length) : null };
+  }
+  // days since the word was last answered (stored as card.last; older cards: worked out from the interval)
+  function gapOf(card, today) {
+    if (!card) return null;
+    const last = card.last || (card.box >= 1 ? addDays(card.due, -INTERVALS[card.box]) : null);
+    return last ? daysBetween(last, today) : null;
+  }
+  // learned words the learner used in their own writing: use in a new context, not just recognition
+  function usedWords(words, texts) {
+    const set = new Set(String(texts.join(' ')).toLowerCase().replace(/[’]/g, "'").match(/[a-z']+/g) || []);
+    return words.filter(w => /^[a-z']{4,}$/i.test(w) && set.has(w.toLowerCase()));
+  }
+  // personal records from the day log
+  function records(days, today) {
+    const keys = Object.keys(days || {}).sort();
+    const active = d => days[d] && Object.values(days[d].done || {}).some(Boolean);
+    let streakBest = 0, weekBest = 0;
+    for (const d of keys) {
+      if (active(d)) streakBest = Math.max(streakBest, streak(days, d));
+      if (d <= today) { let w = 0; for (let i = 0; i < 7; i++) { const r = days[addDays(d, -i)]; if (r) w += (r.newWords || 0) + (r.newLife || 0); } weekBest = Math.max(weekBest, w); }
+    }
+    return { streakBest, weekBest };
+  }
+  // a broken streak can be won back: 1-3 missed days after a run of 2+, at most once in 30 days; returns the missed days or []
+  function repairable(days, today, lastRepair) {
+    if (lastRepair && daysBetween(lastRepair, today) < 30) return [];
+    const active = d => days[d] && (days[d].fixed || Object.values(days[d].done || {}).some(Boolean));
+    let last = null;
+    for (let i = 1; i <= 4; i++) if (active(addDays(today, -i))) { last = addDays(today, -i); break; }
+    if (!last || last === addDays(today, -1)) return [];
+    const before = streak(days, last);
+    if (before < 2) return [];
+    const withToday = { ...days, [today]: { done: { x: true } } };
+    if (streak(withToday, today) > before) return [];   // the shield already covers the gap
+    const out = []; for (let d = addDays(last, 1); d < today; d = addDays(d, 1)) out.push(d);
+    return out;
+  }
   // which practice level a band calls for
   const levelForBand = b => (b < 4.5 ? 'A2' : b < 5.5 ? 'B1' : b < 6.5 ? 'B2' : 'C1');
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, mixGroup, CONFUSABLE, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { CAN_DO, canDo, retention, gapOf, usedWords, records, repairable, periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, mixGroup, CONFUSABLE, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

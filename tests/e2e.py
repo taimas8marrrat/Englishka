@@ -177,6 +177,8 @@ try:
         pg.screenshot(path='/tmp/tests.png', full_page=True)
         home('core'); pg.locator('summary').first.click(); pg.screenshot(path='/tmp/core.png')
         home('me'); pg.screenshot(path='/tmp/me.png', full_page=True)
+        # progress by skills: 'what I can do' with a share button for a passed skill, memory, a friend challenge
+        assert pg.locator('.cdcard .cdrow').count()==25 and pg.locator('[data-action="duoInvite"]').count()==1
         act('nav','today'); pg.screenshot(path='/tmp/today.png')
         pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);s.level='B1';localStorage['englishka-v1']=JSON.stringify(s)})()"); pg.reload()
         for n in ('core','tests','res'):

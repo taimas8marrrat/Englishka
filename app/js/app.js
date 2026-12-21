@@ -35,17 +35,23 @@
   const migrate = o => {
     if (o && o.app === 'englishka' && o.minutes === undefined) Object.assign(o, { minutes: ([1, 2, 3].includes(o.hours) ? o.hours : 1) * 60, perWeek: 7, accent: 'en-US', talkBest: 0, recog: [] });
     // fields added later: keep older progress valid
-    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['uk', 'own'].includes(o.char)) o.char = 'uk'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'uk'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; o.cue ??= ''; }
+    if (o && o.app === 'englishka') { delete o.hours; o.reviews ??= []; o.showTr ??= false; o.tone ??= 'normal'; o.voice ??= ''; if (!['uk', 'own'].includes(o.char)) o.char = 'uk'; o.weak ??= []; o.lastTest ??= null; o.moreListening ??= false; o.speed ??= 'normal'; o.goal ??= { target: 6.5, date: null, set: !!o.start }; o.bandLog ??= []; o.skillMin ??= {}; o.diagDone ??= !!o.start; o.mock ??= null; o.mocks ??= []; o.char ??= 'uk'; o.simple ??= false; o.logic ??= false; o.wmode ??= 'mix'; o.petSeen ??= ''; o.errlog ??= []; o.mockTimer ??= false; o.tester ??= {}; o.cue ??= ''; o.snap ??= {}; o.ret ??= []; o.duo ??= null; o.repairAt ??= ''; o.enHigh ??= true; }
     return o;
   };
   function load() { try { const o = migrate(JSON.parse(localStorage.getItem(KEY))); if (valid(o)) return o; } catch (e) {} return fresh(); }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  // one small snapshot a day, so 'a month ago' can be compared with now (words known for sure and 'I can' skills cannot be rebuilt later)
+  function snapshot() {
+    if (!S.start || !DB.lessons) return;
+    S.snap[C.dayStr()] = { s: C.solidCount(S.srs), c: C.canDo(S.lessons, S.srs).filter(x => x.state === 'done' || x.state === 'solid').length };
+    const keys = Object.keys(S.snap).sort(); keys.slice(0, Math.max(0, keys.length - 400)).forEach(k => delete S.snap[k]);
+  }
+  function save() { try { snapshot(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   S = migrate(load());
   Speech.prefer(S.voice, S.accent); Speech.setStyle(S.char);
 
   const high = () => C.isHigh(S.level);
-  const lang = () => (high() ? 'en' : S.ui || 'ru');     // B1 and above: everything in English
+  const lang = () => (high() && S.enHigh !== false ? 'en' : S.ui || 'ru');     // B1 and above: English by default, the learner can switch back
   const t = k => I18N.t(k, lang());
   const tx = o => o[lang()] || o.en;
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,7 +59,15 @@
   const dayRec = () => (S.days[today()] ||= { done: {}, newWords: 0 });
   const gain = n => { S.xp += n; gained += n; dayRec().xp = (dayRec().xp || 0) + n; };
   const ALIAS = { listen: 'listening', speak: 'speaking', write: 'writing' };
-  const mark = id => { if (!dayRec().done[id]) gain(10); dayRec().done[id] = true; if (ALIAS[id]) dayRec().done[ALIAS[id]] = true; save(); };
+  const mark = id => { if (!dayRec().done[id]) gain(10); dayRec().done[id] = true; if (ALIAS[id]) dayRec().done[ALIAS[id]] = true; repairCheck(); save(); };
+  // a broken streak comes back when today's plan is finished; progress itself is never lost
+  const repairList = () => (S.start ? C.repairable(S.days, today(), S.repairAt) : []);
+  function repairCheck() {
+    const miss = repairList();
+    if (!miss.length || !dayComplete()) return;
+    miss.forEach(d => { (S.days[d] ||= { done: {}, newWords: 0 }).fixed = true; });
+    S.repairAt = today(); dayRec().repaired = true;
+  }
   /* IELTS goal: band estimates, minutes per skill and the plan of the day */
   const bandInfo = () => C.bandsOf(S.bandLog, S.known || 'A1');
   const bandNums = () => Object.fromEntries(C.IELTS_SKILLS.map(k => [k, bandInfo()[k].band]));
@@ -87,7 +101,7 @@
   const cueCard = () => !S.start || S.cue === 'no' ? '' : S.cue ? `<p class="muted center">${fill('cueMine', { cue: t('cue_' + S.cue) })} ${btn('cue', t('cueChange'), '', 'ghost small')}</p>`
     : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips c1">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
   // B1+ is English only, but a learner can still peek at the rule or the explanation in the language they chose at the start
-  const nativeHint = obj => { const k = S.ui; return high() && obj && ['ru', 'kk'].includes(k) && obj[k] ? `<details class="hint l1"><summary><i>?</i>${k === 'kk' ? 'Қазақша' : 'По-русски'}</summary><div>${esc(obj[k])}</div></details>` : ''; };
+  const nativeHint = obj => { const k = S.ui; return high() && lang() === 'en' && obj && ['ru', 'kk'].includes(k) && obj[k] ? `<details class="hint l1"><summary><i>?</i>${k === 'kk' ? 'Қазақша' : 'По-русски'}</summary><div>${esc(obj[k])}</div></details>` : ''; };
   // a model answer only after the learner's own attempt: compare, do not memorise
   const modelCard = (part, lv) => { const list = DB.ielts?.[part]?.[lv] || [], m = DB.ielts?.model?.[part]?.[lv]?.[(view.i || 0) % (list.length || 1)];
     return m ? `<details class="card model"><summary>${t('modelTitle')}</summary><p class="muted">${t('modelHint')}</p>${m.map(x => `<p class="en">${esc(x)}</p>`).join('')}</details>` : ''; };
@@ -95,7 +109,8 @@
   const paraItems = () => { const top = Math.max(1, C.LEVELS.indexOf(S.level)); return C.shuffle((DB.ielts?.para || []).filter(x => C.LEVELS.indexOf(x.level) <= top)).slice(0, 10)
     .map(x => choice(x.q, x.a, x.wrong, { skill: 'reading', why: x.why, lead: t('paraQ') })); };
   const paraCard = () => (DB.ielts?.para?.length ? card(`<h3>${t('paraTitle')}</h3><p>${t('paraHint')}</p>${btn('para', t('start'), '', 'primary')}`) : '');
-  const lateNote = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? `<p class="nudge calm">${t('lateNote')}</p>` : ''; };
+  const isLate = () => { const d = new Date(), m = d.getHours() * 60 + d.getMinutes(); return m >= 22 * 60 + 30 || m < 5 * 60; };
+  const lateNote = () => (isLate() ? `<p class="nudge calm">${t('lateNote')}</p>` : '');
   const say = key => {
     // after three misses in a row a joke stops being funny: the plain message only
     if (key === 'wrong' && run?.wrong >= 3) return '';
@@ -450,12 +465,18 @@
     if (Speech.say(it.say, rate())) { it.plays = (it.plays || 0) + 1; render(); } else alert(t('noVoice'));
   }
 
+  // after a mistake: what to do next, never a verdict about the person
+  const nextStep = it => {
+    if (['placement', 'listening'].includes(run.kind) || flow?.kind === 'mock') return '';
+    if (RETRY_KINDS.includes(run.kind) && !it.retry) return `<p class="muted nx">${t('nxRetry')}</p>`;
+    return it.topic || it.lesson ? `<p class="muted nx">${t('nxTopic')}</p>` : '';
+  };
   function quizView() {
     if (run.i >= run.items.length) {
       const msg = run.kind === 'lesson' ? (run.pct >= 80 ? t('passed') : t('retry')) : run.kind === 'final' && run.pct >= 75 ? t('levelPassed') : '';
       const L = run.kind === 'lesson' && DB.lessons.find(x => x.id === run.id);
       return `<h1>${t('score')}: ${run.pct}%</h1><div class="ring pop" style="--p:${run.pct}"><b>${run.pct}%</b></div><p class="center">${msg}</p><p class="center muted">${say(run.pct >= 80 ? 'passed' : 'retry')}</p>${run.guess ? `<p class="nudge calm">${fill('predWas', { g: run.guess, p: run.pct })} ${calib(run.guess, run.pct, 10)}</p>` : ''}
-        ${L ? card(`<p>${esc(tx(L.task))}</p>${btn('task', t('p_speak'), L.id, 'primary')}`) : ''}
+        ${L ? card(`<p>${esc(tx(L.task))}</p>${btn('task', t('p_speak'), L.id, 'primary')}`) : ''}${run.kind === 'final' && run.pct >= 75 ? btn('shareLevel', t('lvShare'), `${run.id}|${run.pct}`, 'soft') : ''}
         ${run.kind === 'ielts' && run.band ? card(`<h3>${t('bandFromSet')}</h3><p class="big">${run.band}</p>${hint(t('bandSetNote'))}`) : ''}
         ${run.kind === 'ielts' ? btn('iret', t('finish'), '', 'primary') : btn('nav', t('finish'), ['dialog', 'text'].includes(run.kind) ? 'speak' : 'today')}`;
     }
@@ -481,7 +502,7 @@
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
     return `${it.retry ? `<p class="retryHead" data-testid="retry">${t('retryHead')}</p>` : `<p class="muted">${run.i + 1} / ${run.base || run.items.length}</p>`}<progress max="${run.items.length}" value="${run.i}"></progress>
-      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}${!a.ok && it.why && !S.logic ? `<span class="why">${esc(it.why[idx3()] || it.why[0])}</span>` : ''}</p>${!a.ok && it.why ? nativeHint({ ru: it.why[1], kk: it.why[2] }) : ''}${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
+      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}${!a.ok && it.why && !S.logic ? `<span class="why">${esc(it.why[idx3()] || it.why[0])}</span>` : ''}</p>${!a.ok && it.why ? nativeHint({ ru: it.why[1], kk: it.why[2] }) : ''}${!a.ok ? nextStep(it) : ''}${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
       ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
   }
 
@@ -547,6 +568,69 @@
     return card(`<p class="wword">${esc(w.w)}</p>${sayBtns(w.w)}
       ${view.shown ? `<p class="big">${esc(meaning)}</p>${w.ex ? `<p>${esc(w.ex)}</p>${sayBtns(w.ex)}` : ''}<div class="row">${btn('grade', t('forgot'), 0, 'bad')}${btn('grade', t('knew'), 1, 'good')}</div>`
         : btn('reveal', t('reveal'), '', 'primary')}`, 'wstage');
+  }
+
+
+  /* ---------- progress by skills: what I can do, memory, me a month ago, records, a friend ---------- */
+  const doneState = x => x.state === 'done' || x.state === 'solid';
+  function canDoCard() {
+    const list = C.canDo(S.lessons, S.srs), top = C.LEVELS.indexOf(S.level);
+    const row = x => {
+      const next = x.lessons.find(id => !S.lessons[id]?.passed), L = next && unlockedLesson(next);
+      const acts = doneState(x) ? btn('cdShare', t('shareBtn'), x.id, 'small') + btn('task', t('cdTry'), x.lessons[x.lessons.length - 1], 'small ghost') : L && x.state === 'part' ? btn('lesson', t('cdOpen'), L.id, 'small ghost') : '';
+      return `<div class="cdrow cd-${x.state}"><span>${esc(t('cd_' + x.id))}</span><b>${x.state === 'part' ? fill('cd_part', { p: x.passed, n: x.total }) : t('cd_' + x.state)}</b><div class="cdacts">${acts}</div></div>`;
+    };
+    const mine = list.filter(x => C.LEVELS.indexOf(x.level) <= top || doneState(x)), later = list.filter(x => !mine.includes(x));
+    const byLevel = xs => C.LEVELS.filter(l => xs.some(x => x.level === l)).map(l => `<h3 class="cdlv">${l}</h3>${xs.filter(x => x.level === l).map(row).join('')}`).join('');
+    const got = list.filter(doneState).length;
+    return card(`<div class="weekhead"><h2>${t('cdTitle')}</h2><b>${got} / ${list.length}</b></div>${byLevel(mine)}
+      ${later.length ? `<details class="more"><summary>${t('cdMore')}</summary>${byLevel(later)}</details>` : ''}${hint(t('cdNote'))}`, 'cdcard');
+  }
+  function memoryCard() {
+    const r7 = C.retention(S.ret, 6, 27), r30 = C.retention(S.ret, 28);
+    const line = (label, r, n) => `<div class="meter"><span>${label}</span><b>${r.n >= 5 ? r.pct + '%' : '—'}</b>${r.n >= 5 ? `<progress max="100" value="${r.pct}"></progress><small class="muted">${fill('retN', { n: r.n })}</small>` : `<small class="muted">${fill('retWait', { n })}</small>`}</div>`;
+    const learned = Object.keys(S.srs).filter(k => !k.startsWith('f:')).map(k => DB.words.find(w => w.id === k)?.w).filter(Boolean);
+    const used = C.usedWords(learned, S.writings.map(w => w.text));
+    const solid = C.solidCount(S.srs), seen = learned.length;
+    return card(`<h2>${t('memTitle')}</h2><div class="pair"><div><b class="big">${solid}</b><small>${t('wSolid')}</small></div><div><b class="big">${Math.max(0, seen - solid)}</b><small>${t('wPractice')}</small></div></div>
+      ${line(t('ret7'), r7, 7)}${line(t('ret30'), r30, 28)}
+      <h3>${t('usedTitle')}: ${used.length}</h3><p class="muted">${used.length ? esc(used.slice(0, 12).join(', ')) + (used.length > 12 ? '…' : '') : t('usedNone')}</p>${used.length ? hint(t('usedNote')) : ''}`);
+  }
+  function compareCard() {
+    if (!S.start) return '';
+    const ago = C.addDays(today(), -30), long = S.start <= ago, p = C.periodStats(S.days, S.history, C.addDays(ago, 1), today());
+    const words = Object.keys(S.srs).filter(k => !k.startsWith('f:')).length, lessons = Object.values(S.lessons).filter(x => x.passed).length;
+    const snapKey = Object.keys(S.snap).filter(k => k <= ago).sort().pop(), sn = long ? S.snap[snapKey] : { s: 0, c: 0 };
+    const can = C.canDo(S.lessons, S.srs).filter(doneState).length;
+    const rows = [[t('rowWords'), long ? Math.max(0, words - p.words) : 0, words], [t('wSolid'), sn ? sn.s : null, C.solidCount(S.srs)],
+      [t('rowLessons'), long ? Math.max(0, lessons - p.lessons) : 0, lessons], [t('rowCan'), sn ? sn.c : null, can]];
+    return card(`<h2>${t(long ? 'cmpMonth' : 'cmpStart')}</h2>${rows.map(([l, a, b]) => `<div class="cmprow"><span>${l}</span><b>${a === null ? '—' : a} → ${b}</b>${a !== null && b > a ? `<i>+${b - a}</i>` : ''}</div>`).join('')}<p class="muted">${t('cmpNote')}</p>`);
+  }
+  function recordsCard() {
+    const r = C.records(S.days, today()), text = Math.max(0, ...S.writings.map(w => (String(w.text).match(/[A-Za-z']+/g) || []).length));
+    const mock = Math.max(0, ...S.mocks.map(m => Number(m.overall) || 0));
+    const rows = [[t('recStreak'), r.streakBest], [t('recWeek'), r.weekBest], [t('recTalk'), S.talkBest], [t('recText'), text], [t('recMock'), mock]].filter(x => x[1] > 0);
+    return rows.length ? card(`<h2>${t('recTitle')}</h2><div class="recs">${rows.map(([l, v]) => `<div><b>${v}</b><small>${l}</small></div>`).join('')}</div>`) : '';
+  }
+  function duoCard() {
+    const d = S.duo, on = new Set(activeDays());
+    let body = '';
+    if (d) {
+      const days = [...Array(7)].map((_, i) => C.addDays(d.start, i)), n = days.filter(x => on.has(x)).length, over = days[6] < today();
+      body = `<div class="weekhead"><b>${fill('duoOn', { n })}</b></div><div class="weekdots">${days.map(x => `<i class="${on.has(x) ? 'on' : x === today() ? 'now' : x < today() ? 'past' : ''}"></i>`).join('')}</div>${over || n >= 7 ? `<p class="muted">${t('duoDone')}</p>` : ''}`;
+    }
+    return card(`<h2>${t('duoTitle')}</h2><p class="muted">${t('duoHint')}</p>${body}<div class="stack">${!d || C.addDays(d.start, 6) < today() ? btn('duoInvite', t('duoInvite'), '', 'primary') : ''}${btn('duoPhrase', t('duoPhrase'))}</div><p id="duoStat" class="muted" aria-live="polite"></p>`);
+  }
+  // the phrase of the day: an example from the last lesson passed, so the learner sends something they actually studied
+  const dayPhrase = () => {
+    const ids = S.history.filter(h => h.type === 'lesson' && h.pct >= 80).map(h => h.id), L = DB.lessons.find(x => x.id === ids[ids.length - 1]) || DB.lessons.find(x => x.level === S.level);
+    return L.examples[dayNumber() % L.examples.length].en;
+  };
+  async function sendText(text) {
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    const box = document.getElementById('duoStat');
+    try { await navigator.clipboard.writeText(text); if (box) box.textContent = t('duoCopied'); }
+    catch (e) { if (box) box.innerHTML = `<textarea rows="3" readonly>${esc(text)}</textarea>`; }
   }
 
   /* ---------- main views ---------- */
@@ -780,6 +864,14 @@
       level: [t('courseLevel'), S.from && S.from !== S.level ? `${S.from} → ${S.level}` : S.level], band: C.IELTS_SKILLS.every(k => info[k].guess) ? [t('stGoal'), String(S.goal.target)] : [t('stBand'), `${guess ? '~' : ''}${C.overall(info)}`],
       footer: t('stFooter'), link: APP_LINK, note: t('stNote'), pet: petSvg(petStage(), 'happy') };
   }
+  // one skill or one passed level as a picture: what the learner can do now, not how long they sat in the app
+  function milestoneStory() {
+    const base = storyData('all'), st = myStats(), cds = C.canDo(S.lessons, S.srs), got = cds.filter(x => x.state === 'done' || x.state === 'solid').length;
+    const x = view.cd && cds.find(c => c.id === view.cd);
+    return { ...base, kicker: x ? t('cdKicker') : t('lvKicker'), period: today(), hero: x ? x.level : view.lv,
+      heroLabel: x ? t('cd_' + x.id) : fill('lvLabel', { p: view.p }),
+      tiles: [[String(st.lessons), t('stLessons')], [String(st.solid), t('stSolid')], [String(got), t('cdCount')], st.streak ? [String(st.streak), t('streakDays')] : [String(st.words), t('rowWords').toLowerCase()]] };
+  }
   // the placement result as a picture to post
   function resultStory(r) {
     const sum = o => Object.values(o || {}).reduce((a, b) => a + b, 0);
@@ -793,7 +885,7 @@
   async function showCard() {
     const canvas = document.createElement('canvas');
     cardBlob = null;
-    cardBlob = await ProgressCard.story(canvas, view.name === 'result' ? resultStory(view) : view.name === 'day' ? storyData('all', `${t('day')} ${dayNumber()}: ${t('dayDone')}`) : storyData(view.per || 'all'));
+    cardBlob = await ProgressCard.story(canvas, view.name === 'result' ? resultStory(view) : view.name === 'day' ? storyData('all', `${t('day')} ${dayNumber()}: ${t('dayDone')}`) : view.cd || view.lv ? milestoneStory() : storyData(view.per || 'all'));
     const box = document.getElementById('cardBox');
     if (!box || !cardBlob) return;
     const url = URL.createObjectURL(cardBlob); audioUrls.push(url);
@@ -1023,6 +1115,7 @@
     },
     share() {
       const per = view.per || 'all';
+      if (view.cd || view.lv) return `${btn('nav', t('back'), 'me', 'ghost')}<h1>${t('shareTitle')}</h1>${shareRow()}<div id="cardBox"></div>`;
       return `${back()}<h1>${t('shareTitle')}</h1>${hint(t('shareHint'))}
         <div class="chips fluid">${['7', '30', 'all'].map(p => btn('per', t(p === 'all' ? 'prAll' : 'pr' + p), p, p === per ? 'primary small' : 'small')).join('')}</div>
         ${shareRow()}<div id="cardBox"></div>`;
@@ -1189,6 +1282,8 @@
         ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
         ${firstWeek()}
         ${cueCard()}
+        ${(() => { const miss = repairList(); return miss.length && !dayComplete() ? `<div class="nudge calm" data-testid="repair"><p><b>${t('repairTitle')}</b></p><p>${fill('repairMsg', { n: C.streak(S.days, C.addDays(miss[0], -1)) })}</p></div>` : d.repaired ? `<p class="nudge calm">${t('repairDone')}</p>` : ''; })()}
+        ${isLate() && step ? `<p class="nudge calm">${t('lateStart')}</p>` : ''}
         ${d.comeback && !dayComplete() ? `<div class="nudge calm"><p>${t('cbMsg')}</p>${btn('fullDay', t('cbFull'), '', 'ghost small')}</div>` : ''}
         ${card(`<h3>${t('todayPlan')}</h3><div class="ring" style="--p:${Math.round(100 * steps.filter(s => d.done[s.id]).length / steps.length)}"><b>${steps.filter(s => d.done[s.id]).length}/${steps.length}</b></div>
           <ol class="steps">${steps.map((s, i) => `<li class="${d.done[s.id] ? 'is-done' : i === at ? 'current' : ''}">${stepName(s.id)} <small>${s.minutes} ${t('min')}</small></li>`).join('')}</ol>
@@ -1295,7 +1390,7 @@
       const learned = Object.entries(S.srs).filter(([k, c]) => !k.startsWith('f:') && c.box >= 3).length;
       const pr = problems();
       const info = bandInfo();
-      return `${btn('nav', t('back'), 'today', 'ghost')}<div class="top"><h1>${t('me')}</h1>${gearBtn()}</div>${petCard(true)}${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}`)}${playerBar()}${btn('nav', t('skills'), 'skills', 'primary huge')}
+      return `${btn('nav', t('back'), 'today', 'ghost')}<div class="top"><h1>${t('me')}</h1>${gearBtn()}</div>${canDoCard()}${memoryCard()}${compareCard()}${recordsCard()}${duoCard()}${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}`)}${playerBar()}${petCard(true)}${btn('nav', t('skills'), 'skills', 'primary huge')}
         ${card(`<h2>${t('current')}</h2>${C.SKILLS.map(k => meter(t('sk_' + k), C.accuracy(S.skill[k]))).join('')}
           ${hint(t('currentNote'))}<p>${t('learned')}: ${learned} · ${t('week')}: ${C.lastDays(S.days, today())}/7</p>`)}
         ${S.lastTest ? btn('reviewTest', t('reviewLast')) : ''}
@@ -1311,7 +1406,7 @@
         ${Array.isArray(DB.audio) && DB.audio.length && 'caches' in window ? card(`<h2>${t('audioTitle')}</h2><p class="muted">${fill('audioNote', { mb: AUDIO_MB })}</p><p id="audioStat" class="muted" aria-live="polite"></p>${btn('audioAll', t('audioGet'), '', 'primary')}`) : ''}
         ${card(`<h2>${t('secAids')}</h2>${toggle('simple', 'simpleToggle', 'simpleNote')}${toggle('logic', 'logicToggle', 'logicNote')}${tonePicker()}`)}
         ${card(timePicker())}
-        ${!high() ? card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, S.ui === k ? 'primary' : '')).join('')}</div>`) : ''}
+        ${card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, lang() === k ? 'primary' : '')).join('')}</div>${high() ? `<p class="muted">${t('langHigh')}</p>` : ''}`)}
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
@@ -1333,7 +1428,8 @@
     intro: () => window.Intro && Intro.open(lang(), petSvg),
     audioAll: () => { audioAll(); },
     helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
-    lang: a => { S.ui = a; save(); render(); },
+    // from B1 English is the default; choosing Russian or Kazakh there switches the interface back, English switches it to English again
+    lang: a => { if (high() && S.start) { S.enHigh = a === 'en'; if (a !== 'en') S.ui = a; } else S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
     test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] })), { t0: Date.now() }),
     minutes: a => { S.minutes = Number(a); view.sim = null; resetPlan(); render(); },
@@ -1446,7 +1542,7 @@
     reveal: () => { view.shown = true; render(); },
     gradeF: a => {
       const L = formulaQueue()[0]; if (!L) return;
-      S.srs['f:' + L.id] = C.srsAnswer(S.srs['f:' + L.id], a === '1', today()); gain(a === '1' ? 2 : 1); save();
+      S.srs['f:' + L.id] = { ...C.srsAnswer(S.srs['f:' + L.id], a === '1', today()), last: today() }; gain(a === '1' ? 2 : 1); save();
       // a missed card goes to the back of the deck
       if (a !== '1') DB.lessons.push(...DB.lessons.splice(DB.lessons.indexOf(L), 1));
       view = { name: 'cards' }; render();
@@ -1480,7 +1576,9 @@ ${view.text}`;
       const w = queue()[0]; if (!w) return;
       if (!S.srs[w.id]) w.level === 'life' ? (dayRec().newLife = (dayRec().newLife || 0) + 1) : dayRec().newWords++;
       dayRec().graded = (dayRec().graded || 0) + 1;
-      S.srs[w.id] = C.srsAnswer(S.srs[w.id], a === '1', today());
+      const gap = C.gapOf(S.srs[w.id], today());
+      if (gap >= 6) S.ret = [...S.ret, [gap, a === '1' ? 1 : 0]].slice(-400);   // memory after a week or a month, the real measure of learning
+      S.srs[w.id] = { ...C.srsAnswer(S.srs[w.id], a === '1', today()), last: today() };
       C.record(S, 'vocab', null, a === '1'); gain(a === '1' ? 2 : 1);
       // a missed word goes to the end of the queue
       if (a !== '1' && w.level !== 'life') { const list = w.level === 'my' ? S.custom : DB.words; list.push(...list.splice(list.indexOf(w), 1)); }
@@ -1509,6 +1607,10 @@ ${view.text}`;
     dialog: a => go('dialog', { id: a }),
     dialogQuiz: a => { const q = DB.dialogs.find(x => x.id === a).question; startRun('dialog', [choice(q.q, q.a, q.wrong, { skill: 'listening' })]); },
     task: a => go('task', { id: a }),
+    cdShare: a => go('share', { cd: a }),
+    shareLevel: a => { const [lv, p] = a.split('|'); go('share', { lv, p }); },
+    duoInvite: () => { S.duo = { start: today() }; save(); render(); sendText(fill('duoMsg', { link: 'https://' + APP_LINK })); },
+    duoPhrase: () => sendText(fill('phraseMsg', { p: dayPhrase() })),
     rec: async (a, el) => {
       const topic = view.name === 'lab' ? talkList()[(view.i || 0) % talkList().length] : t(view.name === 'dialog' ? 'dialogs' : 'tasks');
       try {

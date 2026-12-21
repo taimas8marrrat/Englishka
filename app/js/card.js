@@ -95,7 +95,10 @@ window.ProgressCard = (() => {
     text(d.period, W - PAD - pw / 2, 146, 30, '#ffffff', 700, 'center');
     text(d.kicker, PAD, 290, fit(d.kicker, 46, W - PAD * 2, 600), '#e6dcff', 600);
     text(d.hero, PAD - 8, 560, fit(d.hero, 250, W - PAD * 2, 800), '#ffffff', 800);
-    text(d.heroLabel, PAD, 650, fit(d.heroLabel, 58, W - PAD * 2, 700), '#ffffff', 700);
+    // a short label stays on one line; a long one (a skill statement) wraps to two smaller lines
+    font(58, 700);
+    if (g.measureText(d.heroLabel).width <= W - PAD * 2) text(d.heroLabel, PAD, 650, 58, '#ffffff', 700);
+    else { font(46, 700); wrap(g, d.heroLabel, W - PAD * 2).slice(0, 2).forEach((l, k) => text(l, PAD, 625 + k * 58, 46, '#ffffff', 700)); }
     const tw = (W - PAD * 2 - 32) / 2, th = 220;
     d.tiles.forEach(([v, l], i) => {
       const x = PAD + (i % 2) * (tw + 32), y = 730 + Math.floor(i / 2) * (th + 32);
