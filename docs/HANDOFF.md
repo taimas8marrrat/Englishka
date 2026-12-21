@@ -46,6 +46,12 @@ Core idea (owner's words, keep it): the user chooses the target band (4.5-9) and
 7. Real-device test: iPhone Safari (add to Home Screen) and Android Chrome (install), offline in airplane mode, speech, recording, backup/restore, update to a new version (SW cache bump).
 8. Final report to the owner in Russian, a few lines: link, version, what was changed, what remains.
 
+## 5a. Status (21 Dec 2026)
+- Done and verified (build, unit tests, e2e, CI, live site): 1 publishing, 2 design (320-402 px, 21 px font), 3 Irbis redraw, 4 voices (3772 Kokoro clips, "Download all voices" in Settings for airplane mode), 6a-f (76 IELTS sets with headings and gap items, error log, mock timer, Part 3 linked to Part 2, per-level estimateBand).
+- Added after the plan: 30-second first-launch intro, Irbis helper tips, share pictures, learning-science pack (why-explanations, comeback mode, if-then cue, mixed practice, RU/KK hints on B1+, mastery badges, Writing model answers, paraphrase trainer), app icon (old book, UK flag 2:1 hanging below).
+- Open: 5 placement QA needs the "Send result" texts from the owner and his girlfriend (both got A2; owner feels B1). 7 real-device test (airplane mode, install, recording, backup, update) is the owner's.
+- Open questions answered: testers = owner, girlfriend, one more friend; AI check stays copy-to-AI; name and icon approved.
+
 ## 6. Do not
 - No server, accounts, analytics, external CDN, paid services.
 - No changes to the meaning of saved data without a `migrate()` step.

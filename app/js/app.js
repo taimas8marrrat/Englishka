@@ -85,7 +85,7 @@
   // an if-then plan ties study to something the learner already does every day; 'no' hides the card for good
   const CUES = ['tea', 'road', 'lunch', 'dinner', 'bed'];
   const cueCard = () => !S.start || S.cue === 'no' ? '' : S.cue ? `<p class="muted center">${fill('cueMine', { cue: t('cue_' + S.cue) })} ${btn('cue', t('cueChange'), '', 'ghost small')}</p>`
-    : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips fluid">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
+    : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips c1">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
   // B1+ is English only, but a learner can still peek at the rule or the explanation in the language they chose at the start
   const nativeHint = obj => { const k = S.ui; return high() && obj && ['ru', 'kk'].includes(k) && obj[k] ? `<details class="hint l1"><summary><i>?</i>${k === 'kk' ? 'Қазақша' : 'По-русски'}</summary><div>${esc(obj[k])}</div></details>` : ''; };
   // a model answer only after the learner's own attempt: compare, do not memorise
@@ -898,7 +898,7 @@
     if (!item) return `${chips}<p class="muted">${t('noItems')}</p>`;
     if (sk === 'writing') { view.ptext = tx(item); view.wpart = part; }
     const res = view.result;
-    return `${chips}<div class="chips">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
+    return `${chips}<div class="chips c${Math.min(avail.length, 3)}">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
       ${card(`<p class="question">${esc(tx(item))}</p><p class="muted">${t(sk === 'speaking' ? 'spRec' + part.slice(2) : 'wRec' + part.slice(1))}</p>
         ${sk === 'speaking' ? `${btn('inext', t('nextPrompt'), '', 'primary')}${btn('nav', t('toLab'), 'lab')}`
           : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
@@ -1151,7 +1151,7 @@
         const avail = parts.filter(p => (I[p]?.[lv] || []).length);
         const part = avail.includes(view.part) ? view.part : avail[0];
         const list = part ? I[part][lv] : [], item = list.length ? list[(view.i || 0) % list.length] : null;
-        body = !item ? `<p class="muted">${t('noItems')}</p>` : `<div class="chips">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
+        body = !item ? `<p class="muted">${t('noItems')}</p>` : `<div class="chips c${Math.min(avail.length, 3)}">${avail.map(p => btn('ipart', t(p[0] === 'w' ? 'wt' + p.slice(1) : p), p, p === part ? 'primary small' : 'small')).join('')}</div>
           ${card(`<p class="question">${esc(tx(item))}</p><p class="muted">${t(tab === 'speaking' ? 'spRec' + part.slice(2) : 'wRec' + part.slice(1))}</p>
             ${tab === 'speaking' ? `${btn('inext', t('nextPrompt'), '', 'primary')}${btn('nav', t('toLab'), 'lab')}`
             : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}

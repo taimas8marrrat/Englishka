@@ -23,6 +23,7 @@ h1, h2, h3, p, ul, ol, form, label { margin: 0; }
 .card.is-done { opacity: .65; } .card.focus { border: 2px solid var(--accent); } .card.warn, .card.warm { border-color: var(--warm-line); background: linear-gradient(var(--warm-soft), var(--surface) 70%); }
 .stack { display: flex; flex-direction: column; gap: var(--s3); } .row { display: flex; flex-wrap: wrap; gap: var(--s3); } .wrap { flex-wrap: wrap; }
 .chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+.chips.c1 { grid-template-columns: minmax(0, 1fr); } .chips.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .chips.c4 { grid-template-columns: repeat(auto-fit, minmax(min(3.6em, 100%), 1fr)); } .chips.c4 .btn, .chips.c5 .btn { padding-left: 2px; padding-right: 2px; }
 @media (max-width: 360px) { .chips.c4 .btn, .chips.c5 .btn { font-size: .85rem; } } .chips.c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .chips .btn { width: 100%; min-width: 0; padding-left: 4px; padding-right: 4px; align-self: stretch; }
