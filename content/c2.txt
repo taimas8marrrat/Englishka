@@ -1,5 +1,7 @@
 @cleftadv|Advanced focusing
 E: Fronting and pseudo-clefts control emphasis: Such was ..., So great was ..., What it comes down to is ...
+R: Вынос вперёд и псевдорасщеплённые предложения управляют акцентом: Such was ..., So great was ..., What it comes down to is ...
+K: Алға шығару (fronting) және жалған бөлшектелген сөйлемдер екпінді басқарады: Such was ..., So great was ..., What it comes down to is ...
 x: So great was the demand that the site crashed.
 x: Such was his anger that he left.
 x: What it comes down to is trust.
@@ -14,6 +16,8 @@ q: What it all ___ down to is money.|comes|goes|falls
 s: Deliver a persuasive opening using three focusing structures.
 @nuancemodal|Nuance with modal verbs
 E: will for habits and annoyance, would for past habit, may well for likelihood, might as well for lack of a better option, needn't have for unnecessary action.
+R: will для привычек и раздражения, would для привычек в прошлом, may well для вероятности, might as well при отсутствии лучшего варианта, needn't have для ненужного действия.
+K: will әдет пен ашуға, would өткендегі әдетке, may well ықтималдыққа, might as well жақсырақ нұсқа болмағанда, needn't have қажетсіз әрекетке.
 x: He will leave the lights on.
 x: She may well be right.
 x: We might as well walk.
@@ -28,6 +32,8 @@ q: You ___ have seen his face!|should|ought have|might to
 s: Describe someone's annoying and lovable habits with nuance.
 @idioms|Idioms in context
 E: Use idioms sparingly and exactly: a blessing in disguise, call it a day, on the fence, cut corners, the last straw.
+R: Используйте идиомы редко и точно: a blessing in disguise, call it a day, on the fence, cut corners, the last straw.
+K: Идиомаларды сирек әрі дәл қолданыңыз: a blessing in disguise, call it a day, on the fence, cut corners, the last straw.
 x: Losing that job was a blessing in disguise.
 x: It is late; let us call it a day.
 x: I am still on the fence about it.
@@ -42,6 +48,8 @@ q: To understand someone's hint: ___|read between the lines|read behind the line
 s: Tell a story that naturally includes three idioms.
 @rhetoric|Rhetorical devices
 E: Persuade with repetition, the rule of three, rhetorical questions and balanced contrast.
+R: Убеждайте с помощью повтора, правила трёх, риторических вопросов и уравновешенного противопоставления.
+K: Қайталау, үштік ережесі, риторикалық сұрақтар және теңдестірілген қарсы қою арқылы сендіріңіз.
 x: We can learn, we can adapt, we can succeed.
 x: Who does not want a fair chance?
 x: It is not what you know but how you use it.
@@ -56,6 +64,8 @@ q: ___ only is it cheap, it is also fast.|Not|No|None
 s: Give a two-minute persuasive speech with three devices.
 @precision|Precise word choice
 E: Choose the exact word: imply vs infer, affect vs effect, fewer vs less, comprise vs compose.
+R: Выбирайте точное слово: imply и infer, affect и effect, fewer и less, comprise и compose.
+K: Дәл сөзді таңдаңыз: imply мен infer, affect пен effect, fewer мен less, comprise мен compose.
 x: The tone implies that he is unhappy.
 x: From his tone I infer that he is unhappy.
 x: Sleep affects memory.
@@ -70,6 +80,8 @@ q: The news did not ___ him.|affect|effect|effects
 s: Explain the difference between three pairs of confusing words.
 @irony|Understatement and irony
 E: Understatement says less than you mean: not the best, not exactly, a bit of a problem. Tone carries the meaning.
+R: Преуменьшение говорит меньше, чем вы имеете в виду: not the best, not exactly, a bit of a problem. Смысл передаёт тон.
+K: Кемітіп айту ойдағыдан азырақ айтады: not the best, not exactly, a bit of a problem. Мағынаны үн жеткізеді.
 x: It was not the best day of my life.
 x: He is not exactly punctual.
 x: We have a bit of a problem.
@@ -84,6 +96,8 @@ q: "Well, that went smoothly" after a failure is ___.|irony|a compliment|a quest
 s: Describe a bad day using only understatement.
 @academic|Academic argument
 E: State a claim, support it, concede a limit, conclude. Attribute carefully: studies suggest, the evidence indicates.
+R: Выдвиньте тезис, подкрепите его, признайте ограничение, сделайте вывод. Ссылайтесь осторожно: studies suggest, the evidence indicates.
+K: Тұжырым айтыңыз, оны дәлелдеңіз, шектеуін мойындаңыз, қорытынды жасаңыз. Дереккөзді абайлап көрсетіңіз: studies suggest, the evidence indicates.
 x: This essay argues that routine matters more than talent.
 x: The evidence indicates a clear pattern.
 x: Admittedly, the sample is small.
@@ -98,6 +112,8 @@ q: These findings should be interpreted with ___.|caution|cautious|carefulness
 s: Argue a thesis for three minutes with a counter-argument.
 @concise|Concision and style
 E: Cut empty words: because instead of due to the fact that; now instead of at this point in time. Prefer strong verbs.
+R: Убирайте пустые слова: because вместо due to the fact that; now вместо at this point in time. Предпочитайте сильные глаголы.
+K: Бос сөздерді алып тастаңыз: due to the fact that орнына because; at this point in time орнына now. Күшті етістіктерді таңдаңыз.
 x: We decided to postpone the event.
 x: The report shows three risks.
 x: Because it rained, we stayed in.
@@ -112,6 +128,8 @@ q: Shorter: "has the ability to" = ___|can|is capable of being able|has the poss
 s: Explain a complex idea in five short sentences.
 @negotiation|Diplomatic language
 E: Disagree without attacking: I see your point, however; Would you be open to; I am afraid that may not be feasible.
+R: Возражайте, не нападая: I see your point, however; Would you be open to; I am afraid that may not be feasible.
+K: Шабуылдамай келіспеңіз: I see your point, however; Would you be open to; I am afraid that may not be feasible.
 x: I see your point, although I have a concern.
 x: Would you be open to another option?
 x: I am afraid that may not be feasible.
@@ -126,6 +144,8 @@ q: "I was wondering ___ you could reconsider."|whether|that|what
 s: Negotiate a deadline extension with an imaginary manager.
 @mastery|Self-editing at mastery level
 E: Check in order: meaning, structure, grammar, word choice, punctuation. A dependent clause cannot stand alone.
+R: Проверяйте по порядку: смысл, структура, грамматика, выбор слов, пунктуация. Придаточное предложение не может стоять отдельно.
+K: Ретімен тексеріңіз: мағына, құрылым, грамматика, сөз таңдау, тыныс белгілері. Бағыныңқы сөйлем жеке тұра алмайды.
 x: Although the task was long, we completed it.
 x: The data were collected over two years.
 x: Each of the students has a tablet.

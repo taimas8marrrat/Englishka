@@ -1,5 +1,7 @@
 @articlesgen|Articles 2: general ideas, names and zero article
 E: Use no article for general plurals and uncountables (Education is important). Use the for unique things, superlatives, rivers, mountain ranges, groups (the elderly) and countries with Republic, Kingdom or States. Use no article with most countries, cities, languages, meals, and in school, university, hospital, bed, church when we mean the main purpose.
+R: Без артикля для общих множественных и неисчисляемых (Education is important). the для уникальных вещей, превосходной степени, рек, горных хребтов, групп (the elderly) и стран со словами Republic, Kingdom или States. Без артикля с большинством стран, городов, языков, приёмов пищи и в school, university, hospital, bed, church, когда имеется в виду основное назначение.
+K: Жалпы көпше және саналмайтын зат есімдерге артикль қойылмайды (Education is important). the жалғыз заттарға, асырмалы шырайға, өзендерге, тау жоталарына, топтарға (the elderly) және Republic, Kingdom немесе States сөздері бар елдерге қойылады. Көптеген елдер, қалалар, тілдер, ас ішу атаулары және негізгі мақсаты айтылғанда school, university, hospital, bed, church сөздері артиклсіз қолданылады.
 x: Education is important for society.
 x: The internet has changed the way we work.
 x: She studies at university in Almaty.
@@ -14,6 +16,8 @@ q: ___ internet makes it easy to find information.|The|—|An
 s: Compare life in a city and a village. Use general ideas without the.
 @prepcolloc|Verb + preposition and fixed collocations
 E: Many verbs and adjectives take a fixed preposition: apply for, suffer from, pay for, afraid of, married to, good at, responsible for, different from. Some verbs take none: discuss something, enter a room, marry someone. Learn the whole phrase, not the preposition alone.
+R: Многие глаголы и прилагательные требуют определённого предлога: apply for, suffer from, pay for, afraid of, married to, good at, responsible for, different from. Некоторые глаголы обходятся без него: discuss something, enter a room, marry someone. Учите фразу целиком, а не только предлог.
+K: Көптеген етістіктер мен сын есімдер тұрақты септеулікпен қолданылады: apply for, suffer from, pay for, afraid of, married to, good at, responsible for, different from. Кейбір етістіктерге септеулік керек емес: discuss something, enter a room, marry someone. Септеулікті жеке емес, бүкіл тіркесті жаттаңыз.
 x: We discussed the problem for an hour.
 x: She is married to a doctor.
 x: He applied for a job at a bank.
@@ -28,6 +32,8 @@ q: He suffers ___ headaches.|from|of|with
 s: Describe a problem you discussed with a friend. Use three verb + preposition phrases.
 @paraphrase|Paraphrasing and synonyms
 E: A paraphrase keeps the meaning but changes the words. Four tools: synonyms (rise = increase), word class (rise quickly = a rapid rise), active or passive, and a new clause order. Keep numbers and key facts the same, and do not change the meaning.
+R: Перефразирование сохраняет смысл, но меняет слова. Четыре инструмента: синонимы (rise = increase), часть речи (rise quickly = a rapid rise), актив или пассив и новый порядок частей предложения. Числа и ключевые факты оставляйте прежними и не меняйте смысл.
+K: Перифраз мағынаны сақтап, сөздерді өзгертеді. Төрт тәсіл: синонимдер (rise = increase), сөз табы (rise quickly = a rapid rise), етіс (белсенді не ырықсыз) және сөйлем бөліктерінің жаңа реті. Сандар мен негізгі деректерді өзгертпеңіз, мағынаны да өзгертпеңіз.
 x: Many people use public transport. = A large number of people use public transport.
 x: Prices rose quickly. = There was a rapid rise in prices.
 x: The council built a new library. = A new library was built by the council.

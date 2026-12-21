@@ -1,5 +1,7 @@
 @task2|IELTS Writing Task 2: essay structure
 E: Write at least 250 words in four paragraphs. Introduction: paraphrase the question and give your position. Body 1 and Body 2: one main idea each, built with PEEL (Point, Explanation, Example, Link). Conclusion: restate your position, add no new ideas. Answer every part of the question.
+R: Напишите не меньше 250 слов в четырёх абзацах. Введение: перефразируйте вопрос и выскажите свою позицию. Body 1 и Body 2: по одной главной идее, построенной по PEEL (Point, Explanation, Example, Link). Заключение: повторите свою позицию, без новых идей. Ответьте на каждую часть вопроса.
+K: Төрт азат жолда кемінде 250 сөз жазыңыз. Кіріспе: сұрақты басқаша айтып, өз ұстанымыңызды білдіріңіз. Body 1 және Body 2: әрқайсысында PEEL (Point, Explanation, Example, Link) бойынша құрылған бір негізгі ой. Қорытынды: ұстанымыңызды қайталаңыз, жаңа ой қоспаңыз. Сұрақтың әр бөлігіне жауап беріңіз.
 x: Intro: It is sometimes argued that university education should be free for everyone. I partly agree, as free places would widen access, but a fully free system is hard to fund.
 x: Point: One key reason why free education is beneficial is that it removes financial barriers.
 x: Explanation and example: Talented students from poorer families may otherwise give up their studies. For instance, in Germany, where fees are low, a far wider range of families send children to university.
@@ -14,6 +16,8 @@ q: In PEEL, what does the Example do?|It supports the explanation with specific 
 s: Plan an essay on a topic of your choice: write your position and two PEEL paragraphs.
 @task1|IELTS Writing Task 1: data and letters
 E: Academic Task 1 needs 150 words in 20 minutes: paraphrase the title, write an overview of the main trends without numbers, then two detail paragraphs with grouped data. Trend language: rise, grow, fall, decline, fluctuate, remain stable, peak at, plummet; steadily, sharply, slightly. Comparison: twice as high as, the second-highest, whereas. General Task 1 letters: Dear Sir or Madam ... Yours faithfully (formal); Dear Mr Brown ... Yours sincerely (semi-formal); Hi Anna ... Best wishes (informal).
+R: Academic Task 1 требует 150 слов за 20 минут: перефразируйте заголовок, напишите обзор главных тенденций без цифр, затем два абзаца с деталями и сгруппированными данными. Язык тенденций: rise, grow, fall, decline, fluctuate, remain stable, peak at, plummet; steadily, sharply, slightly. Сравнение: twice as high as, the second-highest, whereas. Письма General Task 1: Dear Sir or Madam ... Yours faithfully (официальное); Dear Mr Brown ... Yours sincerely (полуофициальное); Hi Anna ... Best wishes (неофициальное).
+K: Academic Task 1 үшін 20 минутта 150 сөз керек: тақырыпты басқаша айтыңыз, сандарсыз негізгі үрдістерге шолу жазыңыз, содан кейін топтастырылған деректері бар екі егжей-тегжейлі азат жол. Үрдіс сөздері: rise, grow, fall, decline, fluctuate, remain stable, peak at, plummet; steadily, sharply, slightly. Салыстыру: twice as high as, the second-highest, whereas. General Task 1 хаттары: Dear Sir or Madam ... Yours faithfully (ресми); Dear Mr Brown ... Yours sincerely (жартылай ресми); Hi Anna ... Best wishes (бейресми).
 x: The line graph shows how car ownership changed in three countries between 2000 and 2020.
 x: Overall, car ownership rose steadily in all three countries, while bus use fell.
 x: Exports climbed sharply from 20 to 50 million tonnes and peaked at 80 million in 2015.
@@ -28,6 +32,8 @@ q: Which opening suits a letter to a friend?|Hi Anna, thanks for your email.|Dea
 s: Describe a simple graph in four sentences: introduction, overview and two details.
 @cohesion|Cohesion and paragraphing
 E: Choose linkers by function: addition (in addition, furthermore), contrast (however, whereas, nevertheless), cause (because of, owing to), result (consequently, as a result), example (for instance). However starts a new sentence and is followed by a comma. Use reference words (this, such, these, the former, the latter) and pronouns instead of repeating nouns. Avoid starting every sentence with Firstly, Secondly, Moreover. Give each paragraph one central idea.
+R: Выбирайте связки по функции: добавление (in addition, furthermore), контраст (however, whereas, nevertheless), причина (because of, owing to), результат (consequently, as a result), пример (for instance). However начинает новое предложение, и после него ставится запятая. Используйте слова-ссылки (this, such, these, the former, the latter) и местоимения вместо повтора существительных. Не начинайте каждое предложение с Firstly, Secondly, Moreover. В каждом абзаце одна центральная идея.
+K: Байланыстырғыш сөздерді қызметіне қарай таңдаңыз: қосу (in addition, furthermore), қарсы қою (however, whereas, nevertheless), себеп (because of, owing to), нәтиже (consequently, as a result), мысал (for instance). However жаңа сөйлемді бастайды, одан кейін үтір қойылады. Зат есімдерді қайталамай, сілтеме сөздер (this, such, these, the former, the latter) мен есімдіктерді қолданыңыз. Әр сөйлемді Firstly, Secondly, Moreover деп бастамаңыз. Әр азат жолда бір негізгі ой болсын.
 x: Public transport is cheap. However, it is often crowded.
 x: Cars are convenient, whereas buses are cheaper.
 x: Many cities have built cycle lanes. This has reduced traffic in the centre.
@@ -42,6 +48,8 @@ q: Which pair avoids repetition best?|Cars are popular. They are also expensive.
 s: Write a paragraph of five sentences with four different linkers and one reference word.
 @cautious|Hedging and cautious language
 E: Academic writing avoids absolute claims. Use modals (may, might, could), verbs (tend to, appear to, suggest), adverbs (generally, probably, often), quantifiers (some, many, a majority of) and phrases (it is likely that, to some extent). Avoid always, never, all, everyone, prove and obviously unless you can prove it.
+R: Академическое письмо избегает категоричных утверждений. Используйте модальные глаголы (may, might, could), глаголы (tend to, appear to, suggest), наречия (generally, probably, often), кванторы (some, many, a majority of) и фразы (it is likely that, to some extent). Избегайте always, never, all, everyone, prove и obviously, если не можете это доказать.
+K: Академиялық жазу кесіп-пішілген пікірлерден аулақ болады. Модаль етістіктерді (may, might, could), етістіктерді (tend to, appear to, suggest), үстеулерді (generally, probably, often), мөлшер сөздерін (some, many, a majority of) және тіркестерді (it is likely that, to some extent) қолданыңыз. Дәлелдей алмасаңыз, always, never, all, everyone, prove және obviously сөздерін қолданбаңыз.
 x: Children who read often tend to perform better at school.
 x: This may be due to higher family incomes.
 x: The evidence suggests that sleep affects memory.
@@ -56,6 +64,8 @@ q: Which sentence is the most cautious?|Many people prefer online shopping.|All 
 s: Rewrite three strong claims about technology or education in a cautious way.
 @complexband7|Complex sentences for Band 7
 E: Band 7 needs a good mix of simple and complex sentences with few errors. Relative clauses: who, which, whose; add commas for extra information (Kazakhstan, which is large, ...). Concession: although + clause, despite + noun or -ing; never although ... but. Conditionals: If + present, will; If + past, would; unless; provided that. Check commas and tenses.
+R: Для Band 7 нужно хорошее сочетание простых и сложных предложений с небольшим числом ошибок. Относительные придаточные: who, which, whose; ставьте запятые для дополнительной информации (Kazakhstan, which is large, ...). Уступка: although + придаточное, despite + существительное или -ing; никогда although ... but. Условные: If + present, will; If + past, would; unless; provided that. Проверяйте запятые и времена.
+K: Band 7 үшін қатесі аз жай және күрделі сөйлемдердің жақсы араласуы керек. Анықтауыш бағыныңқылар: who, which, whose; қосымша ақпарат үшін үтір қойыңыз (Kazakhstan, which is large, ...). Қарсылықты мағына: although + бағыныңқы сөйлем, despite + зат есім немесе -ing; ешқашан although ... but емес. Шартты сөйлемдер: If + present, will; If + past, would; unless; provided that. Үтірлер мен шақтарды тексеріңіз.
 x: People who live in cities often have better access to healthcare.
 x: Online shopping, which has grown rapidly, threatens small shops.
 x: Although public transport is cheaper, many people still prefer cars.

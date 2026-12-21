@@ -1,5 +1,7 @@
 @mixedcond|Mixed conditionals
 E: Join a past condition with a present result (If + had done, would + verb) or a present condition with a past result (If + Past Simple, would have done).
+R: Соедините условие в прошлом с результатом в настоящем (If + had done, would + глагол) или условие в настоящем с результатом в прошлом (If + Past Simple, would have done).
+K: Өткендегі шартты қазіргі нәтижемен (If + had done, would + етістік) немесе қазіргі шартты өткендегі нәтижемен (If + Past Simple, would have done) байланыстырыңыз.
 x: If I had slept last night, I would not be so tired now.
 x: If she had taken that job, she would be living in Dubai.
 x: If he were more careful, he would not have lost his passport.
@@ -14,6 +16,8 @@ q: If you ___ more organised, you would not have forgotten the meeting.|were|are
 s: Explain how one past event changed your life today.
 @futureperf|Future Perfect and Future Continuous
 E: will have done: finished before a future point. will be doing: in progress at a future point.
+R: will have done: завершится до момента в будущем. will be doing: будет в процессе в момент в будущем.
+K: will have done: болашақтағы бір сәтке дейін аяқталады. will be doing: болашақтағы бір сәтте жүріп жатады.
 x: By June I will have finished the course.
 x: This time next week I will be sitting on a beach.
 x: She will have worked here for ten years in May.
@@ -28,6 +32,8 @@ q: ___ you be passing the post office later?|Will|Do|Have
 s: Describe your life this time next year and what you will have achieved.
 @narrative|Narrative tenses
 E: Past Simple moves the story, Past Continuous sets the scene, Past Perfect and Past Perfect Continuous look further back.
+R: Past Simple двигает сюжет, Past Continuous создаёт фон, Past Perfect и Past Perfect Continuous смотрят ещё дальше в прошлое.
+K: Past Simple оқиғаны алға жылжытады, Past Continuous көрініс жасайды, Past Perfect пен Past Perfect Continuous одан да әріге қарайды.
 x: The sun was setting when we reached the village.
 x: I had been driving for hours and needed a break.
 x: She opened the door and saw that someone had been there.
@@ -42,6 +48,8 @@ q: It ___ heavily, so we stayed inside.|was raining|has rained|rains
 s: Tell a memorable story using at least three past tenses.
 @causative|Causative: have and get
 E: have/get + object + past participle: someone else does the job for you. It can also describe something unpleasant that happens to you (had my bag stolen).
+R: have/get + объект + past participle: работу за вас делает кто-то другой. Так можно описать и неприятность, которая с вами случилась (had my bag stolen).
+K: have/get + толықтауыш + past participle: жұмысты сіз үшін басқа біреу істейді. Сондай-ақ басыңызға түскен жағымсыз жайтты сипаттауға болады (had my bag stolen).
 x: I had my hair cut yesterday.
 x: We are having our house painted.
 x: You should get your eyes tested.
@@ -56,6 +64,8 @@ q: We will ___ the food delivered.|have|make|do
 s: Say which jobs you do yourself and which you have done for you.
 @reportverbs|Reporting verbs
 E: agree/offer/refuse/promise + to; suggest/admit/deny + -ing; warn/remind/advise + person + to; insist on + -ing; apologise for + -ing.
+R: agree/offer/refuse/promise + to; suggest/admit/deny + -ing; warn/remind/advise + человек + to; insist on + -ing; apologise for + -ing.
+K: agree/offer/refuse/promise + to; suggest/admit/deny + -ing; warn/remind/advise + адам + to; insist on + -ing; apologise for + -ing.
 x: He offered to carry my bag.
 x: She suggested meeting on Friday.
 x: They denied breaking the window.
@@ -70,6 +80,8 @@ q: He warned us ___ near the edge.|not to go|not go|not going
 s: Report a recent discussion using five different reporting verbs.
 @passivereport|Impersonal passive
 E: It is said that ... / He is said to ... report opinions without naming who holds them.
+R: It is said that ... / He is said to ... передают мнение, не называя, кто его высказывает.
+K: It is said that ... / He is said to ... пікірдің кімдікі екенін атамай жеткізеді.
 x: It is believed that the company will expand.
 x: The painting is thought to be very old.
 x: He is said to speak six languages.
@@ -84,6 +96,8 @@ q: It was agreed ___ the meeting would be moved.|that|to|for
 s: Present three rumours or news items without saying who claims them.
 @inversionintro|Emphasis: it is ... who, what I need is
 E: Cleft sentences move the focus: It was X that/who ... ; What + clause + is/was ...
+R: Расщеплённые предложения переносят акцент: It was X that/who ... ; What + придаточное + is/was ...
+K: Бөлшектелген (cleft) сөйлемдер екпінді ауыстырады: It was X that/who ... ; What + бағыныңқы сөйлем + is/was ...
 x: It was my sister who found the keys.
 x: What I really need is more sleep.
 x: It is practice that makes the difference.
@@ -98,6 +112,8 @@ q: What annoys me ___ the noise.|is|are|it
 s: Argue for one change in your city using three cleft sentences.
 @modalspast|Past modals: should have, could have
 E: should have done = regret or criticism. could have done = possible but did not happen. must/might/can't have done = deduction about the past.
+R: should have done = сожаление или упрёк. could have done = было возможно, но не случилось. must/might/can't have done = вывод о прошлом.
+K: should have done = өкініш немесе сын. could have done = мүмкін еді, бірақ болмады. must/might/can't have done = өткен туралы тұжырым.
 x: You should have told me earlier.
 x: We could have taken a taxi.
 x: She must have missed the message.
@@ -112,6 +128,8 @@ q: You ___ spoken to her like that; it was rude.|shouldn't have|mustn't have|nee
 s: Describe a decision you regret and what you could have done.
 @articlesadv|Articles with general and specific meaning
 E: No article for general plurals and uncountables (Water is vital). the for specific ones, unique things, rivers, and groups (the rich).
+R: Без артикля для общих множественных и неисчисляемых (Water is vital). the для конкретных, уникальных вещей, рек и групп (the rich).
+K: Жалпы көпше және саналмайтын зат есімдерге артикль қойылмайды (Water is vital). the нақты заттарға, жалғыз заттарға, өзендерге және топтарға қойылады (the rich).
 x: Life is short.
 x: The life of a nurse is demanding.
 x: Children learn quickly.
@@ -126,6 +144,8 @@ q: ___ unemployed need more support.|The|—|An
 s: Compare a general idea and your own specific experience of it.
 @preposverbs|Dependent prepositions
 E: Learn the preposition with the word: depend on, good at, interested in, responsible for, succeed in, consist of.
+R: Учите предлог вместе со словом: depend on, good at, interested in, responsible for, succeed in, consist of.
+K: Септеулікті сөзбен бірге жаттаңыз: depend on, good at, interested in, responsible for, succeed in, consist of.
 x: It depends on the weather.
 x: She succeeded in passing the exam.
 x: He is responsible for the budget.
@@ -140,6 +160,8 @@ q: They accused him ___ lying.|of|for|in
 s: Describe your skills and duties using six dependent prepositions.
 @emphdo|Contrast and concession
 E: whereas/while compare; nevertheless/nonetheless concede; no matter how / however + adjective means it does not change the result.
+R: whereas/while сравнивают; nevertheless/nonetheless признают; no matter how / however + прилагательное значит, что результат не меняется.
+K: whereas/while салыстырады; nevertheless/nonetheless мойындауды білдіреді; no matter how / however + сын есім нәтиженің өзгермейтінін білдіреді.
 x: Cities are busy, whereas villages are calm.
 x: The task was hard; nevertheless, we finished it.
 x: No matter how tired I am, I read before bed.
@@ -154,6 +176,8 @@ q: ___ the fact that it rained, we went out.|Despite|Although|However
 s: Give a balanced opinion on social media.
 @phrasal2|Phrasal verbs for work and study
 E: Separable verbs take a pronoun in the middle: put it off. Three-part verbs never split: put up with it.
+R: Разделяемые глаголы ставят местоимение в середину: put it off. Глаголы из трёх частей никогда не разделяются: put up with it.
+K: Бөлінетін етістіктерде есімдік ортаға қойылады: put it off. Үш бөлікті етістіктер ешқашан бөлінбейді: put up with it.
 x: We need to carry out a survey.
 x: I came up with a new idea.
 x: She cannot put up with the noise.
@@ -168,6 +192,8 @@ q: He turned ___ the job because the pay was low.|down|off|out
 s: Describe a project you carried out using phrasal verbs.
 @comparadv|Advanced comparisons
 E: far, much, a lot strengthen comparatives; slightly, a little weaken them; the same as, twice as ... as; nowhere near as ... as.
+R: far, much, a lot усиливают сравнительную степень; slightly, a little ослабляют её; the same as, twice as ... as; nowhere near as ... as.
+K: far, much, a lot салыстырмалы шырайды күшейтеді; slightly, a little әлсіретеді; the same as, twice as ... as; nowhere near as ... as.
 x: This route is far shorter than the old one.
 x: My phone is nowhere near as fast as yours.
 x: Rent is twice as high as last year.
@@ -182,6 +208,8 @@ q: His job is similar ___ mine.|to|as|with
 s: Compare two cities in detail.
 @relativeadv|Advanced relative clauses
 E: whose shows possession; preposition + whom/which is formal; which can refer to the whole clause; what = the thing that.
+R: whose показывает принадлежность; предлог + whom/which — официально; which может относиться ко всему предложению; what = то, что.
+K: whose тиесілікті көрсетеді; септеулік + whom/which ресми стиль; which бүкіл сөйлемге қатысты болуы мүмкін; what = сол нәрсе, ол.
 x: The man whose car was stolen called the police.
 x: The company for which I work is small.
 x: He passed, which surprised everyone.
@@ -196,6 +224,8 @@ q: This is the house in ___ I grew up.|which|that|where
 s: Describe three people you know with non-defining clauses.
 @hypothetical|It is time, as if, suppose
 E: It is time + Past Simple; as if + Past for unreal comparisons; suppose/imagine + Past for imaginary situations.
+R: It is time + Past Simple; as if + Past для нереальных сравнений; suppose/imagine + Past для воображаемых ситуаций.
+K: It is time + Past Simple; as if + Past шынайы емес салыстыруға; suppose/imagine + Past қиялдағы жағдайларға.
 x: It is time we left.
 x: He talks as if he knew everything.
 x: Suppose you lost your job, what would you do?
@@ -210,6 +240,8 @@ q: It is time we ___ something about it.|did|will do|to do
 s: Say what it is time for in your life.
 @wordform|Word formation
 E: Suffixes change the word class: -tion, -ment, -ness (nouns), -ful, -less, -able (adjectives), -ly (adverbs); prefixes un-, dis-, in-/im- make negatives.
+R: Суффиксы меняют часть речи: -tion, -ment, -ness (существительные), -ful, -less, -able (прилагательные), -ly (наречия); приставки un-, dis-, in-/im- образуют отрицание.
+K: Жұрнақтар сөз табын өзгертеді: -tion, -ment, -ness (зат есім), -ful, -less, -able (сын есім), -ly (үстеу); un-, dis-, in-/im- префикстері болымсыз мағына береді.
 x: Her kindness was unforgettable.
 x: The development of the app took a month.
 x: This advice is useless without practice.

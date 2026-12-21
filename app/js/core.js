@@ -131,7 +131,7 @@
   function badges(s) {
     return [
       ['lesson1', s.lessons >= 1], ['lesson10', s.lessons >= 10], ['lesson40', s.lessons >= 40],
-      ['words50', (s.solid ?? s.words) >= 50], ['words500', (s.solid ?? s.words) >= 500], ['streak7', s.streak >= 7], ['streak30', s.streak >= 30],
+      ['words50', (s.solid ?? s.words) >= 50], ['words500', (s.solid ?? s.words) >= 500], ['rules5', (s.rules || 0) >= 5], ['rules20', (s.rules || 0) >= 20], ['streak7', s.streak >= 7], ['streak30', s.streak >= 30],
       ['write1', s.writings >= 1], ['write10', s.writings >= 10], ['task10', s.tasks >= 10], ['level1', s.finals >= 1]
     ].map(([id, got]) => ({ id, got }));
   }

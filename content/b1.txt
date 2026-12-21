@@ -1,5 +1,7 @@
 @perfsimple|Present Perfect or Past Simple
 E: Present Perfect links the past to now. Past Simple is for a finished time: yesterday, in 2020, ago.
+R: Present Perfect связывает прошлое с настоящим. Past Simple — для завершённого времени: yesterday, in 2020, ago.
+K: Present Perfect өткенді қазіргімен байланыстырады. Past Simple аяқталған уақытқа қолданылады: yesterday, in 2020, ago.
 x: I have finished my report, so I can relax.
 x: I finished my report two hours ago.
 x: She has worked here since 2023.
@@ -14,6 +16,8 @@ q: I ___ never tried skiing.|have|did|am
 s: Talk about your education: what has happened and when.
 @perfcont|Present Perfect Continuous
 E: have/has been + -ing: an activity that started earlier and continues, or has just stopped with a visible result.
+R: have/has been + -ing: действие, которое началось раньше и продолжается или только что закончилось с видимым результатом.
+K: have/has been + -ing: бұрын басталып, әлі жалғасып жатқан немесе көзге көрінетін нәтижесімен жаңа ғана аяқталған әрекет.
 x: I have been studying for three hours.
 x: She has been living in Astana since June.
 x: Why are your hands dirty? I have been fixing the car.
@@ -28,6 +32,8 @@ q: I ___ him for years.|have known|have been knowing|am knowing
 s: Say what you have been doing lately and why.
 @pastperfect|Past Perfect
 E: had + past participle: the earlier of two past events.
+R: had + past participle: более раннее из двух событий в прошлом.
+K: had + past participle: өткендегі екі оқиғаның ертерегі.
 x: When I arrived, the film had started.
 x: She had never flown before that trip.
 x: He was upset because he had lost his wallet.
@@ -42,6 +48,8 @@ q: ___ you finished before the bell rang?|Had|Have|Were
 s: Tell a story: when you arrived, what had already happened?
 @future|Future forms
 E: will: prediction or instant decision. going to: intention. Present Continuous: arranged event. Present Simple: timetable. will be -ing = in progress at a future time; will have + V3 = finished by a future time.
+R: will: прогноз или мгновенное решение. going to: намерение. Present Continuous: договорённость. Present Simple: расписание. will be -ing = действие в процессе в момент в будущем; will have + V3 = завершится к моменту в будущем.
+K: will: болжам немесе сол сәттегі шешім. going to: ниет. Present Continuous: келісілген оқиға. Present Simple: кесте. will be -ing = болашақтағы белгілі бір сәтте жүріп жатқан әрекет; will have + V3 = болашақтағы бір сәтке дейін аяқталған әрекет.
 x: I am meeting my friend at six.
 x: The train leaves at 9:15.
 x: I think prices will rise.
@@ -56,6 +64,8 @@ q: By Friday I ___ the project.|will have finished|finish|have finish
 s: Describe your arrangements, plans and predictions for this year.
 @cond2|Second Conditional
 E: If + Past Simple, would + verb: unreal or unlikely situations now or in the future.
+R: If + Past Simple, would + глагол: нереальные или маловероятные ситуации сейчас или в будущем.
+K: If + Past Simple, would + етістік: қазір немесе болашақта шындыққа жанаспайтын не екіталай жағдайлар.
 x: If I had more time, I would travel.
 x: If I were you, I would talk to her.
 x: What would you do if you won a million?
@@ -70,6 +80,8 @@ q: If I were you, I ___ that offer.|would accept|will accept|accepted
 s: Imagine you could live anywhere. Explain your choice.
 @cond3|Third Conditional
 E: If + had done, would have done: imagining a different past.
+R: If + had done, would have done: представляем другое прошлое.
+K: If + had done, would have done: өткенді басқаша елестету.
 x: If I had studied, I would have passed.
 x: If we had left earlier, we would not have missed the flight.
 x: She would have come if you had invited her.
@@ -84,6 +96,8 @@ q: What ___ you have done?|would|did|had been
 s: Talk about one past decision and how things could have been different.
 @passive|The passive in all tenses
 E: be (in the needed tense) + past participle. Use by for the doer.
+R: be (в нужном времени) + past participle. Исполнителя вводим через by.
+K: be (қажетті шақта) + past participle. Әрекет иесін by арқылы көрсетеміз.
 x: The work is being done now.
 x: The report has been sent.
 x: You will be informed tomorrow.
@@ -98,6 +112,8 @@ q: I ___ to the meeting yesterday.|was not invited|did not invite|have not invit
 s: Explain how something is made, step by step.
 @reported|Reported speech
 E: After said/told, tenses usually move back: am → was, will → would. Questions use normal word order.
+R: После said/told времена обычно сдвигаются назад: am → was, will → would. В вопросах прямой порядок слов.
+K: said/told сөздерінен кейін шақтар әдетте бір саты артқа ығысады: am → was, will → would. Сұрақтарда сөз тәртібі қалыпты болады.
 x: He said that he was tired.
 x: She told me she would call.
 x: They asked where I lived.
@@ -112,6 +128,8 @@ q: "I will help." She said she ___ help.|would|was|is
 s: Retell a conversation you had today.
 @modals2|Possibility: might, must, can't
 E: must = I am sure it is true. might/may/could = possible. can't = I am sure it is not true. Past: must/can't/might + have + V3.
+R: must = я уверен, что это правда. might/may/could = возможно. can't = я уверен, что это неправда. Прошлое: must/can't/might + have + V3.
+K: must = мұның рас екеніне сенімдімін. might/may/could = мүмкін. can't = мұның рас емес екеніне сенімдімін. Өткен шақ: must/can't/might + have + V3.
 x: She is not answering. She might be asleep.
 x: You have worked all night. You must be exhausted.
 x: That can't be Tom; he is in London.
@@ -126,6 +144,8 @@ q: He ___ be hungry; he has just eaten.|can't|must|is
 s: Look at a person or photo and guess their job and mood.
 @gerund|Gerunds and infinitives: meaning changes
 E: remember/stop/try change meaning: stop smoking (quit) vs stop to smoke (pause in order to smoke).
+R: remember/stop/try меняют значение: stop smoking (бросить) и stop to smoke (остановиться, чтобы покурить).
+K: remember/stop/try мағынасын өзгертеді: stop smoking (тастау) және stop to smoke (темекі тарту үшін тоқтау).
 x: I stopped drinking coffee last year.
 x: We stopped to drink coffee on the way.
 x: Remember to lock the door.
@@ -140,6 +160,8 @@ q: I am looking forward to ___ you.|meeting|meet|met
 s: Talk about habits you stopped, tried and remember.
 @linkers|Linking ideas
 E: although / even though + clause; despite + noun or -ing; however starts a new sentence; so that shows purpose.
+R: although / even though + придаточное; despite + существительное или -ing; however начинает новое предложение; so that показывает цель.
+K: although / even though + бағыныңқы сөйлем; despite + зат есім немесе -ing; however жаңа сөйлемді бастайды; so that мақсатты білдіреді.
 x: Although it was late, we kept working.
 x: Despite the rain, the match continued.
 x: The plan is good. However, it is expensive.
@@ -154,6 +176,8 @@ q: ___ being tired, she finished the task.|Despite|Because|But
 s: Give your opinion on online study, using four linking words.
 @relative2|Extra-information clauses
 E: Clauses between commas add extra information. Use who, which, whose; not that. Whose shows possession.
+R: Части предложения в запятых добавляют дополнительную информацию. Используйте who, which, whose, но не that. Whose показывает принадлежность.
+K: Үтірлермен бөлінген бөліктер қосымша ақпарат береді. who, which, whose қолданыңыз, that емес. Whose тиесілікті көрсетеді.
 x: My brother, who lives in Aktau, is a chef.
 x: Astana, which is very windy, is my home.
 x: The man whose car was stolen called the police.
@@ -168,6 +192,8 @@ q: The town ___ I grew up has changed.|where|which|whose
 s: Describe three people and places with extra details.
 @quantifiers|Too, enough, so, such
 E: too = more than needed. adjective + enough; enough + noun. so + adjective; such + (a) noun.
+R: too = больше, чем нужно. прилагательное + enough; enough + существительное. so + прилагательное; such + (a) существительное.
+K: too = қажеттен артық. сын есім + enough; enough + зат есім. so + сын есім; such + (a) зат есім.
 x: It is too cold to swim.
 x: He is old enough to drive.
 x: We do not have enough chairs.
@@ -182,6 +208,8 @@ q: There were ___ many people that we left early.|so|too|such
 s: Complain politely about a hotel or restaurant.
 @wishes|I wish / if only
 E: wish + past = want the present to be different. wish + had done = regret about the past. wish + would = annoyance or want change.
+R: wish + прошедшее = хочется, чтобы настоящее было другим. wish + had done = сожаление о прошлом. wish + would = раздражение или желание перемен.
+K: wish + өткен шақ = қазіргі жағдайдың басқаша болғанын қалау. wish + had done = өткенге өкіну. wish + would = ашу немесе өзгеріс қалау.
 x: I wish I knew the answer.
 x: I wish I had more free time.
 x: If only I had listened to you.
@@ -196,6 +224,8 @@ q: I wish you ___ stop interrupting.|would|will|do
 s: Say three wishes about now and one regret.
 @phrasal|Common phrasal verbs
 E: Verb + small word with a new meaning: find out (learn), give up (quit), put off (delay), look after (care for).
+R: Глагол + маленькое слово с новым значением: find out (узнать), give up (бросить), put off (отложить), look after (заботиться).
+K: Етістік + жаңа мағына беретін кішкене сөз: find out (білу), give up (тастау), put off (кейінге қалдыру), look after (қамқор болу).
 x: I need to find out the price.
 x: Never give up.
 x: They put off the meeting until Monday.
@@ -210,6 +240,8 @@ q: We have run ___ of time.|out|off|away
 s: Tell a story using five phrasal verbs.
 @indirect|Polite and indirect questions
 E: After Could you tell me / Do you know, use statement word order.
+R: После Could you tell me / Do you know используйте порядок слов утверждения.
+K: Could you tell me / Do you know сөздерінен кейін хабарлы сөйлемнің сөз тәртібін қолданыңыз.
 x: Could you tell me where the station is?
 x: Do you know what time it starts?
 x: I was wondering if you could help me.
@@ -224,6 +256,8 @@ q: Could you let me know if you ___ free?|are|be|is
 s: Role-play: ask a stranger for information politely.
 @tags|Question tags
 E: A positive sentence takes a negative tag, a negative one takes a positive tag. Use the same auxiliary.
+R: Утвердительное предложение получает отрицательный хвостик, отрицательное — утвердительный. Используйте тот же вспомогательный глагол.
+K: Болымды сөйлемге болымсыз сұрақ-қосымша, болымсыз сөйлемге болымды сұрақ-қосымша жалғанады. Сол көмекші етістікті қолданыңыз.
 x: You are a student, aren't you?
 x: She does not drive, does she?
 x: We can start, can't we?
@@ -238,6 +272,8 @@ q: We should leave, ___?|shouldn't we|should we|don't we
 s: Check five facts about a friend using tags.
 @makedo|Make, do, take, get
 E: make = create; do = tasks and work; take = time and actions; get = receive or become.
+R: make = создавать; do = задания и работа; take = время и действия; get = получать или становиться.
+K: make = жасау, туғызу; do = тапсырмалар мен жұмыс; take = уақыт пен әрекеттер; get = алу немесе болу.
 x: I need to make a plan.
 x: Can you do me a favour?
 x: It takes an hour to get there.
@@ -252,6 +288,8 @@ q: Everyone can ___ a mistake.|make|do|take
 s: Describe your day using make, do, take and get.
 @prefer|Preferences: would rather, prefer
 E: prefer + noun or -ing + to; would rather + verb + than; had better + verb gives strong advice.
+R: prefer + существительное или -ing + to; would rather + глагол + than; had better + глагол даёт настойчивый совет.
+K: prefer + зат есім немесе -ing + to; would rather + етістік + than; had better + етістік қатаң кеңес береді.
 x: I prefer tea to coffee.
 x: I would rather stay at home than go out.
 x: She prefers walking to driving.
@@ -266,6 +304,8 @@ q: Would you prefer ___ here or outside?|to eat|eat|ate
 s: Compare five pairs of things you like.
 @exclaim|So, such, what a
 E: so + adjective, such + (a) + adjective + noun, What a + (adj) + noun!, How + adjective!
+R: so + прилагательное, such + (a) + прилагательное + существительное, What a + (прил.) + существительное!, How + прилагательное!
+K: so + сын есім, such + (a) + сын есім + зат есім, What a + (сын есім) + зат есім!, How + сын есім!
 x: The film was so boring.
 x: It was such a lovely day.
 x: What a great idea!

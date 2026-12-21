@@ -86,6 +86,8 @@
   const CUES = ['tea', 'road', 'lunch', 'dinner', 'bed'];
   const cueCard = () => !S.start || S.cue === 'no' ? '' : S.cue ? `<p class="muted center">${fill('cueMine', { cue: t('cue_' + S.cue) })} ${btn('cue', t('cueChange'), '', 'ghost small')}</p>`
     : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips fluid">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
+  // B1+ is English only, but a learner can still peek at the rule or the explanation in the language they chose at the start
+  const nativeHint = obj => { const k = S.ui; return high() && obj && ['ru', 'kk'].includes(k) && obj[k] ? `<details class="hint l1"><summary><i>?</i>${k === 'kk' ? 'Қазақша' : 'По-русски'}</summary><div>${esc(obj[k])}</div></details>` : ''; };
   const lateNote = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? `<p class="nudge calm">${t('lateNote')}</p>` : ''; };
   const say = key => {
     // after three misses in a row a joke stops being funny: the plain message only
@@ -472,7 +474,7 @@
       <form data-form="dictation"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" ${a ? `disabled value="${esc(a.value)}"` : ''}>
       ${a ? '' : `<button class="btn primary">${t('check')}</button>`}</form>${a && !a.ok ? btn('accept', t('alsoRight'), '', 'ghost') : ''}`;
     return `${it.retry ? `<p class="retryHead" data-testid="retry">${t('retryHead')}</p>` : `<p class="muted">${run.i + 1} / ${run.base || run.items.length}</p>`}<progress max="${run.items.length}" value="${run.i}"></progress>
-      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}${!a.ok && it.why && !S.logic ? `<span class="why">${esc(it.why[idx3()] || it.why[0])}</span>` : ''}</p>${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
+      ${card(body)}${a ? `<p class="feedback ${a.ok ? 'good' : 'bad'}" role="status">${a.ok ? say('right') || t('correct') : t('wrong') + ` <b class="ans">${esc(it.a)}</b>`}${!a.ok && say('wrong') ? `<small class="tr">${say('wrong')}</small>` : ''}${!a.ok && it.why && !S.logic ? `<span class="why">${esc(it.why[idx3()] || it.why[0])}</span>` : ''}</p>${!a.ok && it.why ? nativeHint({ ru: it.why[1], kk: it.why[2] }) : ''}${aidHtml(it.why, it.topic || it.lesson)}${btn('advance', t('next'), '', 'primary')}` : ''}
       ${['placement', 'listening'].includes(run.kind) && !S.start ? '' : btn('nav', t('back'), 'today', 'ghost')}`;
   }
 
@@ -703,7 +705,7 @@
     return t('cheerGo');
   }
   const myStats = () => ({
-    lessons: Object.values(S.lessons).filter(x => x.passed).length, words: Object.keys(S.srs).filter(k => !k.startsWith('f:')).length, solid: C.solidCount(S.srs),
+    lessons: Object.values(S.lessons).filter(x => x.passed).length, words: Object.keys(S.srs).filter(k => !k.startsWith('f:')).length, solid: C.solidCount(S.srs), rules: Object.entries(S.srs).filter(([k, c]) => k.startsWith('f:') && (c.box || 0) >= 4).length,
     streak: C.streak(S.days, today()), writings: S.writings.length, tasks: Object.keys(S.tasks).length, finals: Object.keys(S.finals).length
   });
   const formulaQueue = () => {
@@ -1083,7 +1085,7 @@
     },
     awards() {
       return `${back()}<h1>${t('awards')}</h1>${playerBar()}${hint(t('freezeNote'))}
-        <div class="hub">${C.badges(myStats()).map(b => `<div class="card badgecard ${b.got ? 'got' : ''}">${b.got ? '✓ ' : ''}${t('b_' + b.id)}</div>`).join('')}</div>
+        <div class="hub">${C.badges(myStats()).map(b => `<div class="card badgecard ${b.got ? 'got' : ''}">${b.got ? '✓ ' : ''}${t('b_' + b.id)}</div>`).join('')}</div><p class="muted">${t('badgeNote')}</p>
         <form data-form="why" class="card"><label>${t('whyAsk')}<textarea name="why" rows="3" maxlength="300">${esc(S.why)}</textarea></label><button class="btn primary">${t('save')}</button></form>`;
     },
     core() {
@@ -1227,7 +1229,7 @@
       const L = DB.lessons.find(x => x.id === view.id);
       return `${view.back === 'result' ? btn('reviewTest', t('back'), '', 'ghost') : btn('nav', t('back'), 'course', 'ghost')}<h1>${esc(tx(L.title))}</h1>
         ${S.simple && DB.simple?.[L.id] ? card(`<h3>${t('plainTitle')}</h3><p>${esc(DB.simple[L.id][idx3()] || DB.simple[L.id][0])}</p>`, 'focus') : ''}
-        ${card(`<h2>${t('rule')}</h2><p>${esc(tx(L.rule))}</p><p class="formula">${esc(L.formula)}</p>`)}
+        ${card(`<h2>${t('rule')}</h2><p>${esc(tx(L.rule))}</p><p class="formula">${esc(L.formula)}</p>${nativeHint(L.rule)}`)}
         <h2>${t('examples')}</h2>${L.examples.map(e => card(`<p class="en">${esc(e.en)}</p>${sayBtns(e.en)}
           ${lang() !== 'en' ? `<details><summary>${t('showTr')}</summary><p>${esc(e[lang()])}</p></details>` : ''}`)).join('')}
         ${btn('quizLesson', t('exercises'), L.id, 'primary')}`;

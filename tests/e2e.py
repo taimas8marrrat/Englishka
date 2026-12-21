@@ -238,6 +238,11 @@ try:
         home('tests'); act('mixed'); n = 0
         while pg.locator('[data-action="pick"]').count(): act('pick','0'); act('advance'); n += 1
         assert n >= 12 and '%' in pg.inner_text('h1'), n
+        lv = pg.evaluate("(()=>{const s=JSON.parse(localStorage['englishka-v1']);const o=[s.level,s.ui];s.level='B1';s.ui='ru';localStorage['englishka-v1']=JSON.stringify(s);return o})()"); pg.reload(); home('today')
+        pg.evaluate("(()=>{const b=document.createElement('button');b.dataset.action='lesson';b.dataset.arg='B1-perfsimple';b.id='go1';document.getElementById('app').appendChild(b)})()"); pg.click('#go1')
+        assert pg.locator('details.l1').count()==1 and 'Present Perfect' in pg.text_content('details.l1'), 'native-language rule at B1+'
+        pg.evaluate("(l=>{const s=JSON.parse(localStorage['englishka-v1']);s.level=l[0];s.ui=l[1];localStorage['englishka-v1']=JSON.stringify(s)})", lv); pg.reload()
+        home('awards'); assert pg.locator('.badgecard').count() >= 13
         home('today');         act('cue','dinner'); assert pg.evaluate("JSON.parse(localStorage['englishka-v1']).cue")=='dinner'
         # Irbis helper: first visit to the plan shows a tip, "Show me" lights the button, the cross hides it, Settings can switch tips off
         srv2 = subprocess.Popen([sys.executable, '-m', 'http.server', '8771', '-d', sys.argv[1]], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
