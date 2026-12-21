@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3ff">
+<title>Englishka · прототип интро</title>
+<link rel="icon" type="image/png" href="../app/icons/icon-192.png">
+<style>
+/* Prototype of the new first-launch intro and theme picker. Not part of the app yet. */
+:root {
+  --bg: #f6f3ff; --surface: #fff; --text: #1d1830; --muted: #5f5878; --line: #e3dcf6; --accent: #6a3de8; --accent-deep: #4a24b8; --accent-soft: #efe9ff; --accent-text: #6a3de8; --on-accent: #fff; --gold: #f2b53a; --good: #137a43; --bad: #b3261e; --edge: #d5cbf0;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+.dark {
+  --bg: #120e1f; --surface: #1d1730; --text: #f1edff; --muted: #b2a9cf; --line: #2f2748; --accent: #7a52f5; --accent-deep: #4f2fc0; --accent-soft: #2a2145; --accent-text: #a98bff; --frame: #3a3158; --on-accent: #fff; --gold: #ffcf6b; --good: #5fd39a; --bad: #ff8a80; --edge: #0b0814;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body { position: fixed; inset: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; transition: background-color .4s, color .4s; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.intro { position: absolute; inset: 0; display: flex; flex-direction: column; max-width: 560px; margin: 0 auto;
+  padding: calc(14px + env(safe-area-inset-top)) calc(24px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left)); }
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 7px; height: 7px; border-radius: 99px; background: var(--line); transition: width .35s var(--ease), background-color .35s; }
+.dots i.on { width: 22px; background: var(--accent); }
+.skip { border: 0; background: none; color: var(--muted); font-weight: 600; padding: 10px 4px; font-size: .95rem; }
+.skip:hover { color: var(--text); }
+
+.stage { position: relative; flex: 1; min-height: 0; }
+.slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 22px; opacity: 0; visibility: hidden; transform: translateX(40px);
+  transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s .55s; }
+.slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s var(--ease), transform .55s var(--ease), visibility 0s; }
+.slide.past { transform: translateX(-40px); }
+.slide h1 { margin: 0; font-size: clamp(1.9rem, 8.4vw, 2.9rem); line-height: 1.12; letter-spacing: -.025em; font-weight: 800; text-wrap: balance; }
+.slide h1 em { font-style: normal; color: var(--accent-text); }
+.slide p { margin: 0; font-size: clamp(1.05rem, 4.4vw, 1.3rem); color: var(--muted); line-height: 1.4; text-wrap: pretty; }
+.slide .art { height: clamp(110px, 26vh, 200px); display: flex; align-items: flex-end; }
+.slide .art svg { height: 100%; width: auto; max-width: 100%; overflow: visible; }
+.on .rise { animation: rise .7s var(--ease) both; } .on .rise2 { animation: rise .7s var(--ease) .12s both; } .on .rise3 { animation: rise .7s var(--ease) .24s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* art: one geometric idea per slide */
+.flat line { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.flat .path { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 600; stroke-dashoffset: 600; }
+.on .flat .path { animation: draw 1.6s var(--ease) .3s forwards; }
+.flat circle { fill: var(--accent); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.gap rect { rx: 10; }
+.gap .lo { fill: var(--line); } .gap .hi { fill: var(--accent); }
+.on .gap .grow { transform-box: fill-box; transform-origin: bottom; animation: grow .9s var(--ease) both; }
+.on .gap .grow.d2 { animation-delay: .15s; } .on .gap .grow.d3 { animation-delay: .3s; } .on .gap .grow.d4 { animation-delay: .45s; }
+@keyframes grow { from { transform: scaleY(0); } }
+.gap text { fill: var(--muted); font-size: 19px; font-weight: 700; text-anchor: middle; }
+
+.cmp { display: grid; gap: 10px; }
+.cmp div { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); font-size: clamp(.98rem, 4vw, 1.1rem); }
+.cmp b { font-weight: 700; } .cmp span { color: var(--muted); text-align: right; font-size: .92em; }
+.cmp .me { border: 2px solid var(--accent); } .cmp .me span { color: var(--accent-text); font-weight: 700; }
+
+.steps3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.steps3 div { min-height: 7.5em; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; font-weight: 700; font-size: clamp(.85rem, 3.6vw, 1rem); line-height: 1.2; }
+.steps3 small { color: var(--accent-text); font-size: 1.6em; font-weight: 800; line-height: 1; }
+.on .steps3 div { animation: rise .6s var(--ease) both; } .on .steps3 div:nth-child(2) { animation-delay: .12s; } .on .steps3 div:nth-child(3) { animation-delay: .24s; }
+
+.minus { display: grid; gap: 10px; }
+.minus div { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px dashed var(--muted); font-size: clamp(.98rem, 4vw, 1.08rem); line-height: 1.35; }
+.minus i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); display: grid; place-items: center; font-style: normal; font-weight: 800; }
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 10px 30px rgba(74, 36, 184, .25); }
+.brand b { font-size: 1.5rem; letter-spacing: -.01em; }
+.variants { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: .85rem; }
+.variants button { border: 1.5px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 12px; font-weight: 600; font-size: .85rem; }
+.variants button.on { border-color: var(--accent); color: var(--accent-text); }
+.proto-note { font-size: .8rem !important; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 10px; }
+
+/* theme picker */
+.themes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.themes button { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); font-weight: 700; font-size: 1rem; text-align: left; }
+.themes button[aria-pressed="true"] { border-color: var(--accent); }
+.swatch { width: 26px; height: 26px; border-radius: 50%; flex: none; border: 1px solid rgba(0, 0, 0, .12); }
+.swatch.l { background: linear-gradient(135deg, #f6f3ff 50%, #6a3de8 50%); } .swatch.d { background: linear-gradient(135deg, #120e1f 50%, #7a52f5 50%); }
+.previews { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 10px; margin: 0 -24px; padding-left: 24px; padding-right: 24px; scrollbar-width: none; scroll-padding-inline: 24px; }
+.previews::-webkit-scrollbar { display: none; }
+.phone { flex: none; width: 168px; height: 300px; border-radius: 26px; border: 6px solid var(--frame, #1b1530); background: var(--bg); overflow: hidden; scroll-snap-align: start; position: relative; box-shadow: 0 12px 30px rgba(30, 15, 80, .18); transition: background-color .4s; }
+.phone .scr { position: absolute; top: 0; left: 0; width: 312px; transform: scale(.5); transform-origin: 0 0; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; }
+.phone .cap { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.m-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; transition: background-color .4s, border-color .4s; }
+.m-card.f { border: 2px solid var(--accent); }
+.m-h { font-size: 1.4rem; font-weight: 800; margin: 0; } .m-s { color: var(--muted); font-size: .85rem; }
+.m-big { font-size: 1.8rem; font-weight: 800; }
+.m-row { display: flex; gap: 24px; }
+.m-btn { background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 12px; text-align: center; font-weight: 700; box-shadow: 0 4px 0 var(--accent-deep); }
+.m-opt { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px; text-align: center; font-weight: 600; background: var(--surface); }
+.m-bar { height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; } .m-bar i { display: block; height: 100%; background: var(--accent); }
+.m-li { display: flex; justify-content: space-between; font-size: .95rem; padding: 3px 0; } .m-li.d { color: var(--muted); text-decoration: line-through; }
+.m-nav { position: absolute; bottom: 0; left: 0; right: 0; height: 54px; background: var(--surface); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); }
+.m-nav i { margin: 14px auto; width: 22px; height: 22px; border-radius: 7px; background: var(--line); } .m-nav i:first-child { background: var(--accent); }
+
+.foot { display: flex; gap: 10px; padding-top: 12px; }
+.next { flex: 1; min-height: 58px; border: 0; border-radius: 18px; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 1.12rem; box-shadow: 0 4px 0 var(--accent-deep); transition: transform .09s, box-shadow .09s; }
+.next:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-deep); }
+.back { width: 58px; min-height: 58px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--surface); font-size: 1.3rem; }
+.back[hidden] { display: none; }
+.done { position: absolute; inset: 0; display: none; place-items: center; text-align: center; padding: 24px; }
+.done.on { display: grid; } .done h2 { font-size: 1.6rem; margin: 0 0 8px; } .done p { color: var(--muted); margin: 0 0 18px; }
+.done .next { padding: 0 28px; }
+@media (min-width: 900px) { .slide h1 { font-size: 3.1rem; } .phone { width: 164px; height: 300px; } .previews { margin: 0; padding: 4px 0 10px; overflow: visible; justify-content: space-between; } }
+@media (max-height: 640px) { .slide { gap: 14px; } .slide .art { height: 90px; } .phone { width: 150px; height: 260px; } .phone .scr { transform: scale(.44); width: 330px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .flat .path { stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+<div class="intro" id="intro">
+  <div class="top"><div class="dots" id="dots"></div><button class="skip" id="skip">Пропустить</button></div>
+  <div class="stage" id="stage">
+
+    <section class="slide">
+      <div class="art rise"><svg class="flat" viewBox="0 0 300 140" aria-hidden="true"><line x1="10" y1="130" x2="290" y2="130"/><path class="path" d="M15 70 C60 40 80 95 120 72 S190 50 220 78 S270 62 285 70"/><circle cx="285" cy="70" r="7"/></svg></div>
+      <h1 class="rise2">Годами учишь английский, а&nbsp;балл <em>не растёт</em>.</h1>
+      <p class="rise3">Слова есть, приложения есть. Результата на экзамене нет.</p>
+    </section>
+
+    <section class="slide">
+      <div class="art rise"><svg class="gap" viewBox="0 0 300 150" aria-hidden="true">
+        <rect class="lo grow" x="20" y="90" width="50" height="40"/><rect class="lo grow d2" x="85" y="70" width="50" height="60"/>
+        <rect class="hi grow d3" x="165" y="30" width="50" height="100"/><rect class="hi grow d4" x="230" y="10" width="50" height="120"/>
+        <text x="77" y="148">Приложения</text><text x="222" y="148">IELTS</text></svg></div>
+      <h1 class="rise2">Приложения учат фразам для отпуска. IELTS проверяет <em>академический</em> английский.</h1>
+    </section>
+
+    <section class="slide">
+      <h1 class="rise">Честно сравним.</h1>
+      <div class="cmp rise2">
+        <div><b>Приложения со словами</b><span>весело, но мало академического</span></div>
+        <div><b>Репетитор</b><span>сильнее нас, но дорого</span></div>
+        <div><b>Учебник Cambridge</b><span>полно, но без плана</span></div>
+        <div class="me"><b>Englishka</b><span>план до цели, бесплатно</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <h1 class="rise">Тест уровня. План на&nbsp;каждый день. <em>Балл</em> по&nbsp;4&nbsp;навыкам.</h1>
+      <div class="steps3"><div><small>1</small>Узнаёшь свой уровень</div><div><small>2</small>Занимаешься по плану</div><div><small>3</small>Видишь, как растёт балл</div></div>
+      <p class="rise3">Работает без интернета.</p>
+    </section>
+
+    <section class="slide">
+      <h1 class="rise">Чего мы <em>не умеем</em>.</h1>
+      <div class="minus rise2">
+        <div><i>1</i><span>Письмо и речь не проверяет живой экзаменатор. Есть кнопка «Скопировать для ИИ».</span></div>
+        <div><i>2</i><span>Балл здесь оценка, а не официальный результат.</span></div>
+        <div><i>3</i><span>Голоса синтезированы, хоть и звучат естественно.</span></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="brand rise"><img src="../app/icons/icon-192.png" alt=""><b>Englishka</b></div>
+      <h1 class="rise2" id="slogan"></h1>
+      <div class="variants rise3">Слоган: <button data-v="0" class="on">A</button><button data-v="1">B</button><button data-v="2">C</button></div>
+      <p class="proto-note rise3">Только для прототипа: выбери вариант или пришли свой.</p>
+    </section>
+
+    <section class="slide">
+      <h1 class="rise">Светлая или тёмная?</h1>
+      <div class="themes rise2">
+        <button data-theme="light" aria-pressed="true"><span class="swatch l"></span>Светлая</button>
+        <button data-theme="dark" aria-pressed="false"><span class="swatch d"></span>Тёмная</button>
+      </div>
+      <div class="previews rise3" aria-label="Превью экранов">
+        <div class="phone"><div class="scr">
+          <div class="m-card"><div class="m-row"><div><div class="m-s">Цель</div><div class="m-big">6.5</div></div><div><div class="m-s">Сейчас</div><div class="m-big">5.0</div></div></div></div>
+          <div class="m-card f"><b>Сегодня</b><div class="m-li d"><span>Повторить слова</span><span>10 мин</span></div><div class="m-li"><b>Новый урок</b><span>15 мин</span></div><div class="m-li"><span>Письмо</span><span>20 мин</span></div><div class="m-btn" style="margin-top:8px">Продолжить: Новый урок</div></div>
+        </div><div class="m-nav"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="phone"><div class="scr">
+          <p class="m-h">Present Perfect</p>
+          <div class="m-card"><b>Правило</b><p class="m-s" style="margin:6px 0 0">Действие в прошлом, результат важен сейчас.</p><p style="margin:8px 0 0;font-weight:700;color:var(--accent-text)">have / has + V3</p></div>
+          <div class="m-card"><p style="margin:0">I have finished my essay.</p><p class="m-s" style="margin:4px 0 0">Я закончил эссе.</p></div>
+          <div class="m-btn">Упражнения</div>
+        </div><div class="m-nav"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="phone"><div class="scr">
+          <p class="m-h">Слова</p><div class="m-bar"><i style="width:62%"></i></div>
+          <div class="m-card" style="text-align:center"><div class="m-s">B2 · академическое</div><div class="m-big">significant</div><div class="m-s">значительный</div></div>
+          <div class="m-opt">Не помню</div><div class="m-opt">С трудом</div><div class="m-btn">Помню</div>
+        </div><div class="m-nav"><i></i><i></i><i></i><i></i><i></i></div></div>
+      </div>
+    </section>
+
+  </div>
+  <div class="foot"><button class="back" id="back" aria-label="Назад" hidden>←</button><button class="next" id="next">Дальше</button></div>
+  <div class="done" id="done"><div><h2>Здесь открылось бы приложение</h2><p>Дальше: короткий тур по интерфейсу.</p><button class="next" id="again">Посмотреть интро снова</button></div></div>
+</div>
+<script>
+(() => {
+  const SLOGANS = ['До своего балла IELTS по шагу в день.', 'Английский для экзамена, а не для отпуска.', 'Твой план до IELTS 7.'];
+  const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('dots'), next = document.getElementById('next'), back = document.getElementById('back'), skip = document.getElementById('skip'), done = document.getElementById('done');
+  let i = 0;
+  dots.innerHTML = slides.map(() => '<i></i>').join('');
+  const theme = t => { document.body.classList.toggle('dark', t === 'dark'); document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#120e1f' : '#f6f3ff'; document.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === t))); };
+  const slogan = v => { document.getElementById('slogan').textContent = SLOGANS[v]; document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', +b.dataset.v === v)); };
+  function show(n) {
+    i = Math.max(0, Math.min(n, slides.length - 1));
+    slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i); s.setAttribute('aria-hidden', String(k !== i)); });
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    back.hidden = i === 0; skip.style.visibility = i === slides.length - 1 ? 'hidden' : 'visible';
+    next.textContent = i === slides.length - 1 ? 'Начать' : 'Дальше';
+  }
+  const finish = () => done.classList.add('on');
+  next.onclick = () => (i === slides.length - 1 ? finish() : show(i + 1));
+  back.onclick = () => show(i - 1);
+  skip.onclick = () => show(slides.length - 1); // skip still lands on the theme choice
+  document.getElementById('again').onclick = () => { done.classList.remove('on'); show(0); };
+  document.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => theme(b.dataset.theme));
+  document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => slogan(+b.dataset.v));
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  let x0 = null;
+  const st = document.getElementById('stage');
+  st.addEventListener('touchstart', e => { x0 = e.target.closest('.previews') ? null : e.touches[0].clientX; }, { passive: true });
+  st.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
+  if (matchMedia('(prefers-color-scheme: dark)').matches) theme('dark');
+  slogan(0); show(0);
+})();
+</script>
+</body>
+</html>
