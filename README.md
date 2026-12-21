@@ -11,10 +11,24 @@
 
 <p align="center">
   <img src="docs/readme/intro.gif" alt="Интро при первом запуске" width="240">
-  <img src="docs/readme/phone_light_plan.png" alt="План на день, светлая тема" width="240">
-  <img src="docs/readme/phone_dark_library.png" alt="Библиотека, тёмная тема" width="240">
+  <img src="docs/readme/phone_light_plan_ru.png" alt="План на день, светлая тема" width="240">
+  <img src="docs/readme/phone_dark_library_ru.png" alt="Библиотека, тёмная тема" width="240">
 </p>
-<p align="center"><img src="docs/readme/desktop_plan.png" alt="План на компьютере" width="80%"></p>
+<p align="center">
+  <img src="docs/readme/phone_light_reading_ru.png" alt="Чтение IELTS" width="240">
+  <img src="docs/readme/phone_dark_plan_ru.png" alt="План на день, тёмная тема" width="240">
+</p>
+<p align="center"><img src="docs/readme/desktop_plan_ru.png" alt="План на компьютере" width="80%"></p>
+
+<details><summary>С уровня B1 интерфейс на английском</summary>
+<p align="center">
+  <img src="docs/readme/phone_light_plan.png" alt="Plan, light theme" width="200">
+  <img src="docs/readme/phone_light_reading.png" alt="IELTS Reading" width="200">
+  <img src="docs/readme/phone_dark_plan.png" alt="Plan, dark theme" width="200">
+  <img src="docs/readme/phone_dark_library.png" alt="Library, dark theme" width="200">
+</p>
+<p align="center"><img src="docs/readme/desktop_plan.png" alt="Plan on a computer" width="80%"></p>
+</details>
 
 ## Запуск
 
