@@ -87,3 +87,10 @@
 .hp-ring { position: fixed; z-index: 39; border-radius: 18px; pointer-events: none; box-shadow: 0 0 0 4px #ffcf6b, 0 0 0 9999px rgba(20, 10, 50, .5); animation: hp-ring 1.2s ease-in-out infinite; }
 @keyframes hp-ring { 50% { box-shadow: 0 0 0 9px rgba(255, 207, 107, .55), 0 0 0 9999px rgba(20, 10, 50, .5); } }
 @media (prefers-reduced-motion: reduce) { .helper, .hp-pet, .hp-ring { animation: none; } }
+/* interface tour (js/helper.js tour): the wall blocks taps on the app, the ring dims everything but the element */
+.tour-wall { position: fixed; inset: 0; z-index: 38; }
+.tour-ring { animation: none; transition: left .3s, top .3s, width .3s, height .3s; }
+.tour-card { position: fixed; z-index: 41; left: calc(14px + env(safe-area-inset-left)); right: calc(14px + env(safe-area-inset-right)); max-width: 420px; margin: 0 auto; padding: 14px 16px; background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--accent); border-radius: 18px; box-shadow: 0 14px 36px rgba(20, 10, 60, .35); transition: top .3s cubic-bezier(.2, .8, .2, 1); }
+.tour-card small { color: var(--muted); font-weight: 700; } .tour-card p { margin: 4px 0 12px; font-size: 1.05rem; line-height: 1.4; font-weight: 600; }
+.tour-card .hp-btns { justify-content: flex-end; }

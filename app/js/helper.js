@@ -7,7 +7,7 @@ window.Helper = (() => {
   try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const day = () => new Date().toISOString().slice(0, 10);
-  const busy = () => !!document.querySelector('.intro');
+  const busy = () => !!document.querySelector('.intro, .tour-wall');
 
   function hide() {
     if (ring) { ring.remove(); ring = null; }
@@ -60,7 +60,54 @@ window.Helper = (() => {
   }
   ['pointerdown', 'keydown', 'scroll', 'input'].forEach(ev => document.addEventListener(ev, e => { if (!(box && box.contains(e.target))) poke(); }, { capture: true, passive: true }));
 
+  /* ---------- interface tour: one highlighted element and one line per step ---------- */
+  const TOUR = 'englishka-tour';
+  let tour = null;
+  function tourStep() {
+    const T = tour; if (!T) return;
+    const step = T.steps[T.i], el = document.querySelector(step.sel);
+    if (!el) { if (T.i < T.steps.length - 1) { T.i++; return tourStep(); } return tourEnd(); }
+    if (!el.closest('nav')) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const lb = T.labels, last = T.i === T.steps.length - 1;
+    T.card.innerHTML = `<small>${T.i + 1} / ${T.steps.length}</small><p>${step.text}</p><div class="hp-btns">${last ? '' : `<button type="button" class="btn ghost small" data-tour="skip">${lb.skip}</button>`}<button type="button" class="btn primary small" data-tour="next">${last ? lb.done : lb.next}</button></div>`;
+    T.el = el;
+  }
+  // ring and card follow the element while the page scrolls
+  function tourPlace() {
+    const T = tour; if (!T) return;
+    if (T.el && document.contains(T.el)) {
+      const r = T.el.getBoundingClientRect(), pad = 6;
+      // kept inside the screen, so the outline of the top bar or the tab bar is not cut off
+      const x1 = Math.max(4, r.left - pad), y1 = Math.max(4, r.top - pad), x2 = Math.min(innerWidth - 4, r.right + pad), y2 = Math.min(innerHeight - 4, r.bottom + pad);
+      Object.assign(T.ring.style, { left: x1 + 'px', top: y1 + 'px', width: x2 - x1 + 'px', height: y2 - y1 + 'px' });
+      const below = r.top + r.height / 2 < innerHeight / 2, ch = T.card.offsetHeight;
+      T.card.style.top = (below ? Math.min(r.bottom + 16, innerHeight - ch - 12) : Math.max(12, r.top - ch - 16)) + 'px';
+    }
+    requestAnimationFrame(tourPlace);
+  }
+  function tourEnd() {
+    const T = tour; tour = null;
+    if (T) { T.ring.remove(); T.card.remove(); T.wall.remove(); }
+    try { localStorage.setItem(TOUR, '1'); } catch (e) {}
+    poke();
+  }
+  function tourStart(steps, labels) {
+    if (tour || busy() || !steps.length) return;
+    hide(); clearTimeout(idleT);
+    const wall = document.createElement('div'); wall.className = 'tour-wall'; wall.dataset.testid = 'tour';
+    const ring = document.createElement('div'); ring.className = 'hp-ring tour-ring';
+    const card = document.createElement('div'); card.className = 'tour-card'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-live', 'polite');
+    card.addEventListener('click', e => {
+      const a = e.target.closest('[data-tour]'); if (!a) return;
+      if (a.dataset.tour === 'skip' || tour.i === tour.steps.length - 1) tourEnd(); else { tour.i++; tourStep(); }
+    });
+    document.body.append(wall, ring, card);
+    tour = { steps, labels, i: 0, wall, ring, card, el: null };
+    tourStep(); tourPlace();
+  }
+
   return {
+    tour: { start: tourStart, end: tourEnd, active: () => !!tour, done: () => { try { return !!localStorage.getItem(TOUR); } catch (e) { return true; } }, reset: () => { try { localStorage.removeItem(TOUR); } catch (e) {} } },
     // asker() returns { tip, pet } for the current screen, or null when Irbis should keep quiet
     init(asker, words) { ask = asker; labels = words; poke(); },
     show, hide, poke,

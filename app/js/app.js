@@ -265,8 +265,12 @@
     const sels = { skill: '#app .btn.primary', lesson: '[data-action="quizLesson"]', library: '.focusShelf', mock: '#app .btn.primary', words: '', settings: '' };
     return view.name in sels ? tip('hp_' + view.name, sels[view.name] || undefined) : null;
   }
-  // the first visit to a main screen gets one tip, once ever
+  const tourSteps = () => [['[data-action="planGo"]', 'tour1'], ['.card:has(.bandrow)', 'tour2'], ['#nav', 'tour3'], ['[data-testid="top-library"]', 'tour4'], ['[data-action="nav"][data-arg="mock"]', 'tour5'], ['[data-testid="top-settings"]', 'tour6']]
+    .map(([sel, k]) => ({ sel, text: t(k) }));
+  const startTour = () => Helper.tour.start(tourSteps(), { next: t('tourNext'), skip: t('tourSkip'), done: t('tourDone') });
+  // the first visit to a main screen gets one tip, once ever; the first Plan screen gets the tour instead
   function helperFirst() {
+    if (S.start && view.name === 'today' && window.Helper && !Helper.tour.done()) return setTimeout(() => { if (view.name === 'today' && !document.querySelector('.intro')) startTour(); }, 700);
     if (!S.start || !window.Helper || !['today', 'library', 'words', 'mock', 'skill'].includes(view.name)) return;
     const name = view.name;
     setTimeout(() => { if (view.name === name && !document.querySelector('.helper')) { const tip = helperTip(true); if (tip) Helper.show({ ...tip, key: 'first:' + name, once: true }, helperPet()); } }, 1200);
@@ -1410,7 +1414,7 @@
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         ${window.Intro ? card(`<h2>${t('themeTitle')}</h2><div class="chips fluid">${['light', 'dark'].map(k => btn('theme', t('theme_' + k), k, Intro.theme() === k ? 'primary small' : 'small')).join('')}</div>`) : ''}
-        ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
+        ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('tour', t('tourOpen')) : ''}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
         <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
@@ -1429,6 +1433,7 @@
     intro: () => window.Intro && Intro.open(lang(), petSvg),
     audioAll: () => { audioAll(); },
     theme: a => { Intro.setTheme(a); render(); },
+    tour: () => { go('today'); setTimeout(startTour, 400); },
     helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
     // from B1 English is the default; choosing Russian or Kazakh there switches the interface back, English switches it to English again
     lang: a => { if (high() && S.start) { S.enHigh = a === 'en'; if (a !== 'en') S.ui = a; } else S.ui = a; save(); render(); },
@@ -1635,7 +1640,7 @@ ${view.text}`;
       link.download = `englishka-${today()}.json`; link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     },
-    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); window.Helper && Helper.reset(); go('today'); } }
+    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); window.Helper && (Helper.reset(), Helper.tour.reset()); go('today'); } }
   };
   function listen(target) {
     const box = document.getElementById('heard');
