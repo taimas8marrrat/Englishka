@@ -182,7 +182,24 @@ if (C / 'ielts.txt').exists():
             assert 1 <= n <= len(ie['sp2'].get(lv, [])), f'ielts_sp3link: no SP2 card {lv} {n}'
             cards = ie['sp3l'].setdefault(lv, [[] for _ in ie['sp2'][lv]])
             cards[n - 1].append(tri(p[3:6]))
-    (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: sum(len(v) for v in d.values()) for k, d in ie.items()})
+    # model answers, shown only after the learner's own attempt: model[kind][level][n-1] = [paragraph, ...]
+    if (C / 'ielts_models.txt').exists():
+        ie['model'] = {'w1': {}, 'w2': {}}
+        for l in lines('ielts_models.txt'):
+            p = l.split('|')
+            if p[0] != 'M': continue
+            assert len(p) == 5 and 1 <= int(p[3]) <= len(ie[p[1]].get(p[2], [])), f'ielts_models: no prompt {p[1:4]}'
+            arr = ie['model'][p[1]].setdefault(p[2], [None] * len(ie[p[1]][p[2]]))
+            arr[int(p[3]) - 1] = [x.strip() for x in p[4].split('¶') if x.strip()]
+    # paraphrase trainer items: para = [{level, q, a, wrong, why}]
+    if (C / 'paraphrase.txt').exists():
+        ie['para'] = []
+        for l in lines('paraphrase.txt'):
+            p = l.split('|')
+            if p[0] != 'P': continue
+            assert len(p) == 9 and all(p) and p[1] in LEVELS, f'paraphrase: bad line {l[:60]}'
+            ie['para'].append({'level': p[1], 'q': p[2], 'a': p[3], 'wrong': p[4:6], 'why': p[6:9]})
+    (D / 'ielts.json').write_text(json.dumps(ie, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); print('ielts', {k: len(d) if isinstance(d, list) else sum(len(v) for v in d.values()) for k, d in ie.items()})
 # Item types inside a set (after the passage lines):
 #   ? question|right|wrong|wrong[|wrong]       multiple choice (also True/False/Not Given)
 #   H: heading|heading|...                     heading list for the set (reading only, more headings than paragraphs)

@@ -88,6 +88,13 @@
     : card(`<h3>${t('cueTitle')}</h3><p class="muted">${t('cueHint')}</p><div class="chips fluid">${CUES.map(k => btn('cue', t('cue_' + k), k, 'small')).join('')}</div>${btn('cue', t('cueNo'), 'no', 'ghost small')}`);
   // B1+ is English only, but a learner can still peek at the rule or the explanation in the language they chose at the start
   const nativeHint = obj => { const k = S.ui; return high() && obj && ['ru', 'kk'].includes(k) && obj[k] ? `<details class="hint l1"><summary><i>?</i>${k === 'kk' ? 'Қазақша' : 'По-русски'}</summary><div>${esc(obj[k])}</div></details>` : ''; };
+  // a model answer only after the learner's own attempt: compare, do not memorise
+  const modelCard = (part, lv) => { const list = DB.ielts?.[part]?.[lv] || [], m = DB.ielts?.model?.[part]?.[lv]?.[(view.i || 0) % (list.length || 1)];
+    return m ? `<details class="card model"><summary>${t('modelTitle')}</summary><p class="muted">${t('modelHint')}</p>${m.map(x => `<p class="en">${esc(x)}</p>`).join('')}</details>` : ''; };
+  // paraphrase trainer: same meaning in other words vs near misses, up to the learner's level
+  const paraItems = () => { const top = Math.max(1, C.LEVELS.indexOf(S.level)); return C.shuffle((DB.ielts?.para || []).filter(x => C.LEVELS.indexOf(x.level) <= top)).slice(0, 10)
+    .map(x => choice(x.q, x.a, x.wrong, { skill: 'reading', why: x.why, lead: t('paraQ') })); };
+  const paraCard = () => (DB.ielts?.para?.length ? card(`<h3>${t('paraTitle')}</h3><p>${t('paraHint')}</p>${btn('para', t('start'), '', 'primary')}`) : '');
   const lateNote = () => { const h = new Date().getHours(); return h >= 23 || h < 5 ? `<p class="nudge calm">${t('lateNote')}</p>` : ''; };
   const say = key => {
     // after three misses in a row a joke stops being funny: the plain message only
@@ -363,7 +370,7 @@
   }
 
   // retrieval right after the correction: the missed items come back once at the end, so the session ends on a success
-  const RETRY_KINDS = ['lesson', 'weekly', 'vocab', 'mistakes', 'mixed'];
+  const RETRY_KINDS = ['lesson', 'weekly', 'vocab', 'mistakes', 'mixed', 'para'];
   function advance() {
     run.answered = null; run.i++;
     if (run.i >= run.items.length && !run.base && run.wrongIdx?.length && flow?.kind !== 'mock') {
@@ -457,7 +464,7 @@
     const set = run.kind === 'ielts' && DB.ielts_sets.find(y => y.id === run.id);
     if (set && set.kind === 'R') body = `<details class="trans"${it.head ? ' open' : ''}><summary>${t('readPassage')}</summary>${passageHtml(set)}</details>`;
     if (it.head) body += `<p class="muted">${t('headRule')}</p>`;
-    if (it.type === 'choice') body += `${run.kind === 'listening' ? `<button type="button" class="btn primary huge" data-action="playListen" ${(it.plays || 0) >= 2 ? 'disabled' : ''}>${t('play')} · ${2 - (it.plays || 0)}</button>` : ''}<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
+    if (it.type === 'choice') body += `${run.kind === 'listening' ? `<button type="button" class="btn primary huge" data-action="playListen" ${(it.plays || 0) >= 2 ? 'disabled' : ''}>${t('play')} · ${2 - (it.plays || 0)}</button>` : ''}${it.lead ? `<p class="muted">${esc(it.lead)}</p>` : ''}<p class="question">${esc(it.q)}</p><div class="stack">${it.options.map((o, i) =>
       btn('pick', (it.head ? `${ROMAN[i]}. ` : '') + esc(o), i, a ? (o === it.a ? 'good' : o === a.value ? 'bad' : '') : '')).join('')}
       ${['placement', 'listening'].includes(run.kind) ? btn('skip', t('dontKnow'), '', 'ghost') : ''}</div>${run.kind === 'listening' ? btn('listenSkip', t('listenSkip'), '', 'ghost small') : ''}`;
     if (it.type === 'build') body = `<p>${t('build')}</p><p class="muted">${esc(it.hint)}</p>
@@ -897,6 +904,7 @@
           : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
       ${sk === 'writing' && res ? card(`<h3>${res.words} / ${res.minWords} ${t('wordsCount')}</h3><p>${t('linkersUsed')}: ${res.linkers.length ? esc(res.linkers.join(', ')) : '—'}</p>
         ${res.issues.length ? `<ul>${res.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}
+      ${sk === 'writing' && res ? modelCard(part, lv) : ''}
       ${part === 'sp2' ? linked(lv, (view.i || 0) % list.length) : ''}
       ${sk === 'speaking' || res ? rateForm(sk, part) : ''}`;
   }
@@ -1103,6 +1111,7 @@
       const ready = levelLessons(S.level).every(x => S.lessons[x.id]?.passed);
       return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('tests')}</h1>
         ${card(`<h3>${t('weekly')}</h3><p>${t('weeklyHint')}</p>${btn('weekly', t('start'), '', 'primary')}`)}
+        ${paraCard()}
         ${(() => { const ls = mixLessons(); return card(`<h3>${t('mixTitle')}</h3><p>${ls.length ? fill('mixHint', { topics: ls.map(L => esc(tx(L.title))).join(' · ') }) : t('mixLocked')}</p>${ls.length ? btn('mixed', t('start'), '', 'primary') : ''}`); })()}
         ${card(`<h3>${t('vocabTest')}</h3><p>${t('vocabHint')}</p>${btn('vocab', t('start'), '', 'primary')}`)}
         ${card(`<h3>${t('levelTest')} ${S.level}</h3><p>${t('levelHint')}</p>${ready ? btn('final', t('start'), S.level, 'primary') : ''}`)}
@@ -1147,11 +1156,11 @@
             ${tab === 'speaking' ? `${btn('inext', t('nextPrompt'), '', 'primary')}${btn('nav', t('toLab'), 'lab')}`
             : `<form data-form="iwriting"><textarea name="text" rows="10" maxlength="6000" lang="en">${esc(view.text || '')}</textarea><button class="btn primary">${t('check')}</button></form>${btn('inext', t('nextPrompt'), '', 'ghost small')}`}`, 'focus')}
           ${tab === 'writing' && view.result ? card(`<h3>${view.result.words} / ${view.result.minWords} ${t('wordsCount')}</h3><p>${t('linkersUsed')}: ${view.result.linkers.length ? esc(view.result.linkers.join(', ')) : '—'}</p>
-            ${view.result.issues.length ? `<ul>${view.result.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}`;
+            ${view.result.issues.length ? `<ul>${view.result.issues.map(x => `<li>${t('w_' + x.code)}${x.sample ? ` <b>${esc(x.sample)}</b>` : ''}</li>`).join('')}</ul>` : `<p class="feedback good">${t('noIssues')}</p>`}${hint(t('checkLimit'))}${btn('copyAi', t('copyAi'), '', 'primary')}<div id="copied"></div>`) : ''}${tab === 'writing' && view.result ? modelCard(part, lv) : ''}`;
         if (tab === 'writing' && item) { view.ptext = tx(item); view.wpart = part; }
       } else if (tab === 'reading' || tab === 'listening') {
         const kind = tab === 'reading' ? 'R' : 'L', sets = (DB.ielts_sets || []).filter(x => x.kind === kind && (x.level === lv));
-        body = `${hint(t('setsHint'))}<div class="stack">${sets.length ? sets.map(x => btn('iset', `<span class="num">${ICONS[kind === 'R' ? 'text' : 'dialog']}</span><span class="grow">${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level} · ${x.questions.length}</small>`, x.id, 'item rich')).join('') : `<p class="muted">${t('noItems')}</p>`}</div>`;
+        body = `${hint(t('setsHint'))}${kind === 'R' ? paraCard() : ''}<div class="stack">${sets.length ? sets.map(x => btn('iset', `<span class="num">${ICONS[kind === 'R' ? 'text' : 'dialog']}</span><span class="grow">${esc(tx(x.title))}</span><small>${S.read?.[x.id] ? '✓ ' : ''}${x.level} · ${x.questions.length}</small>`, x.id, 'item rich')).join('') : `<p class="muted">${t('noItems')}</p>`}</div>`;
       } else {
         const tips = [...Object.keys(I.tip || {}).flatMap(sk => (I.tip[sk]?.[lv] || []).map(x => [sk, x]))];
         body = `${card(`<h3>${t('examTips')}</h3>${['listening', 'reading', 'writing', 'speaking'].map(sk => { const l = tips.filter(x => x[0] === sk); return l.length ? `<h3>${t('it_' + sk)}</h3><ul>${l.map(x => `<li>${esc(tx(x[1]))}</li>`).join('')}</ul>` : ''; }).join('')}`)}
@@ -1412,6 +1421,7 @@
     cue: a => { S.cue = a; save(); render(); },
     fullDay: () => { const d = dayRec(); d.comeback = false; d.plan = null; save(); render(); },
     mixed: () => startRun('mixed', mixedTest()),
+    para: () => startRun('para', paraItems()),
     weekly: () => go('predict', { kind: 'weekly' }),
     predict: a => startRun('weekly', weeklyTest(), a === 'skip' ? {} : { guess: Number(a) }),
     vocab: () => startRun('vocab', wordTest(20)),
