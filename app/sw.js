@@ -1,6 +1,6 @@
-const VERSION = 'a425bf62d9';
+const VERSION = '4771faa3c3';
 const CACHE = 'englishka-' + VERSION;
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/intro.css', 'js/core.js', 'js/i18n.js', 'js/speech.js', 'js/extras.js', 'js/packs.js', 'js/store.js', 'js/card.js', 'js/intro.js', 'js/helper.js', 'js/app.js',
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'css/style.css', 'css/intro.css', 'css/theme.css', 'js/core.js', 'js/i18n.js', 'js/speech.js', 'js/extras.js', 'js/packs.js', 'js/store.js', 'js/card.js', 'js/intro.js', 'js/helper.js', 'js/app.js',
   'data/lessons.json', 'data/words.json', 'data/dialogs.json', 'data/texts.json', 'data/test.json', 'data/listen.json', 'data/simple.json', 'data/why.json', 'data/guide.json', 'data/ielts.json', 'data/ielts_sets.json', 'data/audio.json', 'data/criteria.json', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('englishka-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

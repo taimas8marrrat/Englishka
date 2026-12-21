@@ -1409,6 +1409,7 @@
         ${card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, lang() === k ? 'primary' : '')).join('')}</div>${high() ? `<p class="muted">${t('langHigh')}</p>` : ''}`)}
         ${card(`<h2>${t('yourLevel')}: ${S.level}</h2>${btn('test', t('retake'))}${levelPicker()}`)}
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
+        ${window.Intro ? card(`<h2>${t('themeTitle')}</h2><div class="chips fluid">${['light', 'dark'].map(k => btn('theme', t('theme_' + k), k, Intro.theme() === k ? 'primary small' : 'small')).join('')}</div>`) : ''}
         ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
         <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
@@ -1427,6 +1428,7 @@
     nav: a => go(a),
     intro: () => window.Intro && Intro.open(lang(), petSvg),
     audioAll: () => { audioAll(); },
+    theme: a => { Intro.setTheme(a); render(); },
     helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
     // from B1 English is the default; choosing Russian or Kazakh there switches the interface back, English switches it to English again
     lang: a => { if (high() && S.start) { S.enHigh = a === 'en'; if (a !== 'en') S.ui = a; } else S.ui = a; save(); render(); },

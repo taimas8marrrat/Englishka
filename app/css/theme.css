@@ -1,0 +1,18 @@
+/* Dark theme: html.dark (chosen in the intro or in Settings; js/intro.js setTheme). Text contrast is 4.5:1 or more everywhere. */
+html.dark {
+  color-scheme: dark;
+  --bg: #120e1f; --surface: #1d1730; --text: #f1edff; --muted: #b2a9cf; --line: #2f2748; --edge: #0b0814;
+  --accent: #a98bff; --accent-deep: #6a3de8; --accent-soft: #2a2145; --accent-text: #a98bff; --on-accent: #120e1f; --good: #5fd39a; --bad: #ff8a80;
+  --shadow: 0 6px 20px rgba(0, 0, 0, .35); --frame: #3a3158;
+}
+/* style.css uses --accent-deep for some text; in dark that shade is the button edge, so text takes the light accent */
+html.dark .shelfName, html.dark .num, html.dark .btn.tile .pct, html.dark .wq, html.dark .topbar .iconbtn:nth-child(2), html.dark details.more > summary, html.dark .weekhead b,
+html.dark .cdrow.cd-done > b, html.dark .pair .big, html.dark .recs b { color: var(--accent); }
+html.dark .btn.opt.good { background: #173526; }
+html.dark .nudge.calm { background: #173526; color: #cfeedd; }
+html.dark .nudge.warm { background: #3a2c12; color: #f6e2bd; }
+html.dark .nudge.grow { color: var(--text); }
+html.dark .btn.soft { background: rgba(255, 255, 255, .06); border-color: var(--line); }
+html.dark .mockclock { box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+html.dark .btn.mpill.on small { color: var(--on-accent); }
+html.dark .pet-svg { filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .35)); }

@@ -1,134 +1,125 @@
-/* First-launch presentation (~30 s) and a short "how to start" screen. Plain SVG + CSS motion, no libraries.
-   Intro.open(lang, petSvg) shows it; it marks itself seen in localStorage. Re-open from Settings. */
+/* First-launch intro: 7 full-screen slides, one thought each (pain, why, honest comparison, what we do, what we can't do,
+   slogan, light or dark theme with live previews). Shown on first launch and after a reset; re-open from Settings.
+   Also owns the theme: html.dark, stored in localStorage (the early script in index.html applies it before paint). */
 window.Intro = (() => {
-  const SEEN = 'englishka-intro';
+  const SEEN = 'englishka-intro', THEME = 'englishka-theme';
   /* key: [en, ru, kk] */
   const T = {
-    close: ['Close', 'Закрыть', 'Жабу'], next: ['Next', 'Дальше', 'Әрі қарай'], start: ['Start', 'Начать', 'Бастау'], again: ['Watch again', 'Смотреть снова', 'Қайта көру'],
-    s0a: ['Not a word game.', 'Не игра в слова.', 'Сөз ойыны емес.'],
-    s0b: ['A path to IELTS 7+.', 'Путь к IELTS 7+.', 'IELTS 7+ жолы.'],
-    s1t: ['What you get here', 'Что ты получаешь', 'Мұнда не аласың'],
-    s1l: ['Usual apps', 'Обычные приложения', 'Әдеттегі қосымшалар'],
-    s1r: ['Englishka', 'Englishka', 'Englishka'],
-    c1a: ['Everyday phrases', 'Бытовые фразы', 'Тұрмыстық фразалар'], c1b: ['Academic English up to C1', 'Академический английский до C1', 'C1-ге дейін академиялық ағылшын'],
-    c2a: ['Points and streaks', 'Очки и серии', 'Ұпай мен серия'], c2b: ['IELTS band for each skill', 'Балл IELTS по каждому навыку', 'Әр дағды бойынша IELTS балы'],
-    c3a: ['One course for all', 'Один курс для всех', 'Бәріне бір курс'], c3b: ['Level test and your own plan', 'Тест уровня и личный план', 'Деңгей тесті және жеке жоспар'],
-    c4a: ['Subscription, internet', 'Подписка, интернет', 'Жазылым, интернет'], c4b: ['Free and offline', 'Бесплатно и офлайн', 'Тегін және офлайн'],
-    s2t: ['Starts from your level', 'Старт с твоего уровня', 'Өз деңгейіңнен бастау'],
-    s2p: ['The test finds your level in grammar and listening. Then a plan for every day, built around your target band and exam date.', 'Тест определит уровень по грамматике и аудированию. Дальше план на каждый день под твой целевой балл и дату экзамена.', 'Тест грамматика мен тыңдалым бойынша деңгейіңді анықтайды. Содан кейін мақсатты балл мен емтихан күніне арналған күнделікті жоспар.'],
-    s3t: ['Four IELTS skills', 'Четыре навыка IELTS', 'IELTS-тің төрт дағдысы'],
-    s3p: ['76 sets in IELTS format and a mock exam with a timer. You see your band grow.', '76 наборов в формате IELTS и пробный экзамен с таймером. Ты видишь, как растёт балл.', 'IELTS форматында 76 жинақ және таймері бар сынақ емтихан. Балың қалай өсетінін көресің.'],
-    sk1: ['Listening', 'Аудирование', 'Тыңдалым'], sk2: ['Reading', 'Чтение', 'Оқылым'], sk3: ['Writing', 'Письмо', 'Жазылым'], sk4: ['Speaking', 'Речь', 'Айтылым'],
-    s4t: ['Voices without internet', 'Голоса без интернета', 'Интернетсіз дауыстар'],
-    s4p: ['3,700+ recordings of British and American neural voices. 2,800+ words, 107 lessons, 62 dialogues.', '3 700+ записей британских и американских нейроголосов. 2 800+ слов, 107 уроков, 62 диалога.', 'Британ және америка нейродауыстарының 3 700+ жазбасы. 2 800+ сөз, 107 сабақ, 62 диалог.'],
-    s5t: ['Irbis grows with you', 'Ирбис растёт вместе с тобой', 'Ілбіс сенімен бірге өседі'],
-    s5p: ['Study every day and your snow leopard grows up. Miss days and he gets sad.', 'Занимайся каждый день, и твой снежный барс вырастет. Пропустишь дни, и он загрустит.', 'Күн сайын оқысаң, қар барысың өседі. Күн жіберсең, ол мұңаяды.'],
-    s5f: ['Free. No ads. No subscription.', 'Бесплатно. Без рекламы. Без подписки.', 'Тегін. Жарнамасыз. Жазылымсыз.'],
-    h0: ['How to start', 'Как начать', 'Қалай бастау'],
-    h1t: ['Set a goal', 'Поставь цель', 'Мақсат қой'], h1p: ['Target band and exam date.', 'Целевой балл и дату экзамена.', 'Мақсатты балл мен емтихан күні.'],
-    h2t: ['Take the level test', 'Пройди тест уровня', 'Деңгей тестін тапсыр'], h2p: ['About 20 minutes, no dictionary.', 'Около 20 минут, без словаря.', 'Шамамен 20 минут, сөздіксіз.'],
-    h3t: ['Follow the Plan tab', 'Занимайся по вкладке «План»', '«Жоспар» қойындысымен оқы'], h3p: ['Steps for today, from top to bottom. Voices and minutes per day are in Settings.', 'Шаги на сегодня сверху вниз. Голоса и минуты в день меняются в настройках.', 'Бүгінгі қадамдар жоғарыдан төмен. Дауыс пен күнделікті минут баптауда.']
+    skip: ['Skip', 'Пропустить', 'Өткізу'], next: ['Next', 'Дальше', 'Әрі қарай'], start: ['Start', 'Начать', 'Бастау'], back: ['Back', 'Назад', 'Артқа'],
+    s1h: ['Years of English, and your band <em>doesn’t move</em>.', 'Годами учишь английский, а&nbsp;балл <em>не растёт</em>.', 'Ағылшынды жылдар бойы оқисың, ал балл <em>өспейді</em>.'],
+    s1p: ['You know words, you have apps. The exam score stays the same.', 'Слова есть, приложения есть. Результата на экзамене нет.', 'Сөз бар, қосымша бар. Емтиханда нәтиже жоқ.'],
+    s2h: ['Apps teach holiday phrases. IELTS tests <em>academic</em> English.', 'Приложения учат фразам для отпуска. IELTS проверяет <em>академический</em> английский.', 'Қосымшалар демалыс фразаларын үйретеді. IELTS <em>академиялық</em> ағылшынды тексереді.'],
+    s2a: ['Apps', 'Приложения', 'Қосымшалар'],
+    s3h: ['An honest comparison.', 'Честно сравним.', 'Адал салыстырайық.'],
+    c1: [['Word apps', 'fun, little academic English'], ['Приложения со словами', 'весело, но мало академического'], ['Сөз қосымшалары', 'қызық, бірақ академиялығы аз']],
+    c2: [['A tutor', 'stronger than us, but costly'], ['Репетитор', 'сильнее нас, но дорого'], ['Репетитор', 'бізден мықты, бірақ қымбат']],
+    c3: [['Cambridge books', 'complete, but no plan'], ['Учебник Cambridge', 'полно, но без плана'], ['Cambridge оқулығы', 'толық, бірақ жоспарсыз']],
+    c4: [['Englishka', 'a plan to your goal, free'], ['Englishka', 'план до цели, бесплатно'], ['Englishka', 'мақсатқа дейін жоспар, тегін']],
+    s4h: ['Level test. A plan for every day. A <em>band</em> for 4 skills.', 'Тест уровня. План на&nbsp;каждый день. <em>Балл</em> по&nbsp;4&nbsp;навыкам.', 'Деңгей тесті. Күнделікті жоспар. 4 дағды бойынша <em>балл</em>.'],
+    s4a: [['Find your level', 'Study by the plan', 'Watch your band grow'], ['Узнаёшь свой уровень', 'Занимаешься по плану', 'Видишь, как растёт балл'], ['Деңгейіңді білесің', 'Жоспармен оқисың', 'Балың өскенін көресің']],
+    s4p: ['Works offline.', 'Работает без интернета.', 'Интернетсіз жұмыс істейді.'],
+    s5h: ['What we <em>can’t</em> do.', 'Чего мы <em>не умеем</em>.', 'Біз <em>не істей алмаймыз</em>.'],
+    s5a: [['No live examiner checks your writing and speaking. There is a “Copy for teacher or AI” button.', 'The band here is an estimate, not an official score.', 'The voices are synthetic, though they sound natural.'],
+      ['Письмо и речь не проверяет живой экзаменатор. Есть кнопка «Скопировать для учителя или ИИ».', 'Балл здесь оценка, а не официальный результат.', 'Голоса синтезированы, хоть и звучат естественно.'],
+      ['Жазылым мен айтылымды тірі емтихан алушы тексермейді. «Мұғалімге немесе ЖИ-ге көшіру» батырмасы бар.', 'Мұндағы балл — болжам, ресми нәтиже емес.', 'Дауыстар синтезделген, бірақ табиғи естіледі.']],
+    slogan: ['To your IELTS band, one step a day.', 'До своего балла IELTS по шагу в день.', 'IELTS балыңа дейін күніне бір қадам.'],
+    s7h: ['Light or dark?', 'Светлая или тёмная?', 'Ашық па, әлде қараңғы ма?'],
+    light: ['Light', 'Светлая', 'Ашық'], dark: ['Dark', 'Тёмная', 'Қараңғы'], change: ['You can change it later in Settings.', 'Поменять можно в настройках.', 'Кейін баптауда өзгертуге болады.'],
+    // live previews of three main screens
+    pv: [['Target', 'Now', 'Today', 'Review words', 'New lesson', 'Writing', 'min', 'Continue: New lesson', 'Rule', 'Action in the past, result matters now.', 'I finished my essay.', 'Exercises', 'Words', 'B2 · academic', 'important', 'Forgot', 'Hard', 'Remember'],
+      ['Цель', 'Сейчас', 'Сегодня', 'Повторить слова', 'Новый урок', 'Письмо', 'мин', 'Продолжить: Новый урок', 'Правило', 'Действие в прошлом, результат важен сейчас.', 'Я закончил эссе.', 'Упражнения', 'Слова', 'B2 · академическое', 'значительный', 'Не помню', 'С трудом', 'Помню'],
+      ['Мақсат', 'Қазір', 'Бүгін', 'Сөздерді қайталау', 'Жаңа сабақ', 'Жазылым', 'мин', 'Жалғастыру: Жаңа сабақ', 'Ереже', 'Өткендегі әрекет, нәтижесі қазір маңызды.', 'Мен эссені бітірдім.', 'Жаттығулар', 'Сөздер', 'B2 · академиялық', 'маңызды', 'Есімде жоқ', 'Қиын', 'Есімде']]
   };
-  const LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-  const DUR = [4000, 6500, 5000, 5500, 4500, 5000];
-  let el = null, i = 0, timer = null, L = 1, pet = null, onClose = null;
+  let el = null, i = 0, L = 1, onClose = null;
   const t = k => T[k][L];
   const seen = () => { try { return !!localStorage.getItem(SEEN); } catch (e) { return true; } };
   const mark = () => { try { localStorage.setItem(SEEN, '1'); } catch (e) {} };
-  const reduced = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // background geometry: rings, triangle, dotted grid; each scene shifts it via a class on the root
-  const geo = `<svg class="ix-geo" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><pattern id="ixdots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#fff" opacity=".18"/></pattern>
-      <linearGradient id="ixg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a2ff"/><stop offset="1" stop-color="#ffcf6b"/></linearGradient></defs>
-    <rect width="400" height="800" fill="url(#ixdots)"/>
-    <g class="g1"><circle cx="330" cy="120" r="120" fill="none" stroke="url(#ixg)" stroke-width="2" stroke-dasharray="6 10" opacity=".55"/><circle cx="330" cy="120" r="78" fill="none" stroke="#fff" stroke-width="1" opacity=".25"/></g>
-    <g class="g2"><path d="M40 640 L150 470 L260 640 Z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".22"/></g>
-    <g class="g3"><rect x="-40" y="300" width="140" height="140" rx="18" fill="#fff" opacity=".05" transform="rotate(18 30 370)"/></g>
-    <g class="g4"><circle cx="360" cy="700" r="60" fill="#ffcf6b" opacity=".12"/></g>
-  </svg>`;
-
-  const ICON = {
-    l: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',
-    r: 'M4 5.5C6 4 9 4 12 6c3-2 6-2 8-.5V19c-2-1.5-5-1.5-8 .5-3-2-6-2-8-.5zM12 6v13.5',
-    w: 'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',
-    s: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7'
-  };
-  const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-
-  function scenes() {
-    const row = n => `<li style="--d:${.5 + n * .55}s"><span class="ix-old"><s>${t('c' + n + 'a')}</s></span><b>${t('c' + n + 'b')}</b></li>`;
+  /* ---------- theme ---------- */
+  const theme = () => document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+  function setTheme(v) {
+    document.documentElement.classList.toggle('dark', v === 'dark');
+    const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = v === 'dark' ? '#120e1f' : '#6a3de8';
+    try { localStorage.setItem(THEME, v); } catch (e) {}
+    if (el) el.querySelectorAll('[data-theme]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.theme === v)));
+  }
+  const nav = '<div class="pv-nav"><i></i><i></i><i></i><i></i><i></i></div>';
+  function previews() {
+    const p = T.pv[L], li = (a, m, c = '') => `<div class="pv-li ${c}"><span>${a}</span><span>${m} ${p[6]}</span></div>`;
+    return `<div class="pv-phone"><div class="pv-scr">
+        <div class="pv-card"><div class="pv-row"><div><small>${p[0]}</small><b class="pv-big">6.5</b></div><div><small>${p[1]}</small><b class="pv-big">5.0</b></div></div></div>
+        <div class="pv-card f"><b>${p[2]}</b>${li(p[3], 10, 'd')}${li(`<b>${p[4]}</b>`, 15)}${li(p[5], 20)}<div class="pv-btn">${p[7]}</div></div></div>${nav}</div>
+      <div class="pv-phone"><div class="pv-scr"><p class="pv-h">Present Perfect</p>
+        <div class="pv-card"><b>${p[8]}</b><p class="pv-m">${p[9]}</p><p class="pv-f">have / has + V3</p></div>
+        <div class="pv-card"><p>I have finished my essay.</p><p class="pv-m">${p[10]}</p></div><div class="pv-btn">${p[11]}</div></div>${nav}</div>
+      <div class="pv-phone"><div class="pv-scr"><p class="pv-h">${p[12]}</p><div class="pv-bar"><i></i></div>
+        <div class="pv-card c"><small>${p[13]}</small><b class="pv-big">significant</b><small>${p[14]}</small></div>
+        <div class="pv-opt">${p[15]}</div><div class="pv-opt">${p[16]}</div><div class="pv-btn">${p[17]}</div></div>${nav}</div>`;
+  }
+  function slides() {
+    const row = (k, me) => `<div class="${me ? 'me' : ''}"><b>${T[k][L][0]}</b><span>${T[k][L][1]}</span></div>`;
     return [
-      `<div class="ix-hero"><div class="ix-badge"><span class="ix-orbit"></span><img src="icons/icon-192.png" alt=""></div>
-        <h1 class="ix-word">${'Englishka'.split('').map((c, k) => `<span style="--d:${.15 + k * .06}s">${c}</span>`).join('')}</h1>
-        <p class="ix-up" style="--d:1.1s">${t('s0a')}</p><p class="ix-up ix-gold" style="--d:1.6s">${t('s0b')}</p></div>`,
-      `<h2 class="ix-up">${t('s1t')}</h2><div class="ix-vs ix-up" style="--d:.2s"><span>${t('s1l')}</span><span>${t('s1r')}</span></div>
-        <ul class="ix-cmp">${[1, 2, 3, 4].map(row).join('')}</ul>`,
-      `<h2 class="ix-up">${t('s2t')}</h2><div class="ix-ladder">${LV.map((l, k) => `<div style="--d:${.2 + k * .15}s;--h:${28 + k * 13}%" class="${k === 2 ? 'me' : ''}">${k === 2 ? '<em class="ix-pin"></em>' : ''}<i></i><span>${l}</span></div>`).join('')}</div>
-        <p class="ix-up" style="--d:1.2s">${t('s2p')}</p>`,
-      `<h2 class="ix-up">${t('s3t')}</h2><div class="ix-skills"><div class="ix-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg"/></svg><b data-count>5.0</b><small>IELTS</small></div>
-        ${['l', 'r', 'w', 's'].map((k, n) => `<div class="ix-tile t${n}" style="--d:${.25 + n * .2}s">${ico(ICON[k])}<span>${t('sk' + (n + 1))}</span></div>`).join('')}</div>
-        <p class="ix-up" style="--d:1.3s">${t('s3p')}</p>`,
-      `<h2 class="ix-up">${t('s4t')}</h2><div class="ix-wave" aria-hidden="true">${Array.from({ length: 23 }, (_, k) => `<i style="--k:${k};--a:${(0.35 + Math.abs(Math.sin(k * 1.7)) * .65).toFixed(2)}"></i>`).join('')}</div>
-        <div class="ix-plane ix-up" style="--d:.6s"><span>UK</span><span>US</span><span class="off">Wi-Fi</span></div>
-        <p class="ix-up" style="--d:.9s">${t('s4p')}</p>`,
-      `<h2 class="ix-up">${t('s5t')}</h2><div class="ix-pet">${pet ? [1, 2, 3, 4].map(s => `<div class="st st${s}">${pet(s, 'happy')}</div>`).join('') : ''}</div>
-        <p class="ix-up" style="--d:.4s">${t('s5p')}</p><p class="ix-up ix-gold ix-free" style="--d:2.6s">${t('s5f')}</p>`,
-      `<h2 class="ix-up">${t('h0')}</h2><ol class="ix-how">${[1, 2, 3].map(n => `<li style="--d:${.2 + n * .25}s"><b>${t('h' + n + 't')}</b><span>${t('h' + n + 'p')}</span></li>`).join('')}</ol>
-        <div class="ix-end ix-up" style="--d:1.1s"><button type="button" class="btn primary huge" data-intro="close">${t('start')}</button><button type="button" class="btn ghost" data-intro="again">${t('again')}</button></div>`
+      `<div class="ix-art rise"><svg class="ix-flat" viewBox="0 0 300 140" aria-hidden="true"><line x1="10" y1="130" x2="290" y2="130"/><path class="path" d="M15 70 C60 40 80 95 120 72 S190 50 220 78 S270 62 285 70"/><circle cx="285" cy="70" r="7"/></svg></div>
+        <h1 class="rise2">${t('s1h')}</h1><p class="rise3">${t('s1p')}</p>`,
+      `<div class="ix-art rise"><svg class="ix-gap" viewBox="0 0 300 156" aria-hidden="true"><rect class="lo grow" x="20" y="90" width="50" height="40" rx="10"/><rect class="lo grow d2" x="85" y="70" width="50" height="60" rx="10"/>
+        <rect class="hi grow d3" x="165" y="30" width="50" height="100" rx="10"/><rect class="hi grow d4" x="230" y="10" width="50" height="120" rx="10"/><text x="77" y="152">${t('s2a')}</text><text x="222" y="152">IELTS</text></svg></div>
+        <h1 class="rise2">${t('s2h')}</h1>`,
+      `<h1 class="rise">${t('s3h')}</h1><div class="ix-cmp rise2">${row('c1')}${row('c2')}${row('c3')}${row('c4', true)}</div>`,
+      `<h1 class="rise">${t('s4h')}</h1><div class="ix-steps">${T.s4a[L].map((s, k) => `<div><small>${k + 1}</small>${s}</div>`).join('')}</div><p class="rise3">${t('s4p')}</p>`,
+      `<h1 class="rise">${t('s5h')}</h1><div class="ix-minus rise2">${T.s5a[L].map((s, k) => `<div><i>${k + 1}</i><span>${s}</span></div>`).join('')}</div>`,
+      `<div class="ix-brand rise"><img src="icons/icon-192.png" alt=""><b>Englishka</b></div><h1 class="rise2">${t('slogan')}</h1>`,
+      `<h1 class="rise">${t('s7h')}</h1><div class="ix-themes rise2">
+        <button type="button" data-theme="light" aria-pressed="${theme() === 'light'}"><span class="sw l"></span>${t('light')}</button>
+        <button type="button" data-theme="dark" aria-pressed="${theme() === 'dark'}"><span class="sw d"></span>${t('dark')}</button></div>
+        <div class="ix-previews rise3">${previews()}</div><p class="ix-small rise3">${t('change')}</p>`
     ];
   }
 
   function show(n) {
-    clearTimeout(timer);
-    i = Math.max(0, Math.min(n, 6));
-    el.className = 'intro s' + i + (reduced() ? ' still' : '');
-    el.querySelectorAll('.ix-scene').forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-    el.querySelectorAll('.ix-bars i').forEach((b, k) => { b.className = k < i ? 'done' : k === i ? 'now' : ''; b.style.setProperty('--t', (DUR[k] || 0) + 'ms'); });
-    if (i === 3) count(el.querySelector('[data-count]'));
-    if (i < 6) timer = setTimeout(() => show(i + 1), DUR[i]);
-    else setTimeout(() => { const b = el && el.querySelector('[data-intro="close"]'); if (b) b.focus({ preventScroll: true }); }, 50);
-  }
-  function count(b) {
-    if (!b) return;
-    const t0 = performance.now(), from = 5, to = 7, delay = 600, len = 2200;
-    const step = now => {
-      if (!el || i !== 3) return;
-      const p = Math.min(1, Math.max(0, (now - t0 - delay) / len)), v = from + (to - from) * (1 - Math.pow(1 - p, 3));
-      b.textContent = (Math.round(v * 2) / 2).toFixed(1);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    const last = el.querySelectorAll('.ix-slide').length - 1;
+    i = Math.max(0, Math.min(n, last));
+    el.querySelectorAll('.ix-slide').forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('past', k < i); s.setAttribute('aria-hidden', String(k !== i)); });
+    el.querySelectorAll('.ix-dots i').forEach((d, k) => d.classList.toggle('on', k === i));
+    el.querySelector('[data-intro="back"]').hidden = i === 0;
+    el.querySelector('[data-intro="skip"]').style.visibility = i === last ? 'hidden' : 'visible';
+    el.querySelector('[data-intro="next"]').textContent = i === last ? t('start') : t('next');
   }
   function close() {
-    clearTimeout(timer); mark();
+    mark();
     if (!el) return;
     const x = el; el = null; x.classList.add('out');
     document.removeEventListener('keydown', key);
-    setTimeout(() => x.remove(), reduced() ? 0 : 320);
+    setTimeout(() => x.remove(), 300);
     if (onClose) onClose();
   }
   function key(e) { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); }
 
-  function open(lang, petSvg, done) {
+  function open(lang, _pet, done) {
     if (el) return;
-    L = { en: 0, ru: 1, kk: 2 }[lang] ?? 1; pet = petSvg; onClose = done;
+    L = { en: 0, ru: 1, kk: 2 }[lang] ?? 1; onClose = done;
+    // before a theme was ever chosen, the picker starts from the system setting
+    try { if (!localStorage.getItem(THEME) && matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark'); } catch (e) {}
     el = document.createElement('div');
-    el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Englishka'); el.dataset.testid = 'intro';
-    el.innerHTML = `${geo}<div class="ix-top"><div class="ix-bars">${DUR.map(() => '<i></i>').join('')}</div>
-      <button type="button" class="ix-x" data-intro="close" aria-label="${t('close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>
-      <div class="ix-stage">${scenes().map(s => `<section class="ix-scene">${s}</section>`).join('')}</div>
-      <div class="ix-tap" aria-hidden="true"><span data-intro="prev"></span><span data-intro="next"></span></div>`;
+    el.className = 'intro'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Englishka'); el.dataset.testid = 'intro';
+    const ss = slides();
+    el.innerHTML = `<div class="ix-top"><div class="ix-dots">${ss.map(() => '<i></i>').join('')}</div><button type="button" class="ix-skip" data-intro="skip">${t('skip')}</button></div>
+      <div class="ix-stage">${ss.map(s => `<section class="ix-slide">${s}</section>`).join('')}</div>
+      <div class="ix-foot"><button type="button" class="btn ix-back" data-intro="back" aria-label="${t('back')}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="btn primary huge ix-next" data-intro="next">${t('next')}</button></div>`;
     el.addEventListener('click', e => {
-      const a = e.target.closest('[data-intro]'); if (!a) return;
-      const k = a.dataset.intro;
-      if (k === 'close') close(); else if (k === 'again') show(0);
-      else if (k === 'next' && i < 6) show(i + 1); else if (k === 'prev') show(i - 1);
+      const a = e.target.closest('[data-intro],[data-theme]'); if (!a) return;
+      if (a.dataset.theme) return setTheme(a.dataset.theme);
+      const k = a.dataset.intro, last = el.querySelectorAll('.ix-slide').length - 1;
+      if (k === 'skip') show(last); else if (k === 'back') show(i - 1);
+      else if (k === 'next') { if (i === last) close(); else show(i + 1); }
     });
+    // swipe between slides, but not while scrolling the previews
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.target.closest('.ix-previews') ? null : e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1)); });
     document.addEventListener('keydown', key);
     document.body.append(el);
     show(0);
   }
   const reset = () => { try { localStorage.removeItem(SEEN); } catch (e) {} };
-  return { open, seen, close, reset };
+  return { open, seen, close, reset, theme, setTheme };
 })();

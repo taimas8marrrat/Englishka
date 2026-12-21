@@ -24,8 +24,9 @@ try:
             else: act('nav','library'); act('nav', n)
         course = lambda: home('course')
         pg.goto('http://localhost:8765/')
-        # first-launch presentation opens before the language screen; the corner cross closes it for good
-        pg.wait_for_selector('[data-testid="intro"]'); pg.click('.ix-x'); pg.wait_for_selector('[data-testid="intro"]', state='detached')
+        # first-launch intro opens before the language screen; Skip lands on the theme choice, Start closes it for good
+        pg.wait_for_selector('[data-testid="intro"]'); pg.click('[data-intro="skip"]'); pg.click('[data-theme="dark"]'); assert pg.evaluate("document.documentElement.classList.contains('dark')")
+        pg.click('[data-theme="light"]'); pg.click('[data-intro="next"]'); pg.wait_for_selector('[data-testid="intro"]', state='detached')
         act('lang','ru')
         act('goalDone'); act('test')
         for _ in range(12): act('skip')
