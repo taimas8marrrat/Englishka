@@ -828,7 +828,7 @@ delete=to remove from a computer=Delete old photos.
 explosion=a sudden violent burst=We heard an explosion.
 safely=without danger=They arrived safely.
 useless=having no use=This old key is useless.
-bitter=having a sharp taste=Coffee without sugar is bitter.
+bitter=having a strong taste, not sweet=Coffee without sugar is bitter.
 clinic=a place for medical care=He went to the clinic.
 detective=a person who investigates crimes=The detective found a clue.
 legally=according to the law=You cannot legally drive at twelve.

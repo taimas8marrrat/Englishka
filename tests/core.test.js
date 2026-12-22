@@ -216,3 +216,11 @@ test('progress by skills: can-do, retention, records, streak repair', () => {
   const fixed = { ...days, '2027-01-04': { fixed: true }, '2027-01-05': { fixed: true }, '2027-01-06': on };
   assert.strictEqual(C.streak(fixed, '2027-01-06'), 6);
 });
+
+test('word cards never offer a second right answer', () => {
+  assert.deepStrictEqual(C.soundsLike('son'), ['sun']); assert.deepStrictEqual(C.soundsLike('two').sort(), ['to', 'too']); assert.deepStrictEqual(C.soundsLike('table'), []);
+  const words = data('words'), w = x => words.find(y => y.w === x);
+  assert.ok(C.sameMeaning(w('mistake'), w('error')));       // the same translation
+  assert.ok(C.sameMeaning(w('furthermore'), w('moreover')));  // the same English definition
+  assert.ok(!C.sameMeaning(w('mother'), w('father')));
+});

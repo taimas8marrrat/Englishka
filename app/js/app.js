@@ -45,7 +45,10 @@
     S.snap[C.dayStr()] = { s: C.solidCount(S.srs), c: C.canDo(S.lessons, S.srs).filter(x => x.state === 'done' || x.state === 'solid').length };
     const keys = Object.keys(S.snap).sort(); keys.slice(0, Math.max(0, keys.length - 400)).forEach(k => delete S.snap[k]);
   }
-  function save() { try { snapshot(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() {
+    try { snapshot(); } catch (e) {}   // a failed snapshot must never stop the progress itself from being saved
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
 
   S = migrate(load());
   Speech.prefer(S.voice, S.accent); Speech.setStyle(S.char);
@@ -333,7 +336,8 @@
   const lessonChoice = (L, i) => { const q = L.quiz[i]; return choice(q.q, q.a, q.wrong, { ref: [L.id, i], skill: 'grammar', topic: L.id, why: DB.why?.Q?.[L.id + '#' + i] }); };
   const wordItem = (w, pool) => {
     const meaning = x => x.def ? x.def : lang() === 'kk' ? x.kk : lang() === 'ru' ? x.ru : `${x.ru} / ${x.kk}`;
-    return choice(meaning(w), w.w, C.shuffle(pool.filter(x => x.w !== w.w && x.level === w.level)).slice(0, 3).map(x => x.w), { skill: 'vocab' });
+    // a word with the same meaning would be a second right answer, so it is never offered as a wrong one
+    return choice(meaning(w), w.w, C.shuffle(pool.filter(x => x.w !== w.w && x.level === w.level && !C.sameMeaning(x, w))).slice(0, 3).map(x => x.w), { skill: 'vocab' });
   };
   // words already studied first; before that, the most frequent words of the current level
   function wordTest(n) {
@@ -534,10 +538,12 @@
     let opts;
     if (mode === 'meaning') {
       const m = meaningOf(w);
-      opts = C.shuffle([m, ...C.shuffle(pool.filter(x => meaningOf(x) !== m)).slice(0, 3).map(meaningOf)]); view.answer = m;
+      opts = C.shuffle([m, ...C.shuffle([...new Set(pool.map(meaningOf))].filter(x => x !== m)).slice(0, 3)]); view.answer = m;
     } else {
       const score = x => Math.abs(x.w.length - w.w.length) + (x.w[0] === w.w[0] ? 0 : 2) + Math.random();
-      opts = C.shuffle([w.w, ...pool.map(x => [score(x), x.w]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1])]); view.answer = w.w;
+      // 'sun' and 'son' sound the same: by ear both would be right
+      const same = C.soundsLike(w.w);
+      opts = C.shuffle([w.w, ...pool.filter(x => !same.includes(x.w)).map(x => [score(x), x.w]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(x => x[1])]); view.answer = w.w;
     }
     view.optsFor = key; view.opts = opts; return opts;
   }
@@ -558,7 +564,7 @@
       if (!view.shown && view.autoFor !== w.id) { view.autoFor = w.id; setTimeout(() => Speech.say(w.w, rate()), 300); }
     }
     if (mode === 'type') return card(`<p class="wq">${t('wqType')}</p>${view.shown ? wordAfter(w)
-      : `<button type="button" class="btn primary huge" data-action="say" data-arg="${esc(w.w)}">${t('listenWord')}</button>
+      : `<button type="button" class="btn primary huge" data-action="say" data-arg="${esc(w.w)}">${t('listenWord')}</button>${C.soundsLike(w.w).length ? `<p class="muted" data-testid="soundHint">${esc(meaningOf(w))}</p>` : ''}
          <form data-form="word"><input name="v" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${t('wqType')}"><button class="btn primary">${t('check')}</button></form>`}`, 'wstage');
     wordOpts(w, mode);
     if (mode === 'meaning') return card(`<p class="wq">${t('wqMeaning')}</p>${wordFace(w)}${sayBtns(w.w)}${optBtns()}${view.shown ? `${w.ex ? `<p class="en">${esc(w.ex)}</p>` : ''}${btn('grade', t('next'), view.ok ? 1 : 0, 'primary huge')}` : ''}`, 'wstage');
@@ -978,9 +984,8 @@
   }
   function practice(sk, lv) {
     const I = DB.ielts || {};
-    // writing and speaking prompts exist up to B2 (the exam tasks are the same for every band), the sets for reading and listening go up to C1
     const hasP = l => ['sp1', 'sp2', 'sp3', 'w1', 'w2'].some(p => (I[p]?.[l] || []).length);
-    const levels = sk === 'reading' || sk === 'listening' ? ['A2', 'B1', 'B2', 'C1'] : ['A2', 'B1', 'B2'].filter(hasP);
+    const levels = sk === 'reading' || sk === 'listening' ? ['A2', 'B1', 'B2', 'C1'] : ['A2', 'B1', 'B2', 'C1'].filter(hasP);
     if (!levels.includes(lv)) lv = levels.includes('B2') && C.LEVELS.indexOf(lv) > C.LEVELS.indexOf('B2') ? 'B2' : levels[0];
     const chips = `<div class="chips c${Math.min(levels.length, 4)}">${levels.map(l => btn('ilevel', l, l, l === lv ? 'primary small' : 'small')).join('')}</div>`;
     if (sk === 'reading' || sk === 'listening') {
@@ -1598,8 +1603,8 @@ ${view.text}`;
     speed: a => { S.speed = a; save(); render(); actions.voiceTest(); },
     guide: a => go('guide', { id: a }),
     itab: a => { view.tab = a; view.i = 0; view.part = null; view.result = null; view.text = ''; render(); },
-    ilevel: a => { view.lv = a; view.i = 0; view.part = null; view.rated = null; view.result = null; render(); },
-    ipart: a => { view.part = a; view.i = 0; view.result = null; view.rated = null; render(); },
+    ilevel: a => { view.lv = a; view.i = 0; view.part = null; view.rated = null; view.result = null; view.text = ''; render(); },
+    ipart: a => { view.part = a; view.i = 0; view.result = null; view.rated = null; view.text = ''; render(); },
     inext: () => { view.i = (view.i || 0) + 1; view.result = null; view.rated = null; view.text = ''; render(); },
     iset: a => go('iset', { id: a, ret: view.ret || { name: view.name, skill: view.skill, tab: view.tab, lv: view.lv } }),
     iplay: () => { const x = DB.ielts_sets.find(y => y.id === view.id); if ((view.plays || 0) >= 2) return; if (Speech.say(x.body, rate() * .95)) { view.plays = (view.plays || 0) + 1; render(); } else alert(t('noVoice')); },
@@ -1640,7 +1645,7 @@ ${view.text}`;
       link.download = `englishka-${today()}.json`; link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     },
-    reset: () => { if (confirm(t('sure'))) { S = fresh(); save(); Intro.reset(); window.Helper && (Helper.reset(), Helper.tour.reset()); go('today'); } }
+    reset: () => { if (confirm(t('sure'))) { S = migrate(fresh()); save(); Intro.reset(); window.Helper && (Helper.reset(), Helper.tour.reset()); go('today'); } }
   };
   function listen(target) {
     const box = document.getElementById('heard');
@@ -1740,6 +1745,8 @@ ${view.text}`;
   const tiltEnd = () => { if (!tilt) return; tilt.classList.remove('drag'); ['--ry', '--rx', '--tx', '--ty'].forEach(k => tilt.style.removeProperty(k)); tilt = null; };
   document.addEventListener('pointerup', tiltEnd); document.addEventListener('pointercancel', tiltEnd);
   document.addEventListener('submit', e => { e.preventDefault(); forms[e.target.dataset.form]?.(e.target.elements); });
+  // an unfinished text survives a redraw (the network coming back or an update redraws the screen)
+  document.addEventListener('input', e => { if (e.target.matches?.('textarea[name="text"]')) view.text = e.target.value; });
   document.addEventListener('change', async e => {
     if (e.target.dataset.pick === 'voice') { S.voice = e.target.value; S.char = 'own'; Speech.prefer(S.voice, S.accent); Speech.setStyle('own'); save(); actions.voiceTest(); return; }
     if (['showTr', 'moreListening', 'simple', 'logic'].includes(e.target.dataset.toggle)) { S[e.target.dataset.toggle] = e.target.checked; save(); render(); return; }
