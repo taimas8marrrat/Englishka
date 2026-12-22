@@ -70,9 +70,10 @@
   }
 
   // scores: {A1: correct, A2: correct, B1: correct}, 12 questions each, pass = 8
-  function placement(scores, need = 8) {
+  // ext: levels that ended on 6-7 of 12 got 6 extra items; there the pass mark is 12 of 18 (same 2/3 share, half the noise)
+  function placement(scores, need = 8, ext = {}) {
     let known = 'zero';
-    for (const l of LEVELS) { if ((scores[l] || 0) >= need) known = l; else break; }
+    for (const l of LEVELS) { if ((scores[l] || 0) >= (ext[l] ? need + Math.round(ext[l] * need / 12) : need)) known = l; else break; }
     const study = known === 'zero' ? 'A1' : LEVELS[Math.min(LEVELS.indexOf(known) + 1, LEVELS.length - 1)];
     return { known, study };
   }

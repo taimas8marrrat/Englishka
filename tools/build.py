@@ -71,6 +71,13 @@ for l in lines('test.txt'):
     hits = [x for x in lessons if x['id'].split('-', 1)[1] == p[6] and LEVELS.index(x['level']) <= LEVELS.index(p[0])]
     assert len(hits) == 1, ('no lesson for', l)
     test.append({'level': p[0], 'q': p[1], 'a': p[2], 'wrong': p[3:6], 'lesson': hits[0]['id']})
+# extra items ("@" = which sentence is correct?): asked only when a level ends on 6 or 7 of 12, 6 per level, appended after the 72 main items
+for l in lines('test_extra.txt'):
+    p = l.split('|'); assert len(p) == 7 and len(set(p[2:6])) == 4, l
+    hits = [x for x in lessons if x['id'].split('-', 1)[1] == p[6] and LEVELS.index(x['level']) <= LEVELS.index(p[0])]
+    assert len(hits) == 1, ('no lesson for', l)
+    test.append({'level': p[0], 'q': p[1], 'a': p[2], 'wrong': p[3:6], 'lesson': hits[0]['id'], 'extra': 1})
+assert [sum(1 for x in test if x.get('extra') and x['level'] == l) for l in LEVELS] == [6] * 6
 
 listen = []
 for l in lines('listen.txt'):

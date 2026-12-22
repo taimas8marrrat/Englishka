@@ -8,6 +8,9 @@ test('placement', () => {
   assert.strictEqual(C.placement({ A1: 12, A2: 9 }).study, 'B1');
   assert.strictEqual(C.placement({ A1: 12, A2: 12, B1: 9 }).study, 'B2');
   assert.strictEqual(C.placement({ A1: 12, A2: 12, B1: 12, B2: 12, C1: 12, C2: 12 }).study, 'C2');
+  // a borderline level with 6 extra items passes at 12 of 18
+  assert.strictEqual(C.placement({ A1: 11, A2: 12 }, 8, { A2: 6 }).known, 'A2');
+  assert.strictEqual(C.placement({ A1: 11, A2: 11 }, 8, { A2: 6 }).known, 'A1');
 });
 test('forecast', () => {
   assert.strictEqual(C.forecast('zero', 180).level, 'A2');
@@ -43,7 +46,8 @@ test('content is consistent', () => {
   assert.strictEqual(data('lessons').length, 107);
   for (const l of data('lessons')) for (const q of l.quiz) { assert.ok(q.q.includes('___') || q.q.includes('?'), l.id + ' ' + q.q); assert.ok(!q.wrong.includes(q.a)); }
   assert.strictEqual(new Set(data('words').map(w => w.id)).size, data('words').length);
-  for (const l of C.LEVELS) assert.strictEqual(data('test').filter(q => q.level === l).length, 12);
+  for (const l of C.LEVELS) { assert.strictEqual(data('test').filter(q => q.level === l && !q.extra).length, 12); assert.strictEqual(data('test').filter(q => q.level === l && q.extra).length, 6); }
+  assert.ok(data('test').slice(0, 72).every(q => !q.extra), 'extra items come after the 72 main ones (item numbers stay)');
 });
 
 test('80/20: core lessons exist and new words follow the studied levels', () => {

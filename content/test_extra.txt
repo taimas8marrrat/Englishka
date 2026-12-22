@@ -1,0 +1,36 @@
+A1|@|My brother is a doctor.|My brother is doctor.|My brother a doctor.|My brother are a doctor.|articles
+A1|@|She doesn't like milk.|She don't like milk.|She not like milk.|She doesn't likes milk.|present
+A1|@|There is a bank near my house.|There are a bank near my house.|There is bank near my house.|Have a bank near my house.|thereis
+A1|@|We were at the park on Sunday.|We was at the park on Sunday.|We were at the park in Sunday.|We are at the park last Sunday.|was
+A1|@|Can you swim?|Do you can swim?|Can you to swim?|Are you can swim?|can
+A1|@|He didn't go to school yesterday.|He didn't went to school yesterday.|He not went to school yesterday.|He doesn't go to school yesterday.|pastsimple
+A2|@|I have known her for ten years.|I know her for ten years.|I have known her since ten years.|I am knowing her for ten years.|forsince
+A2|@|This book is more interesting than the film.|This book is more interesting that the film.|This book is interestinger than the film.|This book is most interesting than the film.|comparative
+A2|@|If I see Tom, I will tell him.|If I will see Tom, I tell him.|If I will see Tom, I will tell him.|If I saw Tom, I will tell him.|conditional1
+A2|@|There isn't much sugar left.|There aren't much sugar left.|There isn't many sugar left.|There isn't a few sugar left.|countable
+A2|@|Did you use to live in Almaty?|Did you used to live in Almaty?|Were you use to live in Almaty?|Do you used to live in Almaty?|usedto
+A2|@|She has just finished her homework.|She have just finished her homework.|She has just finish her homework.|She just has finishing her homework.|perfect
+B1|@|I wish I could speak Chinese.|I wish I can speak Chinese.|I wish I will speak Chinese.|I wish I could to speak Chinese.|wishes
+B1|@|If I had more money, I would buy a car.|If I would have more money, I would buy a car.|If I had more money, I will buy a car.|If I have more money, I would buy a car.|cond2
+B1|@|The bridge was built in 1990.|The bridge was build in 1990.|The bridge has built in 1990.|The bridge is built in 1990 year.|passive1
+B1|@|Despite the rain, we enjoyed the trip.|Despite of the rain, we enjoyed the trip.|Although the rain, we enjoyed the trip.|Despite it rained, we enjoyed the trip.|linkers
+B1|@|She asked me where I lived.|She asked me where did I live.|She asked me where do I live.|She asked me where was I living.|indirect
+B1|@|How long have you been waiting?|How long you have been waiting?|How long have you waiting?|How long do you wait?|perfcont
+B2|@|I'm having my hair cut tomorrow.|I'm having cut my hair tomorrow.|I'm having my hair to cut tomorrow.|I'm having my hair cutting tomorrow.|causative
+B2|@|He denied stealing the money.|He denied to steal the money.|He denied steal the money.|He denied for stealing the money.|reportverbs
+B2|@|You should have told me earlier.|You should told me earlier.|You should have tell me earlier.|You should had told me earlier.|modalspast
+B2|@|If she had left earlier, she wouldn't have missed the bus.|If she left earlier, she wouldn't have missed the bus.|If she would have left earlier, she wouldn't miss the bus.|If she had left earlier, she won't have missed the bus.|cond3
+B2|@|If only I had listened to you yesterday.|If only I listened to you yesterday.|If only I would listen to you yesterday.|If only I have listened to you yesterday.|hypothetical
+B2|@|By the time we arrived, the film had already started.|By the time we had arrived, the film already starts.|By the time we arrived, the film has already started.|By the time we arrived, the film was already start.|narrative
+C1|@|Rarely have I seen such a beautiful view.|Rarely I have seen such a beautiful view.|Rarely did I have seen such a beautiful view.|Rarely seen I have such a beautiful view.|inversion
+C1|@|It is essential that every student attend the meeting.|It is essential for every student attend the meeting.|It is essential that every student to attend the meeting.|It is essential that every student attending the meeting.|subjunctive
+C1|@|Not having received a reply, she called again.|Not received a reply, she called again.|Having not receive a reply, she called again.|Not having receiving a reply, she called again.|participle
+C1|@|She resented being told what to do.|She resented to be told what to do.|She resented being tell what to do.|She resented be told what to do.|advpassive
+C1|@|The findings appear to suggest a link.|The findings appear suggesting a link.|The findings appear to suggesting a link.|The findings are appear to suggest a link.|hedging
+C1|@|Only after the meeting did I realise my mistake.|Only after the meeting I realised my mistake.|Only after the meeting did I realised my mistake.|Only after the meeting realised I my mistake.|inversion
+C2|@|What I need is a long holiday.|What I need it is a long holiday.|That I need is a long holiday.|What do I need is a long holiday.|cleftadv
+C2|@|Were it not for her help, we would be lost.|Were it not her help, we would be lost.|Was it not for her help, we would be lost.|Were not it for her help, we would be lost.|academic
+C2|@|The book consists of ten chapters.|The book consists in ten chapters.|The book comprises of ten chapters.|The book is consisted of ten chapters.|precision
+C2|@|Little did they know what was coming.|Little they knew what was coming.|Little did they knew what was coming.|Little knew they what was coming.|rhetoric
+C2|@|She did warn us, but we didn't listen.|She did warned us, but we didn't listen.|She warned did us, but we didn't listen.|She does warn us yesterday, but we didn't listen.|emphdo
+C2|@|Strange though it may seem, I enjoyed the exam.|Strange though may it seem, I enjoyed the exam.|Though strange it may seems, I enjoyed the exam.|Strange though it may seems, I enjoyed the exam.|rhetoric

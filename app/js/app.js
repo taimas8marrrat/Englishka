@@ -129,7 +129,9 @@
   };
   /* offline voices: download every clip into the same cache the service worker reads from */
   const AUDIO_MB = 39, AUDIO_CACHE = 'audio-clips';
-  let audioRun = false;
+  let audioRun = false, installEvt = null;
+  const installCard = (plan) => !installEvt || (plan && localStorage.getItem('englishka-install-hide')) ? ''
+    : card(`<h3>${t('installBtn')}</h3><p class="muted">${t('installWhy')}</p>${btn('install', t('installBtn'), '', 'primary')}${plan ? btn('installLater', t('installLater'), '', 'ghost small') : ''}`);
   const audioUrl = id => new URL(`audio/${id}.mp3`, location.href).href;
   const audioStat = txt => { const el = document.getElementById('audioStat'); if (el) el.textContent = txt; };
   async function audioMissing() {
@@ -401,13 +403,18 @@
       run.items.push(...run.wrongIdx.map(k => { const x = run.items[k]; return { ...x, retry: true, picked: [], bank: x.bank && C.shuffle(x.bank) }; }));
     }
     const prev = run.items[run.i - 1];
-    const need = { placement: 8, listening: 4 }[run.kind];
+    const levelEnds = !run.items[run.i] || run.items[run.i].level !== prev.level;
+    // a level that ends on 6 or 7 of 12 is too close to call: 6 more items of another kind decide it (12 of 18 passes)
+    if (run.kind === 'placement' && levelEnds && !run.ext[prev.level] && [6, 7].includes(run.scores[prev.level] || 0) && run.pool?.some(x => x.level === prev.level)) {
+      run.ext[prev.level] = 6; run.items.splice(run.i, 0, ...run.pool.filter(x => x.level === prev.level));
+    }
+    const need = run.kind === 'placement' ? (run.ext[prev.level] ? 12 : 8) : run.kind === 'listening' ? 4 : 0;
     if (need && run.items[run.i] && run.items[run.i].level !== prev.level && (run.scores[prev.level] || 0) < need) run.i = run.items.length;
     if (run.i < run.items.length) { render(); if (run.kind === 'listening') Speech.halt(); return; }
     const pct = Math.round(100 * run.ok / (run.kind === 'placement' ? Math.max(1, run.answeredCount || run.items.length) : run.base || run.items.length));
     run.pct = pct;
     if (['lesson', 'final', 'weekly', 'vocab'].includes(run.kind)) S.history = [...S.history, { date: today(), type: run.kind, id: run.id || '', pct }].slice(-60);
-    if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, missed: run.missed || [], pct, marks: run.marks || {}, t0: run.t0 } }; return render(); }
+    if (run.kind === 'placement') { view = { name: 'listenIntro', grammar: { scores: run.scores, ext: run.ext || {}, missed: run.missed || [], pct, marks: run.marks || {}, t0: run.t0 } }; return render(); }
     if (run.kind === 'listening') return finishTest(run.grammar, { scores: run.scores, missed: run.missed || [], marks: run.marks || {} });
     if (run.kind === 'lesson') {
       const old = S.lessons[run.id] || {};
@@ -439,7 +446,7 @@
 
   // the course level comes from grammar; listening is reported next to it
   function finishTest(grammar, listening) {
-    const r = C.placement(grammar.scores), heard = listening ? C.placement(listening.scores, 4).known : null;
+    const r = C.placement(grammar.scores, 8, grammar.ext || {}), heard = listening ? C.placement(listening.scores, 4).known : null;
     // the first test sets the course; a retake only proposes, the learner decides
     if (!S.start) { S.known = r.known; S.level = S.from = r.study; }
     S.history = [...S.history, { date: today(), type: 'placement', id: r.study, pct: grammar.pct, listening: heard }].slice(-60);
@@ -451,7 +458,7 @@
     S.weak = Object.keys(count).sort((x, y) => count[y] - count[x] || C.LEVELS.indexOf(x.slice(0, 2)) - C.LEVELS.indexOf(y.slice(0, 2)));
     if (heard !== null) logBand('listening', C.cefrBand(heard), 'diag');
     if (heard !== null) S.moreListening = C.LEVELS.indexOf(heard) < C.LEVELS.indexOf(r.known);
-    S.lastTest = { scores: grammar.scores, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study,
+    S.lastTest = { scores: grammar.scores, ext: grammar.ext || {}, listening: listening && { scores: listening.scores }, heard, missed, known: r.known, study: r.study,
       d: today(), min: grammar.t0 ? Math.max(1, Math.round((Date.now() - grammar.t0) / 60000)) : null, marks: { g: grammar.marks || {}, l: listening?.marks || null } };
     save();
     view = { name: 'result', ...S.lastTest };
@@ -932,7 +939,8 @@
   // the placement result as plain text: the tester sends it to the author, who checks the pass rule (docs/audits/placement_sim.py)
   function resultText(r, who) {
     const items = (src, marks) => C.LEVELS.map(l => [l, C.itemString(marks || {}, src, l)]).filter(([, x]) => x && /[01-]/.test(x)).map(([l, x]) => `  ${l} ${x}`);
-    const sc = (scores, of) => C.LEVELS.filter((l, i) => !i || (scores[C.LEVELS[i - 1]] || 0) >= (of === 12 ? 8 : 4)).map(l => `${l} ${scores[l] || 0}/${of}`).join(', ');
+    const ext = r.ext || {}, top = (l, of) => (of === 12 && ext[l] ? 18 : of), pass = (l, of) => (of === 12 ? (ext[l] ? 12 : 8) : 4);
+    const sc = (scores, of) => C.LEVELS.filter((l, i) => !i || (scores[C.LEVELS[i - 1]] || 0) >= pass(C.LEVELS[i - 1], of)).map(l => `${l} ${scores[l] || 0}/${top(l, of)}`).join(', ');
     return ['Englishka placement test', `Date: ${r.d || today()}${r.min ? ` · ${r.min} min` : ''} · UI: ${lang()}`,
       `Tester: ${who.name || '-'} · own level: ${who.level || '?'} · IELTS: ${who.ielts || '-'}`,
       `Grammar: ${sc(r.scores, 12)} -> known ${r.known}, course ${r.study}`, ...items(DB.test, r.marks?.g),
@@ -1043,9 +1051,9 @@
       const same = view.study === S.level;
       return `<h1>${t('testDone')}</h1>
         ${card(`<p>${t('confirmed')}</p><p class="big">${view.known === 'zero' ? t('belowA1') : view.known}</p><p>${t('courseStarts')}: <b>${view.study}</b></p>`, 'focus')}
-        ${card(C.LEVELS.map(l => { const n = view.scores[l];
-          const reached = l === C.LEVELS[0] || (view.scores[C.LEVELS[C.LEVELS.indexOf(l) - 1]] || 0) >= 8;
-          return `<div class="meter ${!reached ? 'off' : (n || 0) >= 8 ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / 12` : '—'}</b><progress max="12" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
+        ${card(C.LEVELS.map(l => { const n = view.scores[l], ext = view.ext || {}, of = l => (ext[l] ? 18 : 12), pass = l => (ext[l] ? 12 : 8);
+          const prev = C.LEVELS[C.LEVELS.indexOf(l) - 1], reached = !prev || (view.scores[prev] || 0) >= pass(prev);
+          return `<div class="meter ${!reached ? 'off' : (n || 0) >= pass(l) ? 'good' : 'bad'}"><span>${l}</span><b>${reached ? `${n || 0} / ${of(l)}` : '—'}</b><progress max="${of(l)}" value="${n || 0}"></progress></div>`; }).join('') + `${hint(t('passRule'))}`)}
         ${card(`<p>${t('listenResult')}</p><p class="big">${!view.listening ? t('notTaken') : view.heard === 'zero' ? t('belowA1') : view.heard}</p>${view.listening ? hint(C.LEVELS.filter((l, i) => !i || (view.listening.scores[C.LEVELS[i - 1]] || 0) >= 4).map(l => `${l}: ${view.listening.scores[l] || 0} / 6`).join('<br>'), t('details')) : ''}${S.moreListening ? `<p><b>${t('moreListenNote')}</b></p>` : ''}`)}
         ${card(`<h3>${t('rsShare')}</h3>${shareRow()}<div id="cardBox"></div>`)}
         ${sendBlock()}
@@ -1290,6 +1298,7 @@
           ${planLine()}${phaseCard()}${btn('nav', t('editGoal'), 'goal', 'ghost small')}`)}
         ${card(`<h3>${t('bandsTitle')}</h3>${C.IELTS_SKILLS.map(k => bandBar(k, info[k])).join('')}${C.IELTS_SKILLS.some(k => info[k].guess) ? hint(t('estNote')) : ''}`)}
         ${firstWeek()}
+        ${installCard(true)}
         ${cueCard()}
         ${(() => { const miss = repairList(); return miss.length && !dayComplete() ? `<div class="nudge calm" data-testid="repair"><p><b>${t('repairTitle')}</b></p><p>${fill('repairMsg', { n: C.streak(S.days, C.addDays(miss[0], -1)) })}</p></div>` : d.repaired ? `<p class="nudge calm">${t('repairDone')}</p>` : ''; })()}
         ${isLate() && step ? `<p class="nudge calm">${t('lateStart')}</p>` : ''}
@@ -1409,6 +1418,7 @@
     },
     settings() {
       return `${btn('nav', t('back'), 'today', 'ghost')}<h1>${t('settings')}</h1>
+        ${installCard(false)}
         ${card(`<h2>${t('goalTitle')}: ${S.goal.target}</h2>${btn('nav', t('editGoal'), 'goal')}`)}
         ${card(`<h2>${t('secListen')}</h2>${charPicker()}${speedPicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>`)}
         ${voicePicker()}
@@ -1437,13 +1447,16 @@
     nav: a => go(a),
     intro: () => window.Intro && Intro.open(lang(), petSvg),
     audioAll: () => { audioAll(); },
+    install: () => { const e = installEvt; if (!e) return; e.prompt(); e.userChoice.then(c => { if (c.outcome === 'accepted') installEvt = null; render(); }).catch(() => {}); },
+    installLater: () => { localStorage.setItem('englishka-install-hide', '1'); render(); },
     theme: a => { Intro.setTheme(a); render(); },
     tour: () => { go('today'); setTimeout(startTour, 400); },
     helperOff: () => { Helper.setOff(!Helper.isOff()); render(); },
     // from B1 English is the default; choosing Russian or Kazakh there switches the interface back, English switches it to English again
     lang: a => { if (high() && S.start) { S.enHigh = a === 'en'; if (a !== 'en') S.ui = a; } else S.ui = a; save(); render(); },
     zero: () => { S.known = 'zero'; S.level = S.from = 'A1'; save(); render(); },
-    test: () => startRun('placement', DB.test.map((q, i) => choice(q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1] })), { t0: Date.now() }),
+    test: () => { const all = DB.test.map((q, i) => choice(q.q === '@' ? t('pickCorrect') : q.q, q.a, q.wrong, { no: i + 1, level: q.level, lesson: q.lesson, why: DB.why?.T?.[i + 1], extra: !!q.extra }));
+      startRun('placement', all.filter(x => !x.extra), { t0: Date.now(), pool: all.filter(x => x.extra), ext: {} }); },
     minutes: a => { S.minutes = Number(a); view.sim = null; resetPlan(); render(); },
     perWeek: a => { S.perWeek = Number(a); resetPlan(); render(); },
     target: a => { S.goal.target = Number(a); resetPlan(); render(); },
@@ -1768,6 +1781,9 @@ ${view.text}`;
     .then(render)
     .catch(() => { $app.innerHTML = '<p>Could not load the lessons. Open the app once with internet, then it works offline.</p>'; });
   if (window.Helper) Helper.init(() => { const tip = helperTip(); return tip && { tip, pet: helperPet() }; }, () => ({ show: t('hp_show'), ok: t('hp_ok'), close: t('introClose') }));
+  // Android Chrome offers a real install: keep the event and show our own button (Settings and a card on the Plan)
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (DB.test && ['today', 'settings'].includes(view.name)) render(); });
+  window.addEventListener('appinstalled', () => { installEvt = null; if (DB.test) render(); });
   if ('serviceWorker' in navigator) {
     const hadOld = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});

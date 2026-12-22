@@ -124,3 +124,8 @@ Do they test listening? Yes, structurally: the text is not displayed (TTS only, 
 ## 8. Summary numbers
 - Expected placement accuracy (exact level, population model): before 61.5% (under-placed 34%, over 4%); after replacing 11 items and moving to 8/12: 70% (under 20%, over 9%); within one level about 100% in both.
 - Listening: before 45% exact (47% under); with 6 items/level, 4/6 and neutral distractors: about 56% exact.
+
+## Update 22 Dec 2026: borderline extension
+Real case: the same learner got A2 confirmed once and A1 the next time (A2 section 7/12, listening B1 both times). With 12 items a 1-item swing flips the level.
+Rule now: a section that ends on 6 or 7 of 12 gets 6 extra items of another kind ("Which sentence is correct?", content/test_extra.txt, items 73-108) and passes at 12 of 18.
+Model (placement_sim.py, items "after", uniform learners): exact 70.5% -> 74.6%, under-placed 20.3% -> 14.6%, over-placed 9.2% -> 10.8%, about 2 more items on average (3% slips). Other rules tried (soft carry-over to the next level, sum of two levels) gave less or over-placed too much.

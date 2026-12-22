@@ -5,8 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Englishka</title>
   <link rel="icon" type="image/png" href="app/icons/icon-192.png">
-  <!-- the app lives in app/; this page only sends visitors there -->
-  <script>location.replace('app/' + location.search + location.hash);</script>
+  <!-- the app lives in app/; this page only sends visitors there. Its small worker (sw.js) keeps this page for offline visits -->
+  <script>
+    const go = () => location.replace('app/' + location.search + location.hash);
+    if ('serviceWorker' in navigator && navigator.onLine) {
+      navigator.serviceWorker.register('sw.js', { scope: './' }).then(r => (r.active ? go() : new Promise(ok => { const w = r.installing || r.waiting; if (!w) return ok(); w.addEventListener('statechange', () => w.state === 'activated' && ok()); setTimeout(ok, 2500); }).then(go))).catch(go);
+    } else go();
+  </script>
   <noscript><meta http-equiv="refresh" content="0; url=app/"></noscript>
 </head>
 <body>
