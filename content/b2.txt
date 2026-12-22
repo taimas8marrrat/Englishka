@@ -137,7 +137,7 @@ x: The Caspian Sea borders Kazakhstan.
 x: The young often move to big cities.
 q: ___ money cannot buy happiness.|—|The|A
 q: ___ money on the table is yours.|The|—|A
-q: She plays ___ piano.|the|—|a
+q: She plays ___ piano every day.|the|a|an
 q: We crossed ___ Irtysh in summer.|the|—|an
 q: He was sent to ___ prison for theft.|—|a|an
 q: ___ unemployed need more support.|The|—|An
