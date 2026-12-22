@@ -299,3 +299,4 @@ details.more > summary { font-weight: 500; color: var(--accent-deep); font-size:
 .cmprow + .cmprow { border-top: 1px solid var(--line); } .cmprow > b { white-space: nowrap; } .cmprow > i { font-style: normal; font-weight: 700; color: var(--good); }
 .meter small.muted { grid-column: 1 / -1; font-size: .85rem; }
 .nx { margin-top: var(--s2); font-size: .92rem; }
+[hidden] { display: none !important; }
