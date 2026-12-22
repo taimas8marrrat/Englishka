@@ -1793,10 +1793,11 @@ ${view.text}`;
     if (window.Helper?.tour.active()) { Helper.tour.end(); return true; }
     if (document.querySelector('.intro')) { Intro.close(); return true; }
     if (view.name === 'quiz' && run && run.i < run.items.length) { if (confirm(t('leaveQuiz'))) go('today'); return true; }
-    const b = $app.querySelector('[data-action="nav"].ghost');
-    if (b) { b.click(); return true; }
-    if (view.name !== 'today') { go('today'); return true; }
-    return false;
+    if (view.name === 'today') return false;
+    // the screen's own back button knows where it leads; without one, back means the plan
+    const b = [...$app.querySelectorAll('[data-action="nav"].ghost')].find(x => x.textContent.trim() === t('back'));
+    if (b) b.click(); else go('today');
+    return true;
   };
   if (NATIVE) version = NATIVE.version;   // files come from the APK, no service worker needed
   else if ('serviceWorker' in navigator) {

@@ -1,5 +1,11 @@
 <p align="center"><img src="docs/readme/banner.png" alt="Englishka: до своего балла IELTS по шагу в день" width="100%"></p>
 
+<p align="center">
+  <a href="https://taimas8marrrat.github.io/Englishka/"><img src="docs/readme/btn-site.png" alt="Открыть сайт" height="56"></a>
+  &nbsp;
+  <a href="https://github.com/taimas8marrrat/Englishka/releases/latest/download/Englishka.apk"><img src="docs/readme/btn-apk.png" alt="Скачать APK для Android" height="56"></a>
+</p>
+
 **Englishka** готовит к IELTS: от твоего уровня до целевого балла, по плану на каждый день. Бесплатно, офлайн, без аккаунта.
 
 - **Тест уровня** по грамматике и аудированию, затем личный план под балл и дату экзамена.
@@ -7,7 +13,16 @@
 - **Офлайн**: 3 700+ записей голосов, 107 уроков, 2 800+ слов с интервальным повторением.
 - **Ирбис-помощник** подсказывает следующий шаг; светлая и тёмная тема; русский, қазақша, English.
 
-Открыть: **https://taimas8marrrat.github.io/Englishka/**
+**Сайт:** https://taimas8marrrat.github.io/Englishka/ · **APK:** [все версии](https://github.com/taimas8marrrat/Englishka/releases)
+
+<details><summary>Как установить APK</summary>
+
+1. Скачай `Englishka.apk` (около 40 МБ, Android 10 и новее) и открой его.
+2. Если телефон спросит, разреши браузеру устанавливать приложения. Это спрашивают о любом APK не из Google Play.
+3. Готово: все уроки и голоса внутри, интернет не нужен. Новую версию ставь поверх старой, прогресс сохранится.
+
+На iPhone APK не работает: открой сайт в Safari, «Поделиться», «На экран „Домой“».
+</details>
 
 <p align="center">
   <img src="docs/readme/intro.gif" alt="Интро при первом запуске" width="240">
@@ -50,7 +65,7 @@
 - Библиотека, карточки, разговорная студия, работа над ошибками, снежный барс Ирбис, XP и серия, резервная копия
 - Работает офлайн, без сервера и аккаунтов
 
-Документы для сборки и публикации: `docs/HANDOFF.md` (начни с него), `docs/DESIGN_BRIEF.md`, `docs/VOICE_TZ.md`, `docs/PUBLISH.md`, `docs/audits/`.
+Документы для сборки и публикации: `docs/HANDOFF.md` (начни с него), `docs/DESIGN_BRIEF.md`, `docs/VOICE_TZ.md`, `docs/PUBLISH.md`, `docs/ANDROID.md`, `docs/audits/`.
 
 ## Как применён 80/20
 - слова идут по частоте употребления внутри уровня
