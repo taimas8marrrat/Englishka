@@ -20,9 +20,10 @@ const tapText = async re => {
 try { adb('uninstall', pkg); } catch {}
 adb('install', apk);
 sh('svc wifi disable; svc data disable'); await wait(3000);
-const [device] = await _android.devices();
+let device;
 const errors = [];
 async function open() {
+  await device?.close(); [device] = await _android.devices();   // a new connection: the old one remembers the stopped process
   sh(`am start -W -n ${pkg}/.MainActivity`);
   const page = await (await device.webView({ pkg })).page();
   page.on('pageerror', e => errors.push(String(e))); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
