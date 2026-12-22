@@ -1,7 +1,7 @@
 name: Android app
 # Builds a test APK and checks it on an Android emulator. The signed APK for people is published in Releases, see docs/ANDROID.md.
 on:
-  push: { paths: ['android/**', 'app/js/native.js', 'tests/apk.mjs', '.github/workflows/apk.yml'] }
+  push: { paths: ['android/**', 'app/js/**', 'app/css/**', 'app/index.html', 'tests/apk.mjs', '.github/workflows/apk.yml'] }
   workflow_dispatch:
 permissions: { contents: read }
 jobs:
