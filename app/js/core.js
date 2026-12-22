@@ -108,6 +108,11 @@
     return x;
   }
 
+  // words that sound the same: a listening task cannot tell them apart without the meaning
+  const HOMOPHONES = ("their there|see sea|meet meat|son sun|by buy bye|right write|two too to|hear here|no know|new knew|hour our|wear where|four for|red read|week weak|piece peace|wait weight|wood would|steal steel|plain plane|whether weather|cell sell|principal principle|role roll|root route|sauce source|eye i|one won|blue blew|flour flower|whole hole|mail male|sail sale|tail tale|way weigh|road rode|break brake|fair fare|pair pear|bear bare|which witch|board bored|cent sent scent|dear deer|scene seen|site sight cite|warn worn|allowed aloud|be bee|ate eight|past passed|threw through|knight night|waste waist|key quay|check cheque|court caught|current currant|council counsel|affect effect|accept except|complement compliment|stationary stationery|coarse course|die dye|heal heel|higher hire|idle idol|lead led|loan lone|made maid|pause paws|pole poll|pray prey|rain reign rein|raise rays|soul sole|stair stare|vary very|wave waive|draft draught|censor sensor|serial cereal|profit prophet|patience patients|presence presents|aid aide|assistance assistants|bread bred|cue queue|guest guessed|hi high|sum some|sweet suite|seam seem|sew so sow|tide tied|toe tow|vain vein|wine whine|mind mined|morning mourning").split('|').map(g => g.split(' '));
+  const soundsLike = w => { const x = String(w).toLowerCase(), out = new Set(); HOMOPHONES.filter(g => g.includes(x)).forEach(g => g.forEach(y => { if (y !== x) out.add(y); })); return [...out]; };
+  const sameMeaning = (a, b) => ['ru', 'kk', 'def'].some(k => a[k] && a[k] === b[k]);
+
   function wordQueue(words, srs, levels, newLimit, today) {
     const due = words.filter(w => srs[w.id] && srs[w.id].due <= today).slice(0, 60);
     const fresh = words.filter(w => !srs[w.id] && (levels.includes(w.level) || w.level === 'my')).slice(0, Math.max(0, newLimit));
@@ -414,6 +419,6 @@
   // practice one step above the current band, but never above the target: this is how the goal pulls the material up
   const practiceLevel = (band, target) => levelForBand(Math.max(band, Math.min(target, band + 1)));
 
-  const api = { CAN_DO, canDo, retention, gapOf, usedWords, records, repairable, periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, mixGroup, CONFUSABLE, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
+  const api = { soundsLike, sameMeaning, CAN_DO, canDo, retention, gapOf, usedWords, records, repairable, periodStats, ERROR_TYPES, errorStats, partMinutes, itemString, IELTS_SKILLS, TARGETS, bandFromScore, cefrBand, estimateBand, bandsOf, overall, plan, shares, dayTasks, strategy, practiceLevel, levelForBand, bottleneck, clampBand, hoursFor, daysBetween, isHigh, rank, rankStart, badges, checkWriting, SKILLS, record, accuracy, weakTopics, pace, lastDays, safeUrl, LEVELS, CORE_LESSONS, isCore, dayStr, addDays, srsAnswer, solidCount, mixGroup, CONFUSABLE, placement, forecast, project, reference, levelFor, matchWords, MINUTES, profile, session, normalize, shuffle, wordQueue, streak };
   if (typeof module !== 'undefined') module.exports = api; else root.Core = api;
 })(this);

@@ -272,6 +272,14 @@ try:
         ha('nav','library'); h.wait_for_selector('[data-testid="helper"]'); h.click('.hp-x'); h.wait_for_selector('[data-testid="helper"]', state='detached')
         ha('nav','today'); ha('nav','settings'); ha('tour'); h.wait_for_selector('[data-testid="tour"]'); h.click('[data-tour="skip"]'); h.wait_for_selector('[data-testid="tour"]', state='detached')
         ha('nav','settings'); ha('helperOff'); assert h.evaluate("JSON.parse(localStorage['englishka-helper']).off")
+        # an unfinished essay survives a redraw (here: the network comes back)
+        ha('nav','today'); ha('skill','writing'); h.fill('textarea[name=text]', 'My unfinished essay'); h.evaluate("window.dispatchEvent(new Event('online'))")
+        assert h.input_value('textarea[name=text]') == 'My unfinished essay'
+        ha('ilevel','C1'); assert h.locator('form[data-form=iwriting]').count()==1 and h.input_value('textarea[name=text]') == ''
+        # after a full reset the new start is saved without restarting the app
+        h.on('dialog', lambda d: d.accept()); ha('nav','today'); ha('nav','settings'); ha('reset'); h.wait_for_selector('.intro')
+        h.evaluate("Intro.close()"); h.wait_for_selector('.intro', state='detached')
+        ha('lang','ru'); ha('goalDone'); ha('zero'); ha('diagDone'); ha('begin'); assert h.evaluate("JSON.parse(localStorage['englishka-v1']).start"), 'progress is saved after a reset'
         c2.close(); srv2.terminate()
         b.close()
 finally: srv.terminate()

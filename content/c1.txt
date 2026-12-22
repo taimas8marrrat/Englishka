@@ -153,7 +153,7 @@ x: The more you practise, the easier it gets.
 x: The sooner we start, the better.
 q: I ___ like your idea, honestly.|do|am|have
 q: The harder you work, ___ you learn.|the more|more the|the most
-q: ___ you choose, I will support you.|Whatever|Whenever|Wherever
+q: ___ decision you make, I will support you.|Whatever|Whenever|Wherever
 q: He ___ say he was sorry; I heard him.|did|was|had
 q: The older I get, ___ patient I become.|the more|more|the most
 q: ___ told you that was wrong.|Whoever|Whomever|Whatever
