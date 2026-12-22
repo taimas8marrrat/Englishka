@@ -140,11 +140,15 @@
     const t = String(text).replace(/[’]/g, "'").trim();
     const words = (t.match(/[A-Za-z']+/g) || []).length;
     const issues = [];
-    const add = (code, re) => { const m = t.match(re); if (m) issues.push({ code, sample: m[0].trim() }); };
-    add('cap', /(^|[.!?]\s+)[a-z][a-z']*/);
-    add('i', /(^|\s)i(?=\s|'|$|[.,!?])/);
-    add('double', /\b([A-Za-z]+)\s+\1\b/i);
-    add('agree', /\b(he|she|it) (don't|have|are|do)\b(?! not been)/i);
+    const add = (code, re, txt = t) => { const m = txt.match(re); if (m) issues.push({ code, sample: m[0].trim() }); };
+    // no lookbehind here: old iPhones cannot even load a file that has one
+    const plain = t.replace(/\b(e\.g|i\.e|a\.m|p\.m|etc|vs|mrs?|ms|dr)\./gi, m => m.replace(/\./g, ''));   // the dot in "5 p.m." does not end a sentence
+    const told = t.replace(/\b(do|does|did|can|could|will|would|shall|should|may|might|must|let|make|makes|made|help|helps|helped|see|saw|hear|heard|watch|watched|[a-z]+n't|not)\s+(he|she|it)\b/gi, '$1');   // "does he have", "made it do" are right
+    add('cap', /(^|[.!?]\s+)[a-z][a-z']*/, plain);
+    add('i', /(^|\s)i(?=\s|'|$|[.,!?])/, plain);
+    add('double', /\b(?!(?:had|that)\b)([A-Za-z]+)\s+\1\b/i);   // had had, that that can be right
+    add('agree', /\b(he|she|it) (don't|are)\b/i);
+    add('agree', /\b(he|she|it) (have|do)\b/i, told);
     add('agree', /\b(i|you|we|they) (has|does|is)\b/i);
     add('article', /\ba (apple|egg|hour|idea|old|easy|important|interesting|example|answer|honest|umbrella)\b/i);
     add('compare', /\b(more|most) (better|worse|bigger|easier|faster|best|worst)\b/i);
