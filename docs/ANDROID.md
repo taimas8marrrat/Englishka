@@ -11,7 +11,7 @@ APK не обновляется вместе с сайтом: после зам�
 1. В `android/version.txt` поднять `NAME` и обязательно `CODE` (+1).
 2. Нужны JDK 17+ и Android SDK: `sdkmanager "platforms;android-34" "build-tools;35.0.0"`.
 3. `KEYSTORE=... KEYSTORE_PASS=... android/build.sh release`, результат `android/out/Englishka.apk`.
-4. Создать GitHub Release `vNAME` и приложить файл строго с именем `Englishka.apk`: на него ведёт постоянная ссылка `releases/latest/download/Englishka.apk`.
+4. Создать GitHub Release `vNAME` и приложить `Englishka.apk`. README и сайт ведут на `releases/latest`. Облачным сессиям Claude создавать релизы запрещено: файл прикладывает владелец на странице `releases/new`.
 
 Ключ подписи хранится вне репозитория, у владельца, в файлах проекта (`android-key/`). Ключ всегда один и тот же: с другим ключом телефон откажется обновлять приложение, и его придётся удалять вместе с прогрессом.
 

@@ -23,7 +23,7 @@ Englishka это веб-приложение (PWA). Его не нужно ск�
 3. Откройте значок один раз с интернетом и разрешите микрофон. Если значок не появился, проверьте в настройках Xiaomi разрешение Chrome создавать ярлыки.
 
 ## 4. APK для Android
-Готовый файл: https://github.com/taimas8marrrat/Englishka/releases/latest/download/Englishka.apk . Внутри все уроки и голоса. Как собрать новую версию: `docs/ANDROID.md`. Для iPhone файла APK не существует, используйте пункт 2.
+Готовый файл: https://github.com/taimas8marrrat/Englishka/releases/latest . Внутри все уроки и голоса. Как собрать новую версию: `docs/ANDROID.md`. Для iPhone файла APK не существует, используйте пункт 2.
 
 ## 5. Что проверить на обоих телефонах
 | Проверка | Как | Результат iPhone | Результат Xiaomi |

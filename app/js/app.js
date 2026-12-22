@@ -134,7 +134,7 @@
     : card(`<h3>${t('installBtn')}</h3><p class="muted">${t('installWhy')}</p>${btn('install', t('installBtn'), '', 'primary')}${plan ? btn('installLater', t('installLater'), '', 'ghost small') : ''}`);
   // the Android APK (android/, js/native.js) carries all voices; on the site an Android visitor is offered that APK
   const NATIVE = window.NativeApp, RELEASE = 'https://github.com/taimas8marrrat/Englishka/releases/latest';
-  const apkCard = () => (NATIVE || !/Android/.test(navigator.userAgent) ? '' : card(`<h2>${t('apkTitle')}</h2><p class="muted">${t('apkNote')}</p><a class="btn" href="${RELEASE}/download/Englishka.apk">${t('apkGet')}</a>`));
+  const apkCard = () => (NATIVE || !/Android/.test(navigator.userAgent) ? '' : card(`<h2>${t('apkTitle')}</h2><p class="muted">${t('apkNote')}</p><a class="btn" href="${RELEASE}" target="_blank" rel="noopener">${t('apkGet')}</a>`));
   const audioUrl = id => new URL(`audio/${id}.mp3`, location.href).href;
   const audioStat = txt => { const el = document.getElementById('audioStat'); if (el) el.textContent = txt; };
   async function audioMissing() {
