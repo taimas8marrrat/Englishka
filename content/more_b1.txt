@@ -8,9 +8,9 @@ x: She studies at university in Almaty.
 x: The Syr Darya flows through Kazakhstan.
 x: The elderly need more support.
 q: ___ technology has changed our lives.|—|The|A
-q: He was taken to ___ hospital after the accident.|—|the|a
+q: Children start ___ school at six.|—|the|a
 q: We visited ___ United Kingdom last year.|the|—|a
-q: My brother is at ___ university in Astana.|—|the|an
+q: I usually go to ___ bed at ten.|—|the|a
 q: We went skiing in ___ Alps.|the|—|an
 q: ___ internet makes it easy to find information.|The|—|An
 s: Compare life in a city and a village. Use general ideas without the.
