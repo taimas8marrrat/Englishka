@@ -53,7 +53,7 @@ const range = await page.evaluate(async () => { const id = (await (await fetch('
 console.log('range', range);
 console.log('phone voices:', await page.evaluate(() => speechSynthesis.getVoices().length), '| recognition:', await page.evaluate(() => Speech.canRecognise));
 
-await act('nav', 'library'); await act('nav', 'settings'); await page.waitForSelector('[data-action="export"]');
+await act('nav', 'settings'); await page.waitForSelector('[data-action="export"]');
 assert.equal(await page.locator('[data-action="audioAll"]').count(), 0); assert.match(await text('#app'), /Версия: 1\./);
 await act('theme', 'dark'); await wait(800); shot('3-settings-dark'); await act('theme', 'light');
 await act('export'); await until('saved file', () => sh('ls /sdcard/Download || true').includes('englishka-')); step('progress saved to Downloads');
