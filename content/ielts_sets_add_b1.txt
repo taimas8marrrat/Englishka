@@ -58,7 +58,7 @@ G: Experts advise people to collect for ____, not profit.|pleasure
 @L|B1|Reporting a Lost Bag|Сообщение о потерянной сумке|Жоғалған сөмке туралы хабарлау
 Good morning, Northway Coaches lost property office. How can I help you? "Hello. I left a bag on one of your coaches yesterday, and I wondered if anyone has found it." "I will take some details. What is your name, please?" "Daniel Okafor. That is O-K-A-F-O-R." "Thank you. And which journey were you on?" "The coach from Hartley to Bramford. It left at ten fifteen on Monday. No, sorry, it was Tuesday, because I worked on Monday." "So, Tuesday at ten fifteen. Can you describe the bag?" "It is a small backpack, not a suitcase. It is dark green, with a black strap." "And where did you leave it?" "I put it on the rack above my seat, and I forgot it when I got off." "What was inside?" "My laptop, a camera and a library book." "Is there anything with your name on it?" "Yes, there is a label inside the front pocket." "Good. Actually, a green backpack was handed in last night. If it is yours, you can collect it from our office at the bus station, or we can send it to you by courier for twelve pounds." "I am busy all week, so please send it." "Of course. What is the delivery address?" "It is 27 Willow Lane, Bramford." "And a contact number?" "07956 318 402." "Fine. You should receive it on Thursday afternoon."
 G: Surname of the caller: ____|Okafor
-G: Colour of the bag: ____|dark green
+G: Colour of the bag: ____|dark green|green
 G: Items inside: a laptop, a ____ and a library book|camera
 G: Delivery address: 27 ____, Bramford|Willow Lane
 ? On which day did the caller travel?|Tuesday|Monday|Thursday

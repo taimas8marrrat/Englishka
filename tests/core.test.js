@@ -72,6 +72,11 @@ test('streak forgives one missed day, badges and writing checks', () => {
   const bad = C.checkWriting("i has a a apple. she don't like it", 'A1').issues.map(i => i.code);
   for (const c of ['cap', 'i', 'double', 'agree', 'end']) assert.ok(bad.includes(c), c + ' ' + bad);
   assert.deepStrictEqual(C.checkWriting('I have an apple because I like fruit. She does not like it.', 'A1').issues, []);
+  // correct sentences are not marked as mistakes
+  for (const ok of ['Does he have a car?', 'Did she have time?', "Doesn't it have a name?", 'Can he do it?', 'They made it do more work.', 'I had had enough.', 'I know that that is true.', 'Fruit, e.g. apples, is good.', 'We met at 5 p.m. and went home.', 'Many sports, i.e. football, are fun.'])
+    assert.deepStrictEqual(C.checkWriting(ok, 'A1').issues, [], ok);
+  for (const wrong of ['He have a car.', 'She do it well.', 'I think it have a name.', "He don't know."])
+    assert.deepStrictEqual(C.checkWriting(wrong, 'A1').issues.map(i => i.code), ['agree'], wrong);
 });
 
 test('time changes forecast and projection, word match', () => {
