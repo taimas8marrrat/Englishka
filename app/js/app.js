@@ -132,6 +132,9 @@
   let audioRun = false, installEvt = null;
   const installCard = (plan) => !installEvt || (plan && localStorage.getItem('englishka-install-hide')) ? ''
     : card(`<h3>${t('installBtn')}</h3><p class="muted">${t('installWhy')}</p>${btn('install', t('installBtn'), '', 'primary')}${plan ? btn('installLater', t('installLater'), '', 'ghost small') : ''}`);
+  // the Android APK (android/, js/native.js) carries all voices; on the site an Android visitor is offered that APK
+  const NATIVE = window.NativeApp, RELEASE = 'https://github.com/taimas8marrrat/Englishka/releases/latest';
+  const apkCard = () => (NATIVE || !/Android/.test(navigator.userAgent) ? '' : card(`<h2>${t('apkTitle')}</h2><p class="muted">${t('apkNote')}</p><a class="btn" href="${RELEASE}/download/Englishka.apk">${t('apkGet')}</a>`));
   const audioUrl = id => new URL(`audio/${id}.mp3`, location.href).href;
   const audioStat = txt => { const el = document.getElementById('audioStat'); if (el) el.textContent = txt; };
   async function audioMissing() {
@@ -1422,7 +1425,7 @@
         ${card(`<h2>${t('goalTitle')}: ${S.goal.target}</h2>${btn('nav', t('editGoal'), 'goal')}`)}
         ${card(`<h2>${t('secListen')}</h2>${charPicker()}${speedPicker()}<label class="switch"><input type="checkbox" data-toggle="moreListening" ${S.moreListening ? 'checked' : ''}> ${t('moreListenToggle')}</label>`)}
         ${voicePicker()}
-        ${Array.isArray(DB.audio) && DB.audio.length && 'caches' in window ? card(`<h2>${t('audioTitle')}</h2><p class="muted">${fill('audioNote', { mb: AUDIO_MB })}</p><p id="audioStat" class="muted" aria-live="polite"></p>${btn('audioAll', t('audioGet'), '', 'primary')}`) : ''}
+        ${!NATIVE && Array.isArray(DB.audio) && DB.audio.length && 'caches' in window ? card(`<h2>${t('audioTitle')}</h2><p class="muted">${fill('audioNote', { mb: AUDIO_MB })}</p><p id="audioStat" class="muted" aria-live="polite"></p>${btn('audioAll', t('audioGet'), '', 'primary')}`) : ''}
         ${card(`<h2>${t('secAids')}</h2>${toggle('simple', 'simpleToggle', 'simpleNote')}${toggle('logic', 'logicToggle', 'logicNote')}${tonePicker()}`)}
         ${card(timePicker())}
         ${card(`<h2>${t('language')}</h2><div class="row">${[['ru', 'Русский'], ['kk', 'Қазақша'], ['en', 'English']].map(([k, n]) => btn('lang', n, k, lang() === k ? 'primary' : '')).join('')}</div>${high() ? `<p class="muted">${t('langHigh')}</p>` : ''}`)}
@@ -1430,9 +1433,10 @@
         ${card(`<h2>${t('secData')}</h2><div class="stack">${btn('export', t('exportP'))}<label class="btn file">${t('importP')}<input type="file" accept=".json,application/json" data-file="import" hidden></label>${btn('reset', t('reset'), '', 'bad')}</div>`)}
         ${window.Intro ? card(`<h2>${t('themeTitle')}</h2><div class="chips fluid">${['light', 'dark'].map(k => btn('theme', t('theme_' + k), k, Intro.theme() === k ? 'primary small' : 'small')).join('')}</div>`) : ''}
         ${card(`<h2>${t('introTitle')}</h2><p class="muted">${t('introNote')}</p><div class="stack">${btn('intro', t('introOpen'))}${window.Helper ? btn('tour', t('tourOpen')) : ''}${window.Helper ? btn('helperOff', Helper.isOff() ? t('hp_on') : t('hp_offBtn'), '', 'ghost') : ''}</div>`)}
-        <details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>
+        ${apkCard()}
+        ${NATIVE ? '' : `<details class="card"><summary>${t('install')}</summary><p>${t('installIos')}</p><p>${t('installAndroid')}</p><p class="muted">${t('installNote')}</p></details>`}
         <details class="card"><summary>${t('netTitle')}</summary><p><b>${t('netOffline')}</b></p><p>${t('netOfflineList')}</p><p><b>${t('netOnline')}</b></p><p>${t('netOnlineList')}</p></details>
-        <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>`;
+        <p class="muted">${t('about')}</p><p class="muted">${t('version')}: ${version}</p>${NATIVE ? `<a class="btn ghost" href="${RELEASE}" target="_blank" rel="noopener">${t('apkUpdate')}</a>` : ''}`;
     },
     principle() {
       const mods = ['test', 'course', 'words', 'speak', 'library', 'today'];
@@ -1784,7 +1788,18 @@ ${view.text}`;
   // Android Chrome offers a real install: keep the event and show our own button (Settings and a card on the Plan)
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (DB.test && ['today', 'settings'].includes(view.name)) render(); });
   window.addEventListener('appinstalled', () => { installEvt = null; if (DB.test) render(); });
-  if ('serviceWorker' in navigator) {
+  // the phone's "back" in the APK; false = nothing to go back to, the app is minimised
+  window.appBack = () => {
+    if (window.Helper?.tour.active()) { Helper.tour.end(); return true; }
+    if (document.querySelector('.intro')) { Intro.close(); return true; }
+    if (view.name === 'quiz' && run && run.i < run.items.length) { if (confirm(t('leaveQuiz'))) go('today'); return true; }
+    const b = $app.querySelector('[data-action="nav"].ghost');
+    if (b) { b.click(); return true; }
+    if (view.name !== 'today') { go('today'); return true; }
+    return false;
+  };
+  if (NATIVE) version = NATIVE.version;   // files come from the APK, no service worker needed
+  else if ('serviceWorker' in navigator) {
     const hadOld = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
     // a new version that arrives in the first seconds is applied at once, before the person starts doing anything

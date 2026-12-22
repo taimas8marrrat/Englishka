@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.taimas8marrrat.englishka">
+  <!-- INTERNET: links and speech recognition only; lessons and voices are inside the APK -->
+  <uses-permission android:name="android.permission.INTERNET"/>
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+  <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+  <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+  <uses-feature android:name="android.hardware.microphone" android:required="false"/>
+  <queries>
+    <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+    <intent><action android:name="android.speech.RecognitionService"/></intent>
+  </queries>
+  <application android:label="Englishka" android:icon="@mipmap/ic_launcher" android:theme="@style/App"
+      android:allowBackup="true" android:fullBackupContent="@xml/backup" android:dataExtractionRules="@xml/backup12">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection">
+      <intent-filter>
+        <action android:name="android.intent.action.MAIN"/>
+        <category android:name="android.intent.category.LAUNCHER"/>
+      </intent-filter>
+    </activity>
+    <!-- hands one shared picture to the app the person picked -->
+    <provider android:name=".ShareProvider" android:authorities="io.github.taimas8marrrat.englishka.share"
+        android:exported="false" android:grantUriPermissions="true"/>
+  </application>
+</manifest>
